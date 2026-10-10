@@ -40,7 +40,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 import java.util.Map;
 
-public class WarframeSteppedSlabStabilizerBlock extends Block implements SimpleWaterloggedBlock, WarframeMimicable {
+public class WarframeSteppedSlabStabilizerBlock extends Block implements SimpleWaterloggedBlock, WarframeMimicable, WarframeShiftableBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<WarframeSideType> SIDE =
             EnumProperty.create("side", WarframeSideType.class, WarframeSideType.LEFT, WarframeSideType.RIGHT);
@@ -57,7 +57,8 @@ public class WarframeSteppedSlabStabilizerBlock extends Block implements SimpleW
                 .setValue(FACING, Direction.NORTH)
                 .setValue(SIDE, WarframeSideType.LEFT)
                 .setValue(TYPE, WarframeHorizontalSlabPositionDouble.BOTTOM)
-                .setValue(WATERLOGGED, Boolean.valueOf(false)));
+                .setValue(WATERLOGGED, Boolean.valueOf(false))
+                .setValue(OFFSET, WarframeVerticalOffset.NONE));
         this.shapesCache = this.getShapeForEachState(WarframeSteppedSlabStabilizerBlock::calculateShape);
     }
 
@@ -87,7 +88,7 @@ public class WarframeSteppedSlabStabilizerBlock extends Block implements SimpleW
 
         VoxelShape fullHalf = sectionBox(notchSide.getOpposite(), null, minY, maxY);
         VoxelShape stepQuarter = sectionBox(notchSide, notchDepth.getOpposite(), minY, maxY);
-        return Shapes.or(fullHalf, stepQuarter);
+        return WarframeShift.shape(state, Shapes.or(fullHalf, stepQuarter));
     }
 
     private static VoxelShape sectionBox(Direction first, @Nullable Direction second, double minY, double maxY) {
@@ -120,8 +121,13 @@ public class WarframeSteppedSlabStabilizerBlock extends Block implements SimpleW
     }
 
     @Override
+    public VoxelShape getOcclusionShape(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
+        return WarframeShift.isShifted(pState) ? Shapes.empty() : super.getOcclusionShape(pState, pLevel, pPos);
+    }
+
+    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING, SIDE, TYPE, WATERLOGGED);
+        pBuilder.add(FACING, SIDE, TYPE, WATERLOGGED, OFFSET);
     }
 
     @Nullable
@@ -191,6 +197,16 @@ public class WarframeSteppedSlabStabilizerBlock extends Block implements SimpleW
             default:
                 return false;
         }
+    }
+
+    @Override
+    public int getPositionIndex(BlockState pState) {
+        return WarframeShift.index(pState.getValue(TYPE));
+    }
+
+    @Override
+    public BlockState setPositionIndex(BlockState pState, int pIndex) {
+        return pState.setValue(TYPE, WarframeShift.positionDouble(pIndex));
     }
 
     @Override

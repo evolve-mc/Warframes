@@ -20,6 +20,7 @@ public class ModCreativeModeTabs {
                     .title(Component.translatable("creativetab.warframes_tab"))
                     .displayItems((pParameters, pOutput) -> {
                         pOutput.accept(ModItems.WRENCH.get());
+                        pOutput.accept(ModItems.SCREWDRIVER.get());
 
                         //Standard Blocks
                         pOutput.accept(ModBlocks.AIRFRAME_BLOCK.get());

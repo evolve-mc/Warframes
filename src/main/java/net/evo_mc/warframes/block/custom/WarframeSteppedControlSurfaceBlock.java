@@ -39,7 +39,7 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
-public class WarframeSteppedControlSurfaceBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable, WarframeExtendableBlock {
+public class WarframeSteppedControlSurfaceBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable, WarframeExtendableBlock, WarframeShiftableBlock {
     public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 4);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<WarframeHorizontalSlabPosition> HALF =
@@ -71,7 +71,8 @@ public class WarframeSteppedControlSurfaceBlock extends BaseEntityBlock implemen
                 .setValue(ANIMATION, 0)
                 .setValue(HALF, WarframeHorizontalSlabPosition.CENTER)
                 .setValue(STEP, WarframeSideType.RIGHT)
-                .setValue(LAYERS, 2));
+                .setValue(LAYERS, 2)
+                .setValue(OFFSET, WarframeVerticalOffset.NONE));
     }
 
     public String getModelName(BlockState state) {
@@ -95,7 +96,21 @@ public class WarframeSteppedControlSurfaceBlock extends BaseEntityBlock implemen
         return MAX_LAYERS;
     }
 
+    @Override
+    public int getPositionIndex(BlockState state) {
+        return WarframeShift.index(state.getValue(HALF));
+    }
+
+    @Override
+    public BlockState setPositionIndex(BlockState state, int index) {
+        return state.setValue(HALF, WarframeShift.position(index));
+    }
+
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+        return WarframeShift.shape(state, getBaseShape(state));
+    }
+
+    private VoxelShape getBaseShape(BlockState state) {
         int layers = state.getValue(LAYERS);
         double totalDepth = 8.0D * layers;
         double wideDepth = 8.0D * (layers - 1);
@@ -158,7 +173,7 @@ public class WarframeSteppedControlSurfaceBlock extends BaseEntityBlock implemen
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ANIMATION, HALF, STEP, LAYERS);
+        builder.add(FACING, ANIMATION, HALF, STEP, LAYERS, OFFSET);
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext context) {

@@ -38,7 +38,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-public class WarframeSlabStabilizerBlock extends Block implements SimpleWaterloggedBlock, WarframeMimicable {
+public class WarframeSlabStabilizerBlock extends Block implements SimpleWaterloggedBlock, WarframeMimicable, WarframeShiftableBlock {
     public static final EnumProperty<WarframeHorizontalSlabPositionDouble> TYPE = EnumProperty.create("type", WarframeHorizontalSlabPositionDouble.class);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
@@ -50,35 +50,41 @@ public class WarframeSlabStabilizerBlock extends Block implements SimpleWaterlog
         super(pProperties);
         this.registerDefaultState(this.defaultBlockState()
                 .setValue(TYPE, WarframeHorizontalSlabPositionDouble.BOTTOM)
-                .setValue(WATERLOGGED, Boolean.valueOf(false)));
+                .setValue(WATERLOGGED, Boolean.valueOf(false))
+                .setValue(OFFSET, WarframeVerticalOffset.NONE));
     }
 
     public boolean useShapeForLightOcclusion(BlockState pState) {
         return pState.getValue(TYPE) != WarframeHorizontalSlabPositionDouble.DOUBLE;
     }
 
+    @Override
+    public VoxelShape getOcclusionShape(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
+        return WarframeShift.isShifted(pState) ? Shapes.empty() : super.getOcclusionShape(pState, pLevel, pPos);
+    }
+
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(TYPE, WATERLOGGED);
+        pBuilder.add(TYPE, WATERLOGGED, OFFSET);
     }
 
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
-        switch (pState.getValue(TYPE)) {
-            case DOUBLE:
-                return Shapes.block();
-            case TOP:
-                return TOP_AABB;
-            case CENTER:
-                return CENTER_AABB;
-            default:
-                return BOTTOM_AABB;
-        }
+        return WarframeShift.shape(pState, getBaseShape(pState));
+    }
+
+    private static VoxelShape getBaseShape(BlockState pState) {
+        return switch (pState.getValue(TYPE)) {
+            case DOUBLE -> Shapes.block();
+            case TOP -> TOP_AABB;
+            case CENTER -> CENTER_AABB;
+            default -> BOTTOM_AABB;
+        };
     }
 
     @Nullable
     public BlockState getStateForPlacement(BlockPlaceContext pContext) {
         BlockPos blockpos = pContext.getClickedPos();
         BlockState blockstate = pContext.getLevel().getBlockState(blockpos);
-        if (blockstate.is(this) && (blockstate.getValue(TYPE) == WarframeHorizontalSlabPositionDouble.TOP || blockstate.getValue(TYPE) == WarframeHorizontalSlabPositionDouble.BOTTOM)) {
+        if (blockstate.is(this) && !WarframeShift.isShifted(blockstate) && (blockstate.getValue(TYPE) == WarframeHorizontalSlabPositionDouble.TOP || blockstate.getValue(TYPE) == WarframeHorizontalSlabPositionDouble.BOTTOM)) {
             return blockstate.setValue(TYPE, WarframeHorizontalSlabPositionDouble.DOUBLE).setValue(WATERLOGGED, Boolean.valueOf(false));
         } else {
             FluidState fluidstate = pContext.getLevel().getFluidState(blockpos);
@@ -102,7 +108,7 @@ public class WarframeSlabStabilizerBlock extends Block implements SimpleWaterlog
     public boolean canBeReplaced(BlockState pState, BlockPlaceContext pUseContext) {
         ItemStack itemstack = pUseContext.getItemInHand();
         WarframeHorizontalSlabPositionDouble type = pState.getValue(TYPE);
-        if ((type == WarframeHorizontalSlabPositionDouble.TOP || type == WarframeHorizontalSlabPositionDouble.BOTTOM) && itemstack.is(this.asItem())) {
+        if (!WarframeShift.isShifted(pState) && (type == WarframeHorizontalSlabPositionDouble.TOP || type == WarframeHorizontalSlabPositionDouble.BOTTOM) && itemstack.is(this.asItem())) {
             if (pUseContext.replacingClickedOnBlock()) {
                 boolean flag = pUseContext.getClickLocation().y - (double) pUseContext.getClickedPos().getY() > 0.5D;
                 Direction direction = pUseContext.getClickedFace();
@@ -149,6 +155,21 @@ public class WarframeSlabStabilizerBlock extends Block implements SimpleWaterlog
             default:
                 return false;
         }
+    }
+
+    @Override
+    public int getPositionIndex(BlockState pState) {
+        return WarframeShift.index(pState.getValue(TYPE));
+    }
+
+    @Override
+    public BlockState setPositionIndex(BlockState pState, int pIndex) {
+        return pState.setValue(TYPE, WarframeShift.positionDouble(pIndex));
+    }
+
+    @Override
+    public boolean canShift(BlockState pState) {
+        return pState.getValue(TYPE) != WarframeHorizontalSlabPositionDouble.DOUBLE;
     }
 
     @Override

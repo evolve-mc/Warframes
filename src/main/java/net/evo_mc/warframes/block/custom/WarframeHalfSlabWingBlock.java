@@ -30,12 +30,13 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class WarframeHalfSlabWingBlock extends Block implements SimpleWaterloggedBlock, WarframeMimicable {
+public class WarframeHalfSlabWingBlock extends Block implements SimpleWaterloggedBlock, WarframeMimicable, WarframeShiftableBlock {
     public static final DirectionProperty FACING = DirectionProperty.create("orientation", Direction.Plane.HORIZONTAL);
     public static final EnumProperty<WarframeHorizontalSlabPosition> TYPE =
             EnumProperty.create("type", WarframeHorizontalSlabPosition.class);
@@ -59,11 +60,16 @@ public class WarframeHalfSlabWingBlock extends Block implements SimpleWaterlogge
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(TYPE, WarframeHorizontalSlabPosition.BOTTOM)
-                .setValue(WATERLOGGED, Boolean.valueOf(false)));
+                .setValue(WATERLOGGED, Boolean.valueOf(false))
+                .setValue(OFFSET, WarframeVerticalOffset.NONE));
     }
 
     @Override
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
+        return WarframeShift.shape(pState, getBaseShape(pState));
+    }
+
+    private static VoxelShape getBaseShape(BlockState pState) {
         WarframeHorizontalSlabPosition type = pState.getValue(TYPE);
         switch (pState.getValue(FACING)) {
             case NORTH:
@@ -76,6 +82,11 @@ public class WarframeHalfSlabWingBlock extends Block implements SimpleWaterlogge
             default:
                 return type == WarframeHorizontalSlabPosition.TOP ? WEST_TOP : type == WarframeHorizontalSlabPosition.CENTER ? WEST_CENTER : WEST_BOTTOM;
         }
+    }
+
+    @Override
+    public VoxelShape getOcclusionShape(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
+        return WarframeShift.isShifted(pState) ? Shapes.empty() : super.getOcclusionShape(pState, pLevel, pPos);
     }
 
     @Nullable
@@ -106,12 +117,22 @@ public class WarframeHalfSlabWingBlock extends Block implements SimpleWaterlogge
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING, TYPE, WATERLOGGED);
+        pBuilder.add(FACING, TYPE, WATERLOGGED, OFFSET);
     }
 
     @Override
     public FluidState getFluidState(BlockState pState) {
         return pState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(pState);
+    }
+
+    @Override
+    public int getPositionIndex(BlockState pState) {
+        return WarframeShift.index(pState.getValue(TYPE));
+    }
+
+    @Override
+    public BlockState setPositionIndex(BlockState pState, int pIndex) {
+        return pState.setValue(TYPE, WarframeShift.position(pIndex));
     }
 
     @Override

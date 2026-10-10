@@ -35,12 +35,13 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class WarframeSlabWingLayerBlock extends Block implements SimpleWaterloggedBlock, WarframeMimicable {
+public class WarframeSlabWingLayerBlock extends Block implements SimpleWaterloggedBlock, WarframeMimicable, WarframeShiftableBlock {
     public static final int MAX_LAYERS = 8;
     public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
     public static final DirectionProperty FACING = DirectionProperty.create("orientation", Direction.Plane.HORIZONTAL);
@@ -54,7 +55,8 @@ public class WarframeSlabWingLayerBlock extends Block implements SimpleWaterlogg
                 .setValue(LAYERS, Integer.valueOf(1))
                 .setValue(FACING, Direction.NORTH)
                 .setValue(HALF, WarframeHorizontalSlabPosition.BOTTOM)
-                .setValue(WATERLOGGED, Boolean.valueOf(false)));
+                .setValue(WATERLOGGED, Boolean.valueOf(false))
+                .setValue(OFFSET, WarframeVerticalOffset.NONE));
     }
 
     private VoxelShape getShapeFor(BlockState pState) {
@@ -107,15 +109,20 @@ public class WarframeSlabWingLayerBlock extends Block implements SimpleWaterlogg
                 break;
         }
 
-        return Block.box(xMin, yMin, zMin, xMax, yMax, zMax);
+        return WarframeShift.shape(pState, Block.box(xMin, yMin, zMin, xMax, yMax, zMax));
     }
 
     public boolean useShapeForLightOcclusion(BlockState pState) {
         return true;
     }
 
+    @Override
+    public VoxelShape getOcclusionShape(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
+        return WarframeShift.isShifted(pState) ? Shapes.empty() : super.getOcclusionShape(pState, pLevel, pPos);
+    }
+
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING, HALF, LAYERS, WATERLOGGED);
+        pBuilder.add(FACING, HALF, LAYERS, WATERLOGGED, OFFSET);
     }
 
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
@@ -205,6 +212,16 @@ public class WarframeSlabWingLayerBlock extends Block implements SimpleWaterlogg
             default:
                 return false;
         }
+    }
+
+    @Override
+    public int getPositionIndex(BlockState pState) {
+        return WarframeShift.index(pState.getValue(HALF));
+    }
+
+    @Override
+    public BlockState setPositionIndex(BlockState pState, int pIndex) {
+        return pState.setValue(HALF, WarframeShift.position(pIndex));
     }
 
     @Override

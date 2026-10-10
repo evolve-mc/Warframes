@@ -1,6 +1,7 @@
 package net.evo_mc.warframes.block.entity.renderer;
 
 import net.evo_mc.warframes.block.custom.WarframeMimicable;
+import net.evo_mc.warframes.block.custom.WarframeShift;
 import net.evo_mc.warframes.block.entity.WarframeMimicProperties;
 import net.evo_mc.warframes.util.WarframeResprite;
 import net.minecraft.client.Minecraft;
@@ -43,6 +44,29 @@ public class WarframeMimicBakedModel extends BakedModelWrapper<BakedModel> {
     @Override
     public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction direction,
                                     RandomSource rand, ModelData extraData, @Nullable RenderType renderType) {
+        int shift = WarframeShift.pixels(state);
+        if (shift == 0) {
+            return buildQuads(state, direction, rand, extraData, renderType, true);
+        }
+        if (direction != null) {
+            return List.of();
+        }
+        float amount = shift / 16.0f;
+        List<BakedQuad> result = new ArrayList<>();
+        for (Direction side : Direction.values()) {
+            for (BakedQuad quad : buildQuads(state, side, rand, extraData, renderType, false)) {
+                result.add(WarframeResprite.shiftY(quad, amount));
+            }
+        }
+        for (BakedQuad quad : buildQuads(state, null, rand, extraData, renderType, false)) {
+            result.add(WarframeResprite.shiftY(quad, amount));
+        }
+        return result;
+    }
+
+    private List<BakedQuad> buildQuads(@Nullable BlockState state, @Nullable Direction direction,
+                                       RandomSource rand, ModelData extraData, @Nullable RenderType renderType,
+                                       boolean allowCulling) {
 
         BlockState mimicked = extraData.get(WarframeMimicProperties.MIMICKED_BLOCK);
         if (mimicked == null) {
@@ -80,7 +104,7 @@ public class WarframeMimicBakedModel extends BakedModelWrapper<BakedModel> {
             if (!mimicInLayer) {
                 continue;
             }
-            if (WarframeMimicCulling.isCulled(quad, mimicked, neighbors)) {
+            if (allowCulling && WarframeMimicCulling.isCulled(quad, mimicked, neighbors)) {
                 continue;
             }
 

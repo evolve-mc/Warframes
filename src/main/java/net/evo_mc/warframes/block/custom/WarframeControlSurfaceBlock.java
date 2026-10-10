@@ -36,7 +36,7 @@ import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
-public class WarframeControlSurfaceBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable, WarframeExtendableBlock {
+public class WarframeControlSurfaceBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable, WarframeExtendableBlock, WarframeShiftableBlock {
     public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 4);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<WarframeHorizontalSlabPosition> HALF =
@@ -68,7 +68,8 @@ public class WarframeControlSurfaceBlock extends BaseEntityBlock implements Enti
                 .setValue(FACING, Direction.NORTH)
                 .setValue(ANIMATION, 0)
                 .setValue(HALF, WarframeHorizontalSlabPosition.CENTER)
-                .setValue(LAYERS, 5));
+                .setValue(LAYERS, 5)
+                .setValue(OFFSET, WarframeVerticalOffset.NONE));
     }
 
     public double getLength(BlockState state) {
@@ -94,7 +95,21 @@ public class WarframeControlSurfaceBlock extends BaseEntityBlock implements Enti
         return MAX_LAYERS;
     }
 
+    @Override
+    public int getPositionIndex(BlockState state) {
+        return WarframeShift.index(state.getValue(HALF));
+    }
+
+    @Override
+    public BlockState setPositionIndex(BlockState state, int index) {
+        return state.setValue(HALF, WarframeShift.position(index));
+    }
+
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+        return WarframeShift.shape(state, getBaseShape(state));
+    }
+
+    private VoxelShape getBaseShape(BlockState state) {
         double zMax = 16.0D;
         double zMin = 16.0D - getLength(state);
 
@@ -142,7 +157,7 @@ public class WarframeControlSurfaceBlock extends BaseEntityBlock implements Enti
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ANIMATION, HALF, LAYERS);
+        builder.add(FACING, ANIMATION, HALF, LAYERS, OFFSET);
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext context) {

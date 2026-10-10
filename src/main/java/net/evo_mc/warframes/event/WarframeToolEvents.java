@@ -2,6 +2,7 @@ package net.evo_mc.warframes.event;
 
 import net.evo_mc.warframes.Warframes;
 import net.evo_mc.warframes.block.custom.*;
+import net.evo_mc.warframes.item.custom.ScrewdriverItem;
 import net.evo_mc.warframes.item.custom.WrenchItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -9,6 +10,7 @@ import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -31,6 +33,10 @@ public class WarframeToolEvents {
 
     @SubscribeEvent
     public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
+        if (event.getItemStack().getItem() instanceof ScrewdriverItem screwdriver) {
+            onScrewdriverClick(event, screwdriver);
+            return;
+        }
         if (!(event.getItemStack().getItem() instanceof WrenchItem wrench)) {
             return;
         }
@@ -131,6 +137,35 @@ public class WarframeToolEvents {
         if (event.getEntity() instanceof ServerPlayer serverPlayer) {
             NetworkHooks.openScreen(serverPlayer, WarframeLandingGearWarium.createGearConfigMenu(pos), pos);
             level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.NEUTRAL, 1.0f, 3.0f);
+        }
+    }
+
+    private static void onScrewdriverClick(PlayerInteractEvent.LeftClickBlock event, ScrewdriverItem screwdriver) {
+        Level level = event.getLevel();
+        BlockPos pos = event.getPos();
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof WarframeShiftableBlock shiftable)) {
+            return;
+        }
+
+        event.setCanceled(true);
+        if (level.isClientSide()) {
+            return;
+        }
+
+        Player player = event.getEntity();
+        if (player.getCooldowns().isOnCooldown(screwdriver) || !shiftable.canShift(state)) {
+            return;
+        }
+
+        int current = shiftable.getHeight(state);
+        int updated = Mth.clamp(current + (player.isShiftKeyDown() ? -1 : 1),
+                WarframeShiftableBlock.MIN_HEIGHT, WarframeShiftableBlock.MAX_HEIGHT);
+
+        if (updated != current) {
+            level.setBlock(pos, shiftable.withHeight(state, updated), Block.UPDATE_ALL);
+            level.playSound(null, pos, SoundEvents.NETHERITE_BLOCK_STEP, SoundSource.BLOCKS, 1f, 1f);
+            player.getCooldowns().addCooldown(screwdriver, COOLDOWN_TICKS);
         }
     }
 }

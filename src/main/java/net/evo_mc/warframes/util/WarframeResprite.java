@@ -32,4 +32,13 @@ public final class WarframeResprite {
 
         return new BakedQuad(vertices, tintIndex, quad.getDirection(), newSprite, quad.isShade(), quad.hasAmbientOcclusion());
     }
+
+    public static BakedQuad shiftY(BakedQuad quad, float amount) {
+        int[] vertices = java.util.Arrays.copyOf(quad.getVertices(), quad.getVertices().length);
+        for (int i = 0; i < 4; i++) {
+            int offset = i * IQuadTransformer.STRIDE + IQuadTransformer.POSITION + 1;
+            vertices[offset] = Float.floatToRawIntBits(Float.intBitsToFloat(vertices[offset]) + amount);
+        }
+        return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), quad.getSprite(), quad.isShade(), quad.hasAmbientOcclusion());
+    }
 }
