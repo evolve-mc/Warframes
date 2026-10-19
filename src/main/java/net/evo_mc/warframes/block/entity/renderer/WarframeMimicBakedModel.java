@@ -119,14 +119,14 @@ public class WarframeMimicBakedModel extends BakedModelWrapper<BakedModel> {
 
             if (!layerMatches.isEmpty()) {
                 for (BakedQuad source : layerMatches) {
-                    result.add(WarframeResprite.resprite(quad, source.getSprite(), source.getTintIndex()));
+                    result.add(WarframeResprite.resprite(quad, source));
                 }
             } else if (primaryLayer && matching(allQuads, face).isEmpty()) {
                 if (allQuads.isEmpty()) {
                     result.add(WarframeResprite.resprite(quad, mimickedModel.getParticleIcon(ModelData.EMPTY), -1));
                 } else {
                     BakedQuad source = allQuads.get(0);
-                    result.add(WarframeResprite.resprite(quad, source.getSprite(), source.getTintIndex()));
+                    result.add(WarframeResprite.resprite(quad, source));
                 }
             }
         }
