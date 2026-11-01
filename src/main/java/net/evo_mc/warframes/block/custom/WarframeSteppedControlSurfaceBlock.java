@@ -1,6 +1,7 @@
 package net.evo_mc.warframes.block.custom;
 
 import net.evo_mc.warframes.block.entity.WarframeControlSurfaceBlockEntity;
+import net.evo_mc.warframes.util.WarframeAerodynamics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -221,7 +222,7 @@ public class WarframeSteppedControlSurfaceBlock extends BaseEntityBlock implemen
     public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
         super.tick(state, world, pos, random);
         if (net.minecraftforge.fml.ModList.get().isLoaded("valkyrien_warium")) {
-            ControlSurfaceTickProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), state);
+            WarframeAerodynamics.controlSurfaceTick(world, pos, state);
         }
         world.scheduleTick(pos, this, 1);
     }

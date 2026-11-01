@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 
-public class WarframeCenteredStairsBlock extends Block implements WarframeMimicable {
+public class WarframeCenteredStairsBlock extends Block implements WarframeFuelTankable {
 
     public static final EnumProperty<WarframeCenteredStairPosition> POSITION =
             EnumProperty.create("position", WarframeCenteredStairPosition.class);
@@ -67,6 +67,9 @@ public class WarframeCenteredStairsBlock extends Block implements WarframeMimica
         super(pProperties);
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(POSITION, WarframeCenteredStairPosition.DOWN_X));
+        if (this.defaultBlockState().hasProperty(WarframeFuelTankProperties.FUEL_TANK)) {
+            this.registerDefaultState(this.defaultBlockState().setValue(WarframeFuelTankProperties.FUEL_TANK, false));
+        }
     }
 
     @Override
@@ -138,7 +141,7 @@ public class WarframeCenteredStairsBlock extends Block implements WarframeMimica
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(POSITION);
+        pBuilder.add(POSITION, WarframeFuelTankProperties.FUEL_TANK);
     }
 
 
@@ -146,7 +149,7 @@ public class WarframeCenteredStairsBlock extends Block implements WarframeMimica
     @Override
     public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer,
                                  InteractionHand pHand, BlockHitResult pHitResult) {
-        return mimicUse(pState, pLevel, pPos, pPlayer, pHand, pHitResult);
+        return fuelUse(pState, pLevel, pPos, pPlayer, pHand, pHitResult);
     }
 
     @Override

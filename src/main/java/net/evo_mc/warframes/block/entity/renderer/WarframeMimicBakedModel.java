@@ -24,6 +24,11 @@ import java.util.Iterator;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import java.util.Set;
+import net.evo_mc.warframes.block.custom.WarframeFuelTankType;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.world.inventory.InventoryMenu;
+import java.util.function.Function;
+import net.evo_mc.warframes.block.custom.WarframeFuelTankProperties;
 
 public class WarframeMimicBakedModel extends BakedModelWrapper<BakedModel> {
 
@@ -70,7 +75,9 @@ public class WarframeMimicBakedModel extends BakedModelWrapper<BakedModel> {
 
         BlockState mimicked = extraData.get(WarframeMimicProperties.MIMICKED_BLOCK);
         if (mimicked == null) {
-            return super.getQuads(state, direction, rand, extraData, renderType);
+            List<BakedQuad> quads = super.getQuads(state, direction, rand, extraData, renderType);
+            WarframeFuelTankType role = extraData.get(WarframeMimicProperties.FUEL_TANK_TYPE);
+            return role == null || role == WarframeFuelTankType.NONE ? quads : fuelTankQuads(quads, role, state);
         }
 
         List<BakedQuad> originalQuads = super.getQuads(state, direction, rand, extraData, null);
@@ -149,6 +156,23 @@ public class WarframeMimicBakedModel extends BakedModelWrapper<BakedModel> {
     private static boolean hasExcludedTextures(BlockState state) {
         return state.getBlock() instanceof WarframeMimicable mimicable
                 && !mimicable.getMimicExcludedTextures(state).isEmpty();
+    }
+
+    private static List<BakedQuad> fuelTankQuads(List<BakedQuad> quads, WarframeFuelTankType type, @Nullable BlockState state) {
+        boolean heavy = state != null && WarframeFuelTankProperties.isHeavy(state);
+        ResourceLocation endTexture = type.endTexture(heavy);
+        if (quads.isEmpty() || endTexture == null) {
+            return quads;
+        }
+        Function<ResourceLocation, TextureAtlasSprite> atlas = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
+        TextureAtlasSprite side = atlas.apply(WarframeFuelTankType.sideTexture(heavy));
+        TextureAtlasSprite end = atlas.apply(endTexture);
+        List<BakedQuad> result = new ArrayList<>(quads.size());
+        for (BakedQuad quad : quads) {
+            boolean vertical = quad.getDirection().getAxis() == Direction.Axis.Y;
+            result.add(WarframeResprite.resprite(quad, vertical ? end : side, -1));
+        }
+        return result;
     }
 
     private static BakedModel mimickedModel(BlockState mimicked) {

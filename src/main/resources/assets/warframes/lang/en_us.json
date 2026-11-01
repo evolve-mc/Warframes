@@ -107,5 +107,11 @@
   "tooltip.warframes.ram_scoop": "Cools ship based on directional speed (doesn't work when blocked)",
   "tooltip.warframes.bomb_bay_door_hint": "Opens on redstone, a linked trigger, or when bombs above it drop",
 
+  "message.warframes.fuel_tank.already": "Already a fuel tank. Use the wrench to remove it first.",
+  "message.warframes.fuel_tank.output_only": "Only an output Fuel Tank can be linked to an engine.",
+  "message.warframes.fuel_tank.select_engine": "Select an engine with the hose first.",
+  "message.warframes.fuel_tank.out_of_range": "Link Failed: Out of Range.",
+  "message.warframes.fuel_tank.link_ok": "Link Successful!",
+
   "creativetab.warframes_tab": "Warframes"
 }

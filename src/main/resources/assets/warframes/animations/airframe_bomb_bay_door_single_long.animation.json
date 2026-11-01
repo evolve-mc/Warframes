@@ -32,6 +32,38 @@
 					"rotation": [90, 0, 0]
 				}
 			}
+		},
+		"open_up": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"door": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.5": [-90, 0, 0]
+					}
+				}
+			}
+		},
+		"close_up": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"door": {
+					"rotation": {
+						"0.0": [-90, 0, 0],
+						"0.5": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"opened_up": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"door": {
+					"rotation": [-90, 0, 0]
+				}
+			}
 		}
 	}
 }

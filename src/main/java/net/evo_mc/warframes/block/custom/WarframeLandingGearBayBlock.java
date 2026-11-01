@@ -2,6 +2,7 @@ package net.evo_mc.warframes.block.custom;
 
 import net.evo_mc.warframes.block.ModBlocks;
 import net.evo_mc.warframes.block.entity.ModBlockEntities;
+import net.evo_mc.warframes.util.WarframeGearHooks;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -136,12 +137,20 @@ public abstract class WarframeLandingGearBayBlock extends Block implements Warfr
             return;
         }
 
-        if (nodePos != null && wariumLoaded() && serverLevel.isLoaded(nodePos)) {
-            BlockPos wheelPos = pos.below(length);
-            BlockState wheelState = level.getBlockState(wheelPos);
-            if (wheelState.getBlock() instanceof WarframeLandingWheelBlock) {
-                WarframeLandingGearWarium.brake(serverLevel, wheelPos, wheelState, nodePos);
-            }
+        if (!wariumLoaded()) {
+            return;
+        }
+        BlockPos wheelPos = pos.below(length);
+        BlockState wheelState = level.getBlockState(wheelPos);
+        if (!(wheelState.getBlock() instanceof WarframeLandingWheelBlock)) {
+            return;
+        }
+        boolean nodeReady = nodePos != null && serverLevel.isLoaded(nodePos);
+        if (WarframeGearHooks.handle(serverLevel, pos, state, wheelPos, wheelState, nodeReady ? nodePos : null)) {
+            return;
+        }
+        if (nodeReady) {
+            WarframeLandingGearWarium.brake(serverLevel, wheelPos, wheelState, nodePos);
         }
     }
 
@@ -253,4 +262,3 @@ public abstract class WarframeLandingGearBayBlock extends Block implements Warfr
                 .withStyle(ChatFormatting.GRAY));
     }
 }
-

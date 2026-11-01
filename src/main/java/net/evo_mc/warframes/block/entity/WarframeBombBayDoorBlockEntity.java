@@ -41,6 +41,10 @@ public class WarframeBombBayDoorBlockEntity extends BlockEntity implements GeoBl
     private static final RawAnimation OPEN_ANIM = RawAnimation.begin().thenPlayAndHold("open");
     private static final RawAnimation CLOSE_ANIM = RawAnimation.begin().thenPlayAndHold("close");
     private static final RawAnimation OPENED_ANIM = RawAnimation.begin().thenPlayAndHold("opened");
+    private static final RawAnimation OPEN_UP_ANIM = RawAnimation.begin().thenPlayAndHold("open_up");
+    private static final RawAnimation CLOSE_UP_ANIM = RawAnimation.begin().thenPlayAndHold("close_up");
+    private static final RawAnimation OPENED_UP_ANIM = RawAnimation.begin().thenPlayAndHold("opened_up");
+
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
@@ -59,7 +63,7 @@ public class WarframeBombBayDoorBlockEntity extends BlockEntity implements GeoBl
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, WarframeBombBayDoorBlockEntity door) {
-        boolean active = level.hasNeighborSignal(pos) || door.isTriggered(level);
+        boolean active = level.hasNeighborSignal(pos) || door.isTriggered(level) || WarframeBombBayDoorBlock.vtolActive(level, pos);
 
         if (door.holdTicks > 0) {
             door.holdTicks--;
@@ -125,7 +129,9 @@ public class WarframeBombBayDoorBlockEntity extends BlockEntity implements GeoBl
     }
 
     private PlayState animate(AnimationState<WarframeBombBayDoorBlockEntity> state) {
-        boolean open = getBlockState().getValue(WarframeBombBayDoorBlock.OPEN);
+        BlockState blockState = getBlockState();
+        boolean open = blockState.getValue(WarframeBombBayDoorBlock.OPEN);
+        boolean up = blockState.getValue(WarframeBombBayDoorBlock.SWING_UP);
         if (lastSeenOpen == null) {
             lastSeenOpen = open;
         } else if (open != lastSeenOpen) {
@@ -133,7 +139,10 @@ public class WarframeBombBayDoorBlockEntity extends BlockEntity implements GeoBl
             hasMoved = true;
         }
         if (!hasMoved) {
-            return open ? state.setAndContinue(OPENED_ANIM) : PlayState.STOP;
+            return open ? state.setAndContinue(up ? OPENED_UP_ANIM : OPENED_ANIM) : PlayState.STOP;
+        }
+        if (up) {
+            return state.setAndContinue(open ? OPEN_UP_ANIM : CLOSE_UP_ANIM);
         }
         return state.setAndContinue(open ? OPEN_ANIM : CLOSE_ANIM);
     }

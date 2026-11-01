@@ -1,5 +1,6 @@
 package net.evo_mc.warframes.block.custom;
 
+import net.evo_mc.warframes.util.WarframeAerodynamics;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,7 +33,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-public class WarframeSlabWingBlock extends Block implements WarframeMimicable, WarframeShiftableBlock {
+public class WarframeSlabWingBlock extends Block implements WarframeFuelTankable, WarframeShiftableBlock {
     public static final EnumProperty<WarframeHorizontalSlabPositionDouble> TYPE = EnumProperty.create("type", WarframeHorizontalSlabPositionDouble.class);
     protected static final VoxelShape BOTTOM_AABB = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 8.0D, 16.0D);
     protected static final VoxelShape TOP_AABB = Block.box(0.0D, 8.0D, 0.0D, 16.0D, 16.0D, 16.0D);
@@ -43,6 +44,9 @@ public class WarframeSlabWingBlock extends Block implements WarframeMimicable, W
         this.registerDefaultState(this.defaultBlockState()
                 .setValue(TYPE, WarframeHorizontalSlabPositionDouble.BOTTOM)
                 .setValue(OFFSET, WarframeVerticalOffset.NONE));
+        if (this.defaultBlockState().hasProperty(WarframeFuelTankProperties.FUEL_TANK)) {
+            this.registerDefaultState(this.defaultBlockState().setValue(WarframeFuelTankProperties.FUEL_TANK, false));
+        }
     }
 
     public boolean useShapeForLightOcclusion(BlockState pState) {
@@ -55,7 +59,7 @@ public class WarframeSlabWingBlock extends Block implements WarframeMimicable, W
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(TYPE, OFFSET);
+        pBuilder.add(TYPE, OFFSET, WarframeFuelTankProperties.FUEL_TANK);
     }
 
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
@@ -147,7 +151,7 @@ public class WarframeSlabWingBlock extends Block implements WarframeMimicable, W
     @Override
     public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer,
                                  InteractionHand pHand, BlockHitResult pHitResult) {
-        return mimicUse(pState, pLevel, pPos, pPlayer, pHand, pHitResult);
+        return fuelUse(pState, pLevel, pPos, pPlayer, pHand, pHitResult);
     }
 
     @Override
@@ -172,6 +176,11 @@ public class WarframeSlabWingBlock extends Block implements WarframeMimicable, W
     public void setPlacedBy(Level pLevel, BlockPos pPos, BlockState pState, @Nullable LivingEntity pPlacer, ItemStack pStack) {
         super.setPlacedBy(pLevel, pPos, pState, pPlacer, pStack);
         mimicSetPlacedBy(pLevel, pPos, pState, pPlacer, pStack);
+    }
+
+    @Override
+    public void onPlace(BlockState pState, Level pLevel, BlockPos pPos, BlockState pOldState, boolean pIsMoving) {
+        super.onPlace(pState, pLevel, pPos, pOldState, pIsMoving);
         if (!pLevel.isClientSide()) {
             pLevel.scheduleTick(pPos, this, 1);
         }
@@ -181,8 +190,7 @@ public class WarframeSlabWingBlock extends Block implements WarframeMimicable, W
     public void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
         super.tick(pState, pLevel, pPos, pRandom);
         if (net.minecraftforge.fml.ModList.get().isLoaded("valkyrien_warium")) {
-            net.mcreator.valkyrienwarium.procedures.HorizontalWingScriptProcedure.execute(
-                    pLevel, pPos.getX(), pPos.getY(), pPos.getZ(), pState);
+            WarframeAerodynamics.wingTick(pLevel, pPos, pState);
         }
         pLevel.scheduleTick(pPos, this, 1);
     }

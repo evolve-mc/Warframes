@@ -1,5 +1,6 @@
 package net.evo_mc.warframes.block.custom;
 
+import net.evo_mc.warframes.util.WarframeAerodynamics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -164,6 +165,11 @@ public class WarframeVerticalSlabStabilizerBlock extends Block implements Warfra
     public void setPlacedBy(Level pLevel, BlockPos pPos, BlockState pState, @Nullable LivingEntity pPlacer, ItemStack pStack) {
         super.setPlacedBy(pLevel, pPos, pState, pPlacer, pStack);
         mimicSetPlacedBy(pLevel, pPos, pState, pPlacer, pStack);
+    }
+
+    @Override
+    public void onPlace(BlockState pState, Level pLevel, BlockPos pPos, BlockState pOldState, boolean pIsMoving) {
+        super.onPlace(pState, pLevel, pPos, pOldState, pIsMoving);
         if (!pLevel.isClientSide()) {
             pLevel.scheduleTick(pPos, this, 1);
         }
@@ -173,8 +179,7 @@ public class WarframeVerticalSlabStabilizerBlock extends Block implements Warfra
     public void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
         super.tick(pState, pLevel, pPos, pRandom);
         if (net.minecraftforge.fml.ModList.get().isLoaded("valkyrien_warium")) {
-            net.mcreator.valkyrienwarium.procedures.VerticalWingScriptProcedure.execute(
-                    pLevel, pPos.getX(), pPos.getY(), pPos.getZ(), pState);
+            WarframeAerodynamics.finTick(pLevel, pPos, pState);
         }
         pLevel.scheduleTick(pPos, this, 1);
     }

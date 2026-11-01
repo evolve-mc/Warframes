@@ -15,29 +15,29 @@ public final class WarframesServerConfig {
     public static final ForgeConfigSpec.BooleanValue RESTRICT_MIMICKED_BLOCKS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MIMIC_WHITELIST;
 
+
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
-        builder.push("mimic");
 
+        builder.push("mimic");
         CONSUME_MIMICKED_BLOCKS = builder
                 .comment("When true, placing a block into a Warframe block in survival uses up that block, and wrenching or breaking the Warframe block gives it back.",
                         "When false, the block is not used up and nothing is given back.",
                         "Set this when creating a world. Changing it later also changes what Warframes blocks drop.")
                 .define("consumeMimickedBlocks", true);
-
         RESTRICT_MIMICKED_BLOCKS = builder
                 .comment("When true, only blocks in mimicWhitelist can be mimicked.",
                         "When false, any block can be mimicked.")
                 .define("restrictMimickedBlocks", false);
-
         MIMIC_WHITELIST = builder
                 .comment("Blocks that can be mimicked when restrictMimickedBlocks is true.",
                         "Accepts both block IDs and tags.")
                 .defineListAllowEmpty(List.of("mimicWhitelist"),
                         () -> List.of("#crusty_chunks:aluminum_armor_blocks", "#crusty_chunks:steel_armor_blocks"),
                         WarframesServerConfig::isValidEntry);
-
         builder.pop();
+
+
         SPEC = builder.build();
     }
 

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "warium_spare_parts:lift_fan", "required": false },
+    { "id": "crusty_chunks:extension_shaft", "required": false },
+    { "id": "crusty_chunks:drive_shaft", "required": false },
+    { "id": "crusty_chunks:redirector_shaft", "required": false },
+    { "id": "valkyrien_warium:rotorshaft", "required": false },
+    { "id": "valkyrien_warium:encased_rotorshaft", "required": false },
+    { "id": "valkyrien_warium:rotator_shaft", "required": false }
+  ]
+}

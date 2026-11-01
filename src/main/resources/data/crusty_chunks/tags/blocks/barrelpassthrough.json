@@ -7,6 +7,7 @@
     "warframes:airframe_half_layer",
     "warframes:airframe_edge_strip_layer",
     "warframes:airframe_side_strip_layer",
-    "warframes:airframe_board"
+    "warframes:airframe_board",
+    "warframes:airframe_nose_cone"
   ]
 }

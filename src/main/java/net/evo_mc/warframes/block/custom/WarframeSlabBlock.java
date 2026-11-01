@@ -28,7 +28,7 @@ import javax.annotation.Nullable;
 
 
 
-public class WarframeSlabBlock extends Block implements WarframeMimicable {
+public class WarframeSlabBlock extends Block implements WarframeFuelTankable {
     public static final EnumProperty<WarframeSlabType> TYPE = EnumProperty.create("type", WarframeSlabType.class);
     protected static final VoxelShape BOTTOM_AABB = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 8.0D, 16.0D);
     protected static final VoxelShape TOP_AABB = Block.box(0.0D, 8.0D, 0.0D, 16.0D, 16.0D, 16.0D);
@@ -40,6 +40,9 @@ public class WarframeSlabBlock extends Block implements WarframeMimicable {
     public WarframeSlabBlock(BlockBehaviour.Properties pProperties) {
         super(pProperties);
         this.registerDefaultState(this.defaultBlockState().setValue(TYPE, WarframeSlabType.BOTTOM));
+        if (this.defaultBlockState().hasProperty(WarframeFuelTankProperties.FUEL_TANK)) {
+            this.registerDefaultState(this.defaultBlockState().setValue(WarframeFuelTankProperties.FUEL_TANK, false));
+        }
     }
 
     public boolean useShapeForLightOcclusion(BlockState pState) {
@@ -47,7 +50,7 @@ public class WarframeSlabBlock extends Block implements WarframeMimicable {
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(TYPE);
+        pBuilder.add(TYPE, WarframeFuelTankProperties.FUEL_TANK);
     }
 
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
@@ -162,7 +165,7 @@ public class WarframeSlabBlock extends Block implements WarframeMimicable {
     @Override
     public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer,
                                  InteractionHand pHand, BlockHitResult pHitResult) {
-        return mimicUse(pState, pLevel, pPos, pPlayer, pHand, pHitResult);
+        return fuelUse(pState, pLevel, pPos, pPlayer, pHand, pHitResult);
     }
 
     @Override

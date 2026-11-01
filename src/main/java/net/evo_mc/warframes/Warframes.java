@@ -31,6 +31,8 @@ import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.evo_mc.warframes.block.custom.WarframeFuelMassProvider;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 @Mod(Warframes.MOD_ID)
 public class Warframes {
@@ -49,8 +51,13 @@ public class Warframes {
 
 
         modEventBus.addListener(this::addCreative);
+        modEventBus.addListener(this::commonSetup);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, WarframesServerConfig.SPEC);
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(WarframeFuelMassProvider::register);
     }
 
 

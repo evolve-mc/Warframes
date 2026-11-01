@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import javax.annotation.Nullable;
 import java.util.function.Supplier;
 
-public class WarframeStairsBlock extends StairBlock implements WarframeMimicable {
+public class WarframeStairsBlock extends StairBlock implements WarframeFuelTankable {
     public static final EnumProperty<WarframeCornerType> VERTICAL =
             EnumProperty.create("vertical", WarframeCornerType.class);
     protected static final VoxelShape VERTICAL_NORTHEAST = Shapes.or(
@@ -56,12 +56,15 @@ public class WarframeStairsBlock extends StairBlock implements WarframeMimicable
                 .setValue(SHAPE, net.minecraft.world.level.block.state.properties.StairsShape.STRAIGHT)
                 .setValue(WATERLOGGED, Boolean.valueOf(false))
                 .setValue(VERTICAL, WarframeCornerType.NONE));
+        if (this.defaultBlockState().hasProperty(WarframeFuelTankProperties.FUEL_TANK)) {
+            this.registerDefaultState(this.defaultBlockState().setValue(WarframeFuelTankProperties.FUEL_TANK, false));
+        }
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
         super.createBlockStateDefinition(pBuilder);
-        pBuilder.add(VERTICAL);
+        pBuilder.add(VERTICAL, WarframeFuelTankProperties.FUEL_TANK);
     }
 
     @Override
@@ -132,7 +135,7 @@ public class WarframeStairsBlock extends StairBlock implements WarframeMimicable
     @Override
     public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer,
                                  InteractionHand pHand, BlockHitResult pHitResult) {
-        return mimicUse(pState, pLevel, pPos, pPlayer, pHand, pHitResult);
+        return fuelUse(pState, pLevel, pPos, pPlayer, pHand, pHitResult);
     }
 
     @Override

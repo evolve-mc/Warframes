@@ -1,7 +1,10 @@
 package net.evo_mc.warframes.block.custom;
 
+import net.evo_mc.warframes.util.WarframeAerodynamics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -139,6 +142,16 @@ public class WarframeVerticalHalfSlabStabilizerBlock extends Block implements Wa
         super.setPlacedBy(pLevel, pPos, pState, pPlacer, pStack);
         mimicSetPlacedBy(pLevel, pPos, pState, pPlacer, pStack);
     }
+
+    @Override
+    public void onPlace(BlockState pState, Level pLevel, BlockPos pPos, BlockState pOldState, boolean pIsMoving) {
+        super.onPlace(pState, pLevel, pPos, pOldState, pIsMoving);
+        if (!pLevel.isClientSide()) {
+            pLevel.scheduleTick(pPos, this, 1);
+        }
+    }
+
+
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> tooltip, TooltipFlag flag) {

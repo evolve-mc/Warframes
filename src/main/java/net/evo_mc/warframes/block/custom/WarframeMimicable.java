@@ -131,9 +131,12 @@ public interface WarframeMimicable extends EntityBlock, IForgeBlock {
 
     default void mimicOnRemove(BlockState pState, Level pLevel, BlockPos pPos,
                                BlockState pNewState, boolean pMovedByPiston) {
-        if(pState.getBlock() != pNewState.getBlock() && WarframesServerConfig.shouldConsume()) {
-            if(pLevel.getBlockEntity(pPos) instanceof WarframeMimicStorage mimicBlockEntity) {
+        if(pState.getBlock() != pNewState.getBlock() && pLevel.getBlockEntity(pPos) instanceof WarframeMimicStorage mimicBlockEntity) {
+            if(WarframesServerConfig.shouldConsume()) {
                 mimicBlockEntity.drops();
+            }
+            if(mimicBlockEntity instanceof WarframeMimicBlockEntity fuelTank) {
+                fuelTank.dropFuelTank();
             }
         }
     }
