@@ -40,18 +40,28 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class WarframeBombBayDoorBlock extends BaseEntityBlock implements WarframeMimicable, WarframeExtendableBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<WarframeBombBayDoorVariant> VARIANT =
             EnumProperty.create("variant", WarframeBombBayDoorVariant.class);
+    public static final EnumProperty<WarframeHorizontalSlabPosition> HALF =
+            EnumProperty.create("half", WarframeHorizontalSlabPosition.class);
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
     public static final double THICKNESS = 3.0D;
     public static final double OVERHANG = 8.0D;
 
-    private static final VoxelShape[][] CLOSED_SHAPES = new VoxelShape[WarframeBombBayDoorVariant.values().length][4];
-    private static final VoxelShape[][] OPEN_SHAPES = new VoxelShape[WarframeBombBayDoorVariant.values().length][4];
+    public static final int TOP_HEIGHT = 12;
+    public static final int CENTER_HEIGHT = 6;
+    public static final int BOTTOM_HEIGHT = -1;
+
+    private static final int VARIANTS = WarframeBombBayDoorVariant.values().length;
+    private static final VoxelShape[][] CLOSED_SHAPES = new VoxelShape[VARIANTS][4];
+    private static final VoxelShape[][] OPEN_SHAPES = new VoxelShape[VARIANTS][4];
+    private static final Map<BlockState, VoxelShape> SHAPE_CACHE = new ConcurrentHashMap<>();
 
     static {
         double top = 16.0D - THICKNESS;
@@ -75,7 +85,20 @@ public class WarframeBombBayDoorBlock extends BaseEntityBlock implements Warfram
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(VARIANT, WarframeBombBayDoorVariant.SPLIT)
+                .setValue(HALF, WarframeHorizontalSlabPosition.TOP)
                 .setValue(OPEN, false));
+    }
+
+    public static int getHeight(BlockState state) {
+        return switch (state.getValue(HALF)) {
+            case TOP -> TOP_HEIGHT;
+            case CENTER -> CENTER_HEIGHT;
+            case BOTTOM -> BOTTOM_HEIGHT;
+        };
+    }
+
+    public int dropPixels(BlockState state) {
+        return TOP_HEIGHT - getHeight(state);
     }
 
     private static VoxelShape oriented(Direction facing, double x1, double y1, double z1, double x2, double y2, double z2) {
@@ -122,9 +145,15 @@ public class WarframeBombBayDoorBlock extends BaseEntityBlock implements Warfram
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE_CACHE.computeIfAbsent(state, this::computeShape);
+    }
+
+    private VoxelShape computeShape(BlockState state) {
         int variant = state.getValue(VARIANT).ordinal();
         int facing = state.getValue(FACING).get2DDataValue();
-        return state.getValue(OPEN) ? OPEN_SHAPES[variant][facing] : CLOSED_SHAPES[variant][facing];
+        VoxelShape base = state.getValue(OPEN) ? OPEN_SHAPES[variant][facing] : CLOSED_SHAPES[variant][facing];
+        int drop = dropPixels(state);
+        return drop == 0 ? base : base.move(0.0D, -drop / 16.0D, 0.0D);
     }
 
     @Override
@@ -164,12 +193,32 @@ public class WarframeBombBayDoorBlock extends BaseEntityBlock implements Warfram
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, VARIANT, OPEN);
+        builder.add(FACING, VARIANT, HALF, OPEN);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        return this.defaultBlockState()
+                .setValue(FACING, context.getHorizontalDirection().getOpposite())
+                .setValue(HALF, placementHalf(context));
+    }
+
+    private static WarframeHorizontalSlabPosition placementHalf(BlockPlaceContext context) {
+        Direction face = context.getClickedFace();
+        if (face == Direction.UP) {
+            return WarframeHorizontalSlabPosition.BOTTOM;
+        }
+        if (face == Direction.DOWN) {
+            return WarframeHorizontalSlabPosition.TOP;
+        }
+        double relY = context.getClickLocation().y - (double) context.getClickedPos().getY();
+        if (relY > 2.0D / 3.0D) {
+            return WarframeHorizontalSlabPosition.TOP;
+        }
+        if (relY < 1.0D / 3.0D) {
+            return WarframeHorizontalSlabPosition.BOTTOM;
+        }
+        return WarframeHorizontalSlabPosition.CENTER;
     }
 
     @Override
@@ -221,6 +270,4 @@ public class WarframeBombBayDoorBlock extends BaseEntityBlock implements Warfram
         }
         return getShape(state, level, pos, context);
     }
-
-
 }
