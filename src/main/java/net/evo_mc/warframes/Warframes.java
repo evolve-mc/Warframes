@@ -16,11 +16,13 @@ import net.evo_mc.warframes.item.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -31,6 +33,8 @@ import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.evo_mc.warframes.block.entity.renderer.WarframeGeoMimicTextureCache;
+
 
 @Mod(Warframes.MOD_ID)
 public class Warframes {
@@ -290,6 +294,11 @@ public class Warframes {
             event.registerBlockEntityRenderer(ModBlockEntities.WARFRAME_HORIZONTAL_AIR_BRAKE.get(), WarframeHorizontalAirBrakeRenderer::new);
             event.registerBlockEntityRenderer(ModBlockEntities.WARFRAME_VERTICAL_AIR_BRAKE.get(), WarframeVerticalAirBrakeRenderer::new);
             event.registerBlockEntityRenderer(ModBlockEntities.WARFRAME_BOMB_BAY_DOOR.get(), WarframeBombBayDoorRenderer::new);
+        }
+
+        @SubscribeEvent
+        public static void onRegisterReloadListeners(RegisterClientReloadListenersEvent event) {
+            event.registerReloadListener((ResourceManagerReloadListener) resourceManager -> WarframeGeoMimicTextureCache.clear());
         }
 
 
