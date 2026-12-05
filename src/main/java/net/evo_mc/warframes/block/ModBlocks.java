@@ -158,6 +158,9 @@ public class ModBlocks {
             () -> new WarframeCompressorIntakeCowlBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(4.0f)));
     public static final RegistryObject<Block> AIRFRAME_BOMB_BAY_DOOR = registerBlock("airframe_bomb_bay_door",
             () -> new WarframeBombBayDoorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.ANVIL).noOcclusion().strength(4.0f)));
+    public static final RegistryObject<Block> AIRFRAME_ENCASED_ROTORSHAFT_LAYER = registerBlock("airframe_encased_rotorshaft_layer",
+            () -> new WarframeEncasedRotorshaftLayerBlock(BlockBehaviour.Properties.copy(Blocks.BASALT).sound(SoundType.NETHERITE_BLOCK).noOcclusion()));
+
 
 
     public static final RegistryObject<Block> HEAVYFRAME_BLOCK = registerBlock("heavyframe_block",

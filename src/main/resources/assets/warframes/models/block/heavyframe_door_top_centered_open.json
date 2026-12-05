@@ -1,0 +1,7 @@
+{
+  "parent": "warframes:block/airframe_door_top_centered_open",
+  "textures": {
+    "particle": "warframes:block/heavyframe_block",
+    "texture": "warframes:block/heavyframe_block"
+  }
+}

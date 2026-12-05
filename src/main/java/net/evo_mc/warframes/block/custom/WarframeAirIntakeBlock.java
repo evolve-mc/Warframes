@@ -25,6 +25,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraftforge.fml.ModList;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -193,5 +196,20 @@ public class WarframeAirIntakeBlock extends Block implements WarframeMimicable, 
         super.appendHoverText(pStack, pLevel, pTooltip, pFlag);
         pTooltip.add(Component.translatable("tooltip.warframes.wrench_hint")
                 .withStyle(ChatFormatting.GRAY));
+    }
+
+    @Override
+    public void onPlace(BlockState pState, Level pLevel, BlockPos pPos, BlockState pOldState, boolean pMovedByPiston) {
+        super.onPlace(pState, pLevel, pPos, pOldState, pMovedByPiston);
+        pLevel.scheduleTick(pPos, this, 1);
+    }
+
+    @Override
+    public void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
+        super.tick(pState, pLevel, pPos, pRandom);
+        if (ModList.get().isLoaded("valkyrien_warium")) {
+            WarframeScoopCooling.cool(pLevel, pPos, pState.getValue(FACING), 2.4, 0.1);
+        }
+        pLevel.scheduleTick(pPos, this, 1);
     }
 }

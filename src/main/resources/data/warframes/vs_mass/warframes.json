@@ -439,5 +439,10 @@
     "block": "warframes:airframe_bomb_bay_door",
     "mass": 100.0,
     "priority": 392
+  },
+  {
+    "block": "warframes:airframe_encased_rotorshaft_layer",
+    "mass": 75.0,
+    "priority": 393
   }
 ]
