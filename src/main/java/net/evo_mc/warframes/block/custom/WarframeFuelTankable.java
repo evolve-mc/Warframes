@@ -1,7 +1,9 @@
 package net.evo_mc.warframes.block.custom;
 
 import net.evo_mc.warframes.block.entity.WarframeMimicBlockEntity;
-import net.evo_mc.warframes.item.custom.WrenchItem;
+import net.evo_mc.warframes.block.property.WarframeFuelTankType;
+import net.evo_mc.warframes.block.shared.WarframeMimicable;
+import net.evo_mc.warframes.item.WrenchItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;

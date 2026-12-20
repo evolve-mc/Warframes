@@ -1,6 +1,6 @@
 package net.evo_mc.warframes.block.entity;
 
-import net.evo_mc.warframes.block.custom.WarframeMultiMimicable;
+import net.evo_mc.warframes.block.shared.WarframeMultiMimicable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;

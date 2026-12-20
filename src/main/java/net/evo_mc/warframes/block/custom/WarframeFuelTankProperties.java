@@ -1,7 +1,14 @@
 package net.evo_mc.warframes.block.custom;
 
 import net.evo_mc.warframes.Warframes;
+import net.evo_mc.warframes.block.aero.WarframeSlabWingBlock;
 import net.evo_mc.warframes.block.entity.WarframeMimicBlockEntity;
+import net.evo_mc.warframes.block.basic.WarframeCenteredStairsBlock;
+import net.evo_mc.warframes.block.basic.WarframeSlabBlock;
+import net.evo_mc.warframes.block.basic.WarframeStairsBlock;
+import net.evo_mc.warframes.block.property.WarframeFuelTankType;
+import net.evo_mc.warframes.block.property.WarframeHorizontalSlabPositionDouble;
+import net.evo_mc.warframes.block.property.WarframeSlabType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;

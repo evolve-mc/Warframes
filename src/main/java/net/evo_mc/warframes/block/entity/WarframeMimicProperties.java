@@ -1,6 +1,6 @@
 package net.evo_mc.warframes.block.entity;
 
-import net.evo_mc.warframes.block.custom.WarframeFuelTankType;
+import net.evo_mc.warframes.block.property.WarframeFuelTankType;
 import net.minecraftforge.client.model.data.ModelProperty;
 import net.minecraft.world.level.block.state.BlockState;
 

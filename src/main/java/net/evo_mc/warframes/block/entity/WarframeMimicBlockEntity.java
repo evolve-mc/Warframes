@@ -1,7 +1,8 @@
 package net.evo_mc.warframes.block.entity;
 
-import net.evo_mc.warframes.block.custom.WarframeFuelTankType;
+import net.evo_mc.warframes.block.property.WarframeFuelTankType;
 import net.evo_mc.warframes.block.custom.WarframeFuelTankProperties;
+import net.evo_mc.warframes.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;

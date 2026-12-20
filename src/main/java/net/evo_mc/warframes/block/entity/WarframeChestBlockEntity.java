@@ -1,5 +1,6 @@
 package net.evo_mc.warframes.block.entity;
 
+import net.evo_mc.warframes.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;

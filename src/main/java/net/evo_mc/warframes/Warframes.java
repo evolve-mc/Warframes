@@ -1,15 +1,20 @@
 package net.evo_mc.warframes;
 
 
-import net.evo_mc.warframes.block.ModBlocks;
+import net.evo_mc.warframes.block.layer.WarframeHalfLayerBlock;
+import net.evo_mc.warframes.block.basic.WarframeBoardBlock;
+import net.evo_mc.warframes.block.basic.WarframeHalfPanelBlock;
+import net.evo_mc.warframes.block.basic.WarframeQuarterPanelBlock;
+import net.evo_mc.warframes.block.shared.WarframeMimicable;
+import net.evo_mc.warframes.client.renderer.*;
+import net.evo_mc.warframes.registry.ModBlocks;
 import net.evo_mc.warframes.block.custom.*;
-import net.evo_mc.warframes.block.entity.ModBlockEntities;
+import net.evo_mc.warframes.registry.ModBlockEntities;
 import net.evo_mc.warframes.block.entity.WarframeMimicBlockEntity;
 import net.evo_mc.warframes.block.entity.WarframeMultiMimicBlockEntity;
-import net.evo_mc.warframes.block.entity.renderer.*;
 import net.evo_mc.warframes.config.WarframesServerConfig;
-import net.evo_mc.warframes.item.ModCreativeModeTabs;
-import net.evo_mc.warframes.item.ModItems;
+import net.evo_mc.warframes.registry.ModCreativeModeTabs;
+import net.evo_mc.warframes.registry.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;

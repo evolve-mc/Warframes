@@ -1,6 +1,7 @@
 package net.evo_mc.warframes.block.entity;
 
-import net.evo_mc.warframes.block.custom.WarframeBombBayDoorBlock;
+import net.evo_mc.warframes.block.functional_warium.WarframeBombBayDoorBlock;
+import net.evo_mc.warframes.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;

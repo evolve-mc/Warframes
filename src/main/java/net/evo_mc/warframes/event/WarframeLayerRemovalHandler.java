@@ -1,10 +1,10 @@
 package net.evo_mc.warframes.event;
 
 import net.evo_mc.warframes.Warframes;
-import net.evo_mc.warframes.block.custom.WarframeLayered;
+import net.evo_mc.warframes.block.shared.WarframeLayered;
 import net.evo_mc.warframes.block.entity.WarframeMimicStorage;
 import net.evo_mc.warframes.block.entity.WarframeMultiMimicBlockEntity;
-import net.evo_mc.warframes.item.custom.WrenchItem;
+import net.evo_mc.warframes.item.WrenchItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;

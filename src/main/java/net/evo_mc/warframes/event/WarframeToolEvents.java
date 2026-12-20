@@ -2,8 +2,12 @@ package net.evo_mc.warframes.event;
 
 import net.evo_mc.warframes.Warframes;
 import net.evo_mc.warframes.block.custom.*;
-import net.evo_mc.warframes.item.custom.ScrewdriverItem;
-import net.evo_mc.warframes.item.custom.WrenchItem;
+import net.evo_mc.warframes.block.functional_vanilla.WarframeDoorBlock;
+import net.evo_mc.warframes.block.functional_warium.*;
+import net.evo_mc.warframes.block.shared.WarframeExtendableBlock;
+import net.evo_mc.warframes.block.shared.WarframeShiftableBlock;
+import net.evo_mc.warframes.item.ScrewdriverItem;
+import net.evo_mc.warframes.item.WrenchItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;

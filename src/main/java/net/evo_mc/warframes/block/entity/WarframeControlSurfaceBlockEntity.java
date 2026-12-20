@@ -1,6 +1,7 @@
 package net.evo_mc.warframes.block.entity;
 
-import net.evo_mc.warframes.block.custom.WarframeControlSurfaceBlock;
+import net.evo_mc.warframes.block.aero.WarframeControlSurfaceBlock;
+import net.evo_mc.warframes.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;

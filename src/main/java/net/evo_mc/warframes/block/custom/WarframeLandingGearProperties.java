@@ -1,5 +1,6 @@
 package net.evo_mc.warframes.block.custom;
 
+import net.evo_mc.warframes.block.property.WarframeHorizontalSlabPosition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
