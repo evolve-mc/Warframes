@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "warframes:block/heavyframe_optic"
+    },
+    "facing=east": {
+      "model": "warframes:block/heavyframe_optic",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "warframes:block/heavyframe_optic",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "warframes:block/heavyframe_optic",
+      "y": 270
+    }
+  }
+}

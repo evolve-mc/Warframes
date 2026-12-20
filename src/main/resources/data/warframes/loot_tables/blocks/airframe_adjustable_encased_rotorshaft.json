@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "warframes:airframe_encased_rotorshaft_layer"
+          "name": "warframes:airframe_adjustable_encased_rotorshaft"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "warframes:blocks/airframe_encased_rotorshaft_layer"
+  "random_sequence": "warframes:blocks/airframe_adjustable_encased_rotorshaft"
 }

@@ -101,7 +101,7 @@ public class ModCreativeModeTabs {
                         pOutput.accept(ModBlocks.AIRFRAME_COVERED_AUTOCANNON_BARREL.get());
                         pOutput.accept(ModBlocks.AIRFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get());
                         pOutput.accept(ModBlocks.AIRFRAME_BOMB_BAY_DOOR.get());
-                        pOutput.accept(ModBlocks.AIRFRAME_ENCASED_ROTORSHAFT_LAYER.get());
+                        pOutput.accept(ModBlocks.AIRFRAME_ADJUSTABLE_ENCASED_ROTORSHAFT.get());
 
                         //Heavyframe Standard Blocks
                         pOutput.accept(ModBlocks.HEAVYFRAME_BLOCK.get());
@@ -136,6 +136,7 @@ public class ModCreativeModeTabs {
                         pOutput.accept(ModBlocks.HEAVYFRAME_BUTTON.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_LEVER.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_CHEST.get());
+                        pOutput.accept(ModBlocks.HEAVYFRAME_OPTIC.get());
 
                         //Heavyframe Functional Warium Blocks
                         pOutput.accept(ModBlocks.HEAVYFRAME_COVERED_AUTOCANNON_BARREL.get());

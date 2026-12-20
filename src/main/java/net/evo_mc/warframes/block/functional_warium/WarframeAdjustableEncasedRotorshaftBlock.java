@@ -29,7 +29,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -38,17 +37,17 @@ import net.minecraftforge.fml.ModList;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
-public class WarframeEncasedRotorshaftLayerBlock extends Block implements WarframeMimicable, WarframeExtendableBlock {
+public class WarframeAdjustableEncasedRotorshaftBlock extends Block implements WarframeMimicable, WarframeExtendableBlock {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
-    public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
 
-    public static final int MAX_LAYERS = 5;
-    public static final IntegerProperty LAYERS = IntegerProperty.create("layers", 1, MAX_LAYERS);
+    public static final int MAX_SIZE = 9;
+    public static final int FULL_SIZE = 5;
+    public static final IntegerProperty SIZE = IntegerProperty.create("size", 1, MAX_SIZE);
 
-    private static final int MIN_THICKNESS = 8;
-    private static final int THICKNESS_STEP = 2;
+    private static final double SIZE_STEP = 2.0D;
     private static final int TICK_INTERVAL = 1;
     private static final String WARIUM_ID = "valkyrien_warium";
 
@@ -57,72 +56,63 @@ public class WarframeEncasedRotorshaftLayerBlock extends Block implements Warfra
             new ResourceLocation(Warframes.MOD_ID, "block/kinetic_output_face"),
             new ResourceLocation(Warframes.MOD_ID, "block/shaft"));
 
-    private static final VoxelShape[][] SHAPES = new VoxelShape[MAX_LAYERS + 1][Direction.Axis.values().length];
-    static {
-        for (int layers = 1; layers <= MAX_LAYERS; layers++) {
-            double half = thickness(layers) / 2.0D;
-            double min = 8.0D - half;
-            double max = 8.0D + half;
-            SHAPES[layers][Direction.Axis.X.ordinal()] = Block.box(min, 0.0D, 0.0D, max, 16.0D, 16.0D);
-            SHAPES[layers][Direction.Axis.Y.ordinal()] = Block.box(0.0D, min, 0.0D, 16.0D, max, 16.0D);
-            SHAPES[layers][Direction.Axis.Z.ordinal()] = Block.box(0.0D, 0.0D, min, 16.0D, 16.0D, max);
-        }
-    }
+    private final Map<BlockState, VoxelShape> shapesCache;
 
-    public WarframeEncasedRotorshaftLayerBlock(BlockBehaviour.Properties pProperties) {
+    public WarframeAdjustableEncasedRotorshaftBlock(BlockBehaviour.Properties pProperties) {
         super(pProperties);
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
-                .setValue(AXIS, Direction.Axis.Y)
-                .setValue(LAYERS, 1));
+                .setValue(SIZE, FULL_SIZE));
+        this.shapesCache = this.getShapeForEachState(WarframeAdjustableEncasedRotorshaftBlock::calculateShape);
     }
 
-    public static int thickness(int layers) {
-        return MIN_THICKNESS + (layers - 1) * THICKNESS_STEP;
+    private static VoxelShape calculateShape(BlockState state) {
+        Direction facing = state.getValue(FACING);
+        int size = state.getValue(SIZE);
+        double width = 16.0D;
+        double height = 16.0D;
+        if (size > FULL_SIZE) {
+            width = 16.0D - (size - FULL_SIZE) * SIZE_STEP;
+        } else if (size < FULL_SIZE) {
+            height = 16.0D - (FULL_SIZE - size) * SIZE_STEP;
+        }
+        Direction.Axis widthAxis;
+        Direction.Axis heightAxis;
+        if (facing.getAxis() == Direction.Axis.Y) {
+            widthAxis = Direction.Axis.X;
+            heightAxis = Direction.Axis.Z;
+        } else {
+            widthAxis = facing.getClockWise().getAxis();
+            heightAxis = Direction.Axis.Y;
+        }
+        double[] min = {0.0D, 0.0D, 0.0D};
+        double[] max = {16.0D, 16.0D, 16.0D};
+        min[widthAxis.ordinal()] = (16.0D - width) / 2.0D;
+        max[widthAxis.ordinal()] = 16.0D - min[widthAxis.ordinal()];
+        min[heightAxis.ordinal()] = (16.0D - height) / 2.0D;
+        max[heightAxis.ordinal()] = 16.0D - min[heightAxis.ordinal()];
+        return Block.box(min[0], min[1], min[2], max[0], max[1], max[2]);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING, AXIS, LAYERS);
+        pBuilder.add(FACING, SIZE);
     }
 
     @Override
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
-        return SHAPES[pState.getValue(LAYERS)][pState.getValue(AXIS).ordinal()];
+        return this.shapesCache.get(pState);
     }
 
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext pContext) {
-        Direction clickedFace = pContext.getClickedFace();
-        Direction.Axis axis;
-        if (clickedFace == Direction.UP || clickedFace == Direction.DOWN) {
-            Direction.Axis playerAxis = pContext.getHorizontalDirection().getAxis();
-            axis = playerAxis == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
-        } else {
-            axis = Direction.Axis.Y;
-        }
-        Direction facing = Direction.NORTH;
-        Direction[] lookOrder = pContext.getPlayer() != null
-                ? Direction.orderedByNearest(pContext.getPlayer())
-                : pContext.getNearestLookingDirections();
-        for (Direction looking : lookOrder) {
-            if (looking.getAxis() != axis) {
-                facing = looking.getOpposite();
-                break;
-            }
-        }
-        return this.defaultBlockState().setValue(AXIS, axis).setValue(FACING, facing);
+        return this.defaultBlockState().setValue(FACING, pContext.getClickedFace());
     }
 
     @Override
     public BlockState rotate(BlockState pState, Rotation pRotation) {
-        Direction.Axis axis = pState.getValue(AXIS);
-        if (axis != Direction.Axis.Y
-                && (pRotation == Rotation.CLOCKWISE_90 || pRotation == Rotation.COUNTERCLOCKWISE_90)) {
-            axis = axis == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
-        }
-        return pState.setValue(FACING, pRotation.rotate(pState.getValue(FACING))).setValue(AXIS, axis);
+        return pState.setValue(FACING, pRotation.rotate(pState.getValue(FACING)));
     }
 
     @Override
@@ -147,17 +137,17 @@ public class WarframeEncasedRotorshaftLayerBlock extends Block implements Warfra
 
     @Override
     public int getLayers(BlockState state) {
-        return state.getValue(LAYERS);
+        return state.getValue(SIZE);
     }
 
     @Override
     public BlockState setLayers(BlockState state, int layers) {
-        return state.setValue(LAYERS, layers);
+        return state.setValue(SIZE, layers);
     }
 
     @Override
     public int getMaxLayers() {
-        return MAX_LAYERS;
+        return MAX_SIZE;
     }
 
     @Override

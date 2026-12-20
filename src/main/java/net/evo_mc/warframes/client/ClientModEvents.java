@@ -36,6 +36,7 @@ public class ClientModEvents {
             for (RegistryObject<Block> block : ModBlocks.BLOCKS.getEntries()) {
                 ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout());
             }
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.HEAVYFRAME_OPTIC.get(), RenderType.translucent());
         });
     }
 
@@ -126,7 +127,7 @@ public class ClientModEvents {
                 ModBlocks.AIRFRAME_COMPRESSOR_INTAKE_COWL.get(),
                 ModBlocks.AIRFRAME_QUARTER_PANEL.get(),
                 ModBlocks.AIRFRAME_SHORT_PANEL.get(),
-                ModBlocks.AIRFRAME_ENCASED_ROTORSHAFT_LAYER.get(),
+                ModBlocks.AIRFRAME_ADJUSTABLE_ENCASED_ROTORSHAFT.get(),
 
 
                 ModBlocks.HEAVYFRAME_BLOCK.get(),
@@ -154,7 +155,8 @@ public class ClientModEvents {
                 ModBlocks.HEAVYFRAME_COVERED_AUTOCANNON_BARREL.get(),
                 ModBlocks.HEAVYFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get(),
                 ModBlocks.HEAVYFRAME_QUARTER_PANEL.get(),
-                ModBlocks.HEAVYFRAME_SHORT_PANEL.get()
+                ModBlocks.HEAVYFRAME_SHORT_PANEL.get(),
+                ModBlocks.HEAVYFRAME_OPTIC.get()
         );
 
 

@@ -441,7 +441,7 @@
     "priority": 392
   },
   {
-    "block": "warframes:airframe_encased_rotorshaft_layer",
+    "block": "warframes:airframe_adjustable_encased_rotorshaft",
     "mass": 75.0,
     "priority": 393
   },
@@ -464,5 +464,10 @@
     "block": "warframes:heavyframe_short_panel",
     "mass": 700.0,
     "priority": 397
+  },
+  {
+    "block": "warframes:heavyframe_optic",
+    "mass": 700.0,
+    "priority": 398
   }
 ]

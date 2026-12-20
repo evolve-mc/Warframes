@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "crusty_chunks"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "crusty_chunks:trinitite_glass"
+    },
+    {
+      "item": "warframes:heavyframe_block"
+    }
+  ],
+  "result": {
+    "item": "warframes:heavyframe_optic",
+    "count": 1
+  }
+}

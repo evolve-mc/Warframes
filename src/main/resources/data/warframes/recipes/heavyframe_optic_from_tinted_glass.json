@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:tinted_glass"
+    },
+    {
+      "item": "warframes:heavyframe_block"
+    }
+  ],
+  "result": {
+    "item": "warframes:heavyframe_optic",
+    "count": 1
+  }
+}

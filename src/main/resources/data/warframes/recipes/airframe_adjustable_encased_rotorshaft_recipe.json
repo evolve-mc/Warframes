@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "valkyrien_warium"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "valkyrien_warium:rotorshaft"
+    },
+    {
+      "item": "warframes:airframe_block"
+    }
+  ],
+  "result": {
+    "item": "warframes:airframe_adjustable_encased_rotorshaft",
+    "count": 1
+  }
+}

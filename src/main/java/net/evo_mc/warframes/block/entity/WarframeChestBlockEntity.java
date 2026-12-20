@@ -34,6 +34,16 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
+import net.evo_mc.warframes.block.functional_vanilla.WarframeChestBlock;
+import net.minecraft.core.Direction;
+import net.minecraft.world.CompoundContainer;
+import net.minecraft.world.Container;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.wrapper.InvWrapper;
+import net.minecraft.world.level.block.state.properties.ChestType;
 
 public class WarframeChestBlockEntity extends RandomizableContainerBlockEntity implements GeoBlockEntity, WarframeMimicStorage {
     private static final RawAnimation OPEN = RawAnimation.begin().thenPlayAndHold("animation.airframe_chest.open");
@@ -52,12 +62,12 @@ public class WarframeChestBlockEntity extends RandomizableContainerBlockEntity i
     private final ContainerOpenersCounter openersCounter = new ContainerOpenersCounter() {
         @Override
         protected void onOpen(Level level, BlockPos pos, BlockState state) {
-            playSound(level, pos, SoundEvents.CHEST_OPEN);
+            playSound(level, pos, state, SoundEvents.CHEST_OPEN);
         }
 
         @Override
         protected void onClose(Level level, BlockPos pos, BlockState state) {
-            playSound(level, pos, SoundEvents.CHEST_CLOSE);
+            playSound(level, pos, state, SoundEvents.CHEST_CLOSE);
         }
 
         @Override
@@ -67,7 +77,12 @@ public class WarframeChestBlockEntity extends RandomizableContainerBlockEntity i
 
         @Override
         protected boolean isOwnContainer(Player player) {
-            return player.containerMenu instanceof ChestMenu menu && menu.getContainer() == WarframeChestBlockEntity.this;
+            if (!(player.containerMenu instanceof ChestMenu menu)) {
+                return false;
+            }
+            Container container = menu.getContainer();
+            return container == WarframeChestBlockEntity.this
+                    || (container instanceof CompoundContainer compound && compound.contains(WarframeChestBlockEntity.this));
         }
     };
 
@@ -214,8 +229,23 @@ public class WarframeChestBlockEntity extends RandomizableContainerBlockEntity i
         return super.triggerEvent(id, type);
     }
 
-    private static void playSound(Level level, BlockPos pos, SoundEvent sound) {
-        level.playSound(null, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, sound, SoundSource.BLOCKS, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
+    private static void playSound(Level level, BlockPos pos, BlockState state, SoundEvent sound) {
+        ChestType type = ChestType.SINGLE;
+        if (state.hasProperty(WarframeChestBlock.TYPE)) {
+            type = state.getValue(WarframeChestBlock.TYPE);
+        }
+        if (type == ChestType.LEFT) {
+            return;
+        }
+        double x = pos.getX() + 0.5D;
+        double y = pos.getY() + 0.5D;
+        double z = pos.getZ() + 0.5D;
+        if (type == ChestType.RIGHT) {
+            Direction connected = WarframeChestBlock.getConnectedDirection(state);
+            x += connected.getStepX() * 0.5D;
+            z += connected.getStepZ() * 0.5D;
+        }
+        level.playSound(null, x, y, z, sound, SoundSource.BLOCKS, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
     }
 
     @Override
@@ -235,6 +265,52 @@ public class WarframeChestBlockEntity extends RandomizableContainerBlockEntity i
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.cache;
+    }
+
+    @Nullable
+    private LazyOptional<IItemHandler> chestHandler;
+
+    @Override
+    public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
+        if (cap == ForgeCapabilities.ITEM_HANDLER && !this.remove) {
+            if (this.chestHandler == null) {
+                this.chestHandler = LazyOptional.of(this::createChestHandler);
+            }
+            return this.chestHandler.cast();
+        }
+        return super.getCapability(cap, side);
+    }
+
+    private IItemHandler createChestHandler() {
+        Container container = null;
+        if (this.level != null && getBlockState().getBlock() instanceof WarframeChestBlock) {
+            container = WarframeChestBlock.getContainer(getBlockState(), this.level, this.worldPosition);
+        }
+        if (container == null) {
+            container = this;
+        }
+        return new InvWrapper(container);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void setBlockState(BlockState state) {
+        super.setBlockState(state);
+        resetChestHandler();
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        resetChestHandler();
+    }
+
+    private void resetChestHandler() {
+        if (this.chestHandler != null) {
+            LazyOptional<IItemHandler> old = this.chestHandler;
+            this.chestHandler = null;
+            old.invalidate();
+        }
     }
 
 

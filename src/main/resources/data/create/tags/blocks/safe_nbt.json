@@ -58,6 +58,7 @@
     "warframes:airframe_quarter_panel",
     "warframes:airframe_short_panel",
 
+
     "warframes:heavyframe_block",
     "warframes:heavyframe_slab",
     "warframes:heavyframe_half_slab",
@@ -86,6 +87,7 @@
     "warframes:heavyframe_covered_autocannon_barrel",
     "warframes:heavyframe_covered_rotary_autocannon_barrel",
     "warframes:heavyframe_quarter_panel",
-    "warframes:heavyframe_short_panel"
+    "warframes:heavyframe_short_panel",
+    "warframes:heavyframe_optic"
   ]
 }

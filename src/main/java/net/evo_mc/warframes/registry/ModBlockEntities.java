@@ -85,7 +85,8 @@ public class ModBlockEntities {
                             ModBlocks.HEAVYFRAME_LEVER.get(),
                             ModBlocks.HEAVYFRAME_COVERED_AUTOCANNON_BARREL.get(),
                             ModBlocks.HEAVYFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get(),
-                            ModBlocks.HEAVYFRAME_SHORT_PANEL.get()
+                            ModBlocks.HEAVYFRAME_SHORT_PANEL.get(),
+                            ModBlocks.HEAVYFRAME_OPTIC.get()
                     ).build(null));
 
 
