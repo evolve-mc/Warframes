@@ -57,6 +57,8 @@
     "warframes:airframe_covered_autocannon_barrel",
     "warframes:airframe_covered_rotary_autocannon_barrel",
     "warframes:airframe_air_intake",
-    "warframes:airframe_compressor_intake_cowl"
+    "warframes:airframe_compressor_intake_cowl",
+    "warframes:airframe_quarter_panel",
+    "warframes:airframe_short_panel"
   ]
 }

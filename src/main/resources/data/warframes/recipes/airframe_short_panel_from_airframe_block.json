@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 5,
+  "ingredient": {
+    "item": "warframes:airframe_block"
+  },
+  "result": "warframes:airframe_short_panel"
+}

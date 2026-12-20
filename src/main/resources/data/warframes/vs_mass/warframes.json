@@ -444,5 +444,25 @@
     "block": "warframes:airframe_encased_rotorshaft_layer",
     "mass": 75.0,
     "priority": 393
+  },
+  {
+    "block": "warframes:airframe_quarter_panel",
+    "mass": 25.0,
+    "priority": 394
+  },
+  {
+    "block": "warframes:heavyframe_quarter_panel",
+    "mass": 700.0,
+    "priority": 395
+  },
+  {
+    "block": "warframes:airframe_short_panel",
+    "mass": 25.0,
+    "priority": 396
+  },
+  {
+    "block": "warframes:heavyframe_short_panel",
+    "mass": 700.0,
+    "priority": 397
   }
 ]

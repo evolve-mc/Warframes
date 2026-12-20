@@ -31,7 +31,9 @@ public class ModCreativeModeTabs {
                         pOutput.accept(ModBlocks.AIRFRAME_HALF_SLAB.get());
                         pOutput.accept(ModBlocks.AIRFRAME_QUARTER_SLAB.get());
                         pOutput.accept(ModBlocks.AIRFRAME_PANEL.get());
+                        pOutput.accept(ModBlocks.AIRFRAME_SHORT_PANEL.get());
                         pOutput.accept(ModBlocks.AIRFRAME_HALF_PANEL.get());
+                        pOutput.accept(ModBlocks.AIRFRAME_QUARTER_PANEL.get());
                         pOutput.accept(ModBlocks.AIRFRAME_NOSE_CONE.get());
                         pOutput.accept(ModBlocks.AIRFRAME_STEPPED_PYRAMID.get());
                         pOutput.accept(ModBlocks.AIRFRAME_BOARD.get());
@@ -108,7 +110,9 @@ public class ModCreativeModeTabs {
                         pOutput.accept(ModBlocks.HEAVYFRAME_HALF_SLAB.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_QUARTER_SLAB.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_PANEL.get());
+                        pOutput.accept(ModBlocks.HEAVYFRAME_SHORT_PANEL.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_HALF_PANEL.get());
+                        pOutput.accept(ModBlocks.HEAVYFRAME_QUARTER_PANEL.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_NOSE_CONE.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_STEPPED_PYRAMID.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_BOARD.get());

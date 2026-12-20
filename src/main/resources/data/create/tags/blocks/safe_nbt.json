@@ -55,6 +55,9 @@
     "warframes:airframe_vertical_half_control_surface",
     "warframes:airframe_horizontal_air_brake",
     "warframes:airframe_vertical_air_brake",
+    "warframes:airframe_quarter_panel",
+    "warframes:airframe_short_panel",
+
     "warframes:heavyframe_block",
     "warframes:heavyframe_slab",
     "warframes:heavyframe_half_slab",
@@ -81,6 +84,8 @@
     "warframes:heavyframe_button",
     "warframes:heavyframe_lever",
     "warframes:heavyframe_covered_autocannon_barrel",
-    "warframes:heavyframe_covered_rotary_autocannon_barrel"
+    "warframes:heavyframe_covered_rotary_autocannon_barrel",
+    "warframes:heavyframe_quarter_panel",
+    "warframes:heavyframe_short_panel"
   ]
 }

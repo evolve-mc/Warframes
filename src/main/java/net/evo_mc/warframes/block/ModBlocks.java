@@ -160,7 +160,8 @@ public class ModBlocks {
             () -> new WarframeBombBayDoorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.ANVIL).noOcclusion().strength(4.0f)));
     public static final RegistryObject<Block> AIRFRAME_ENCASED_ROTORSHAFT_LAYER = registerBlock("airframe_encased_rotorshaft_layer",
             () -> new WarframeEncasedRotorshaftLayerBlock(BlockBehaviour.Properties.copy(Blocks.BASALT).sound(SoundType.NETHERITE_BLOCK).noOcclusion()));
-
+    public static final RegistryObject<Block> AIRFRAME_QUARTER_PANEL = registerBlock("airframe_quarter_panel",
+            () -> new WarframeQuarterPanelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(4.0f).forceSolidOn()));
 
 
     public static final RegistryObject<Block> HEAVYFRAME_BLOCK = registerBlock("heavyframe_block",
@@ -219,6 +220,13 @@ public class ModBlocks {
             () -> new WarframeCoveredAutocannonBarrelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
     public static final RegistryObject<Block> HEAVYFRAME_COVERED_ROTARY_AUTOCANNON_BARREL = registerBlock("heavyframe_covered_rotary_autocannon_barrel",
             () -> new WarframeCoveredAutocannonBarrelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
+    public static final RegistryObject<Block> HEAVYFRAME_QUARTER_PANEL = registerBlock("heavyframe_quarter_panel",
+            () -> new WarframeQuarterPanelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f).forceSolidOn()));
+    public static final RegistryObject<Block> AIRFRAME_SHORT_PANEL = registerBlock("airframe_short_panel",
+            () -> new WarframeShortPanelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(4.0f)));
+    public static final RegistryObject<Block> HEAVYFRAME_SHORT_PANEL = registerBlock("heavyframe_short_panel",
+            () -> new WarframeShortPanelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
+
 
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {
         RegistryObject<T> toReturn = BLOCKS.register(name, block);

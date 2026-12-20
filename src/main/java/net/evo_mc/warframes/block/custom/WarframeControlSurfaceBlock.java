@@ -36,6 +36,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 import java.util.List;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 
 public class WarframeControlSurfaceBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable, WarframeExtendableBlock, WarframeShiftableBlock {
     public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 4);
@@ -45,6 +48,8 @@ public class WarframeControlSurfaceBlock extends BaseEntityBlock implements Enti
 
     public static final int MAX_LAYERS = 13;
     public static final IntegerProperty LAYERS = IntegerProperty.create("layers", 1, MAX_LAYERS);
+    public static final BooleanProperty ALTERNATE = BooleanProperty.create("alternate");
+    public static final int MIN_ALTERNATE_LAYERS = 6;
 
     private static final String[] MODEL_NAMES = new String[MAX_LAYERS + 1];
     static {
@@ -70,6 +75,7 @@ public class WarframeControlSurfaceBlock extends BaseEntityBlock implements Enti
                 .setValue(ANIMATION, 0)
                 .setValue(HALF, WarframeHorizontalSlabPosition.CENTER)
                 .setValue(LAYERS, 5)
+                .setValue(ALTERNATE, false)
                 .setValue(OFFSET, WarframeVerticalOffset.NONE));
     }
 
@@ -78,7 +84,11 @@ public class WarframeControlSurfaceBlock extends BaseEntityBlock implements Enti
     }
 
     public String getModelName(BlockState state) {
-        return MODEL_NAMES[state.getValue(LAYERS)];
+        int layers = state.getValue(LAYERS);
+        if (state.getValue(ALTERNATE) && layers >= MIN_ALTERNATE_LAYERS) {
+            return MODEL_NAMES[layers] + "_alternate";
+        }
+        return MODEL_NAMES[layers];
     }
 
     @Override
@@ -158,7 +168,7 @@ public class WarframeControlSurfaceBlock extends BaseEntityBlock implements Enti
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ANIMATION, HALF, LAYERS, OFFSET);
+        builder.add(FACING, ANIMATION, HALF, LAYERS, OFFSET, ALTERNATE);
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext context) {
@@ -199,7 +209,18 @@ public class WarframeControlSurfaceBlock extends BaseEntityBlock implements Enti
     }
 
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        return mimicUse(state, world, pos, player, hand, hit);
+        InteractionResult mimic = mimicUse(state, world, pos, player, hand, hit);
+        if (mimic != InteractionResult.PASS) {
+            return mimic;
+        }
+        if (hand != InteractionHand.MAIN_HAND || !player.getItemInHand(hand).isEmpty()) {
+            return InteractionResult.PASS;
+        }
+        if (!world.isClientSide()) {
+            world.setBlock(pos, state.cycle(ALTERNATE), Block.UPDATE_ALL);
+            world.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.6F, state.getValue(ALTERNATE) ? 0.8F : 1.1F);
+        }
+        return InteractionResult.sidedSuccess(world.isClientSide());
     }
 
     public void setPlacedBy(Level world, BlockPos pos, BlockState state, net.minecraft.world.entity.LivingEntity placer, net.minecraft.world.item.ItemStack stack) {
@@ -225,6 +246,8 @@ public class WarframeControlSurfaceBlock extends BaseEntityBlock implements Enti
         tooltip.add(Component.translatable("tooltip.warframes.wrench_hint")
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.warframes.size_physics")
+                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.warframes.alternate_style_hint")
                 .withStyle(ChatFormatting.GRAY));
     }
 

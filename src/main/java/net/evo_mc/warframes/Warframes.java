@@ -2,10 +2,7 @@ package net.evo_mc.warframes;
 
 
 import net.evo_mc.warframes.block.ModBlocks;
-import net.evo_mc.warframes.block.custom.WarframeBoardBlock;
-import net.evo_mc.warframes.block.custom.WarframeHalfLayerBlock;
-import net.evo_mc.warframes.block.custom.WarframeHalfPanelBlock;
-import net.evo_mc.warframes.block.custom.WarframeMimicable;
+import net.evo_mc.warframes.block.custom.*;
 import net.evo_mc.warframes.block.entity.ModBlockEntities;
 import net.evo_mc.warframes.block.entity.WarframeMimicBlockEntity;
 import net.evo_mc.warframes.block.entity.WarframeMultiMimicBlockEntity;
@@ -33,7 +30,6 @@ import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.evo_mc.warframes.block.custom.WarframeFuelMassProvider;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 @Mod(Warframes.MOD_ID)
@@ -125,6 +121,8 @@ public class Warframes {
                 ItemBlockRenderTypes.setRenderLayer(ModBlocks.AIRFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get(), RenderType.cutout());
                 ItemBlockRenderTypes.setRenderLayer(ModBlocks.AIRFRAME_AIR_INTAKE.get(), RenderType.cutout());
                 ItemBlockRenderTypes.setRenderLayer(ModBlocks.AIRFRAME_COMPRESSOR_INTAKE_COWL.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ModBlocks.AIRFRAME_QUARTER_PANEL.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ModBlocks.AIRFRAME_SHORT_PANEL.get(), RenderType.cutout());
 
                 ItemBlockRenderTypes.setRenderLayer(ModBlocks.HEAVYFRAME_BLOCK.get(), RenderType.cutout());
                 ItemBlockRenderTypes.setRenderLayer(ModBlocks.HEAVYFRAME_SLAB.get(), RenderType.cutout());
@@ -153,6 +151,8 @@ public class Warframes {
                 ItemBlockRenderTypes.setRenderLayer(ModBlocks.HEAVYFRAME_LEVER.get(), RenderType.cutout());
                 ItemBlockRenderTypes.setRenderLayer(ModBlocks.HEAVYFRAME_COVERED_AUTOCANNON_BARREL.get(), RenderType.cutout());
                 ItemBlockRenderTypes.setRenderLayer(ModBlocks.HEAVYFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ModBlocks.HEAVYFRAME_QUARTER_PANEL.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ModBlocks.HEAVYFRAME_SHORT_PANEL.get(), RenderType.cutout());
             });
         }
 
@@ -173,6 +173,9 @@ public class Warframes {
                 }
                 if (block instanceof WarframeHalfLayerBlock || block instanceof WarframeHalfPanelBlock) {
                     return new WarframeHalfLayerMimicBakedModel(originalModel);
+                }
+                if (block instanceof WarframeQuarterPanelBlock) {
+                    return new WarframeQuarterPanelMimicBakedModel(originalModel);
                 }
                 if (block instanceof WarframeMimicable) {
                     return new WarframeMimicBakedModel(originalModel);
@@ -238,6 +241,8 @@ public class Warframes {
                     ModBlocks.AIRFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get(),
                     ModBlocks.AIRFRAME_AIR_INTAKE.get(),
                     ModBlocks.AIRFRAME_COMPRESSOR_INTAKE_COWL.get(),
+                    ModBlocks.AIRFRAME_QUARTER_PANEL.get(),
+                    ModBlocks.AIRFRAME_SHORT_PANEL.get(),
 
 
                     ModBlocks.HEAVYFRAME_BLOCK.get(),
@@ -263,7 +268,10 @@ public class Warframes {
                     ModBlocks.HEAVYFRAME_BUTTON.get(),
                     ModBlocks.HEAVYFRAME_LEVER.get(),
                     ModBlocks.HEAVYFRAME_COVERED_AUTOCANNON_BARREL.get(),
-                    ModBlocks.HEAVYFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get());
+                    ModBlocks.HEAVYFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get(),
+                    ModBlocks.HEAVYFRAME_QUARTER_PANEL.get(),
+                    ModBlocks.HEAVYFRAME_SHORT_PANEL.get()
+            );
 
 
             event.register((state, level, pos, tintIndex) -> {
@@ -299,6 +307,7 @@ public class Warframes {
             event.registerBlockEntityRenderer(ModBlockEntities.WARFRAME_HORIZONTAL_AIR_BRAKE.get(), WarframeHorizontalAirBrakeRenderer::new);
             event.registerBlockEntityRenderer(ModBlockEntities.WARFRAME_VERTICAL_AIR_BRAKE.get(), WarframeVerticalAirBrakeRenderer::new);
             event.registerBlockEntityRenderer(ModBlockEntities.WARFRAME_BOMB_BAY_DOOR.get(), WarframeBombBayDoorRenderer::new);
+
         }
 
         @SubscribeEvent

@@ -5,6 +5,8 @@ import net.evo_mc.warframes.util.WarframeAerodynamics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -38,6 +40,7 @@ import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 public class WarframeVerticalControlSurfaceBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable, WarframeExtendableBlock {
     public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 4);
@@ -47,6 +50,8 @@ public class WarframeVerticalControlSurfaceBlock extends BaseEntityBlock impleme
 
     public static final int MAX_LAYERS = 13;
     public static final IntegerProperty LAYERS = IntegerProperty.create("layers", 1, MAX_LAYERS);
+    public static final BooleanProperty ALTERNATE = BooleanProperty.create("alternate");
+    public static final int MIN_ALTERNATE_LAYERS = 6;
 
     private static final String[] MODEL_NAMES = new String[MAX_LAYERS + 1];
     static {
@@ -71,7 +76,8 @@ public class WarframeVerticalControlSurfaceBlock extends BaseEntityBlock impleme
                 .setValue(FACING, Direction.NORTH)
                 .setValue(ANIMATION, 0)
                 .setValue(AEROFOIL, WarframeVerticalSlabPosition.CENTER)
-                .setValue(LAYERS, 5));
+                .setValue(LAYERS, 5)
+                .setValue(ALTERNATE, false));
     }
 
     public double getLength(BlockState state) {
@@ -79,7 +85,11 @@ public class WarframeVerticalControlSurfaceBlock extends BaseEntityBlock impleme
     }
 
     public String getModelName(BlockState state) {
-        return MODEL_NAMES[state.getValue(LAYERS)];
+        int layers = state.getValue(LAYERS);
+        if (state.getValue(ALTERNATE) && layers >= MIN_ALTERNATE_LAYERS) {
+            return MODEL_NAMES[layers] + "_alternate";
+        }
+        return MODEL_NAMES[layers];
     }
 
     @Override
@@ -175,7 +185,7 @@ public class WarframeVerticalControlSurfaceBlock extends BaseEntityBlock impleme
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ANIMATION, AEROFOIL, LAYERS);
+        builder.add(FACING, ANIMATION, AEROFOIL, LAYERS, ALTERNATE);
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext context) {
@@ -230,7 +240,18 @@ public class WarframeVerticalControlSurfaceBlock extends BaseEntityBlock impleme
     }
 
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        return mimicUse(state, world, pos, player, hand, hit);
+        InteractionResult mimic = mimicUse(state, world, pos, player, hand, hit);
+        if (mimic != InteractionResult.PASS) {
+            return mimic;
+        }
+        if (hand != InteractionHand.MAIN_HAND || !player.getItemInHand(hand).isEmpty()) {
+            return InteractionResult.PASS;
+        }
+        if (!world.isClientSide()) {
+            world.setBlock(pos, state.cycle(ALTERNATE), Block.UPDATE_ALL);
+            world.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.6F, state.getValue(ALTERNATE) ? 0.8F : 1.1F);
+        }
+        return InteractionResult.sidedSuccess(world.isClientSide());
     }
 
     public void setPlacedBy(Level world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {

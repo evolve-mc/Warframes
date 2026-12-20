@@ -59,6 +59,8 @@ public class ModBlockEntities {
                             ModBlocks.AIRFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get(),
                             ModBlocks.AIRFRAME_AIR_INTAKE.get(),
                             ModBlocks.AIRFRAME_COMPRESSOR_INTAKE_COWL.get(),
+                            ModBlocks.AIRFRAME_SHORT_PANEL.get(),
+
                             ModBlocks.HEAVYFRAME_BLOCK.get(),
                             ModBlocks.HEAVYFRAME_SLAB.get(),
                             ModBlocks.HEAVYFRAME_HALF_SLAB.get(),
@@ -82,7 +84,8 @@ public class ModBlockEntities {
                             ModBlocks.HEAVYFRAME_BUTTON.get(),
                             ModBlocks.HEAVYFRAME_LEVER.get(),
                             ModBlocks.HEAVYFRAME_COVERED_AUTOCANNON_BARREL.get(),
-                            ModBlocks.HEAVYFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get()
+                            ModBlocks.HEAVYFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get(),
+                            ModBlocks.HEAVYFRAME_SHORT_PANEL.get()
                     ).build(null));
 
 
@@ -136,6 +139,13 @@ public class ModBlockEntities {
                     ModBlocks.AIRFRAME_HALF_PANEL.get(),
                     ModBlocks.HEAVYFRAME_HALF_LAYER.get(),
                     ModBlocks.HEAVYFRAME_HALF_PANEL.get()
+            ).build(null));
+
+    public static final RegistryObject<BlockEntityType<WarframeQuarterPanelBlockEntity>> WARFRAME_QUARTER_PANEL_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("warframe_quarter_panel_be", () ->
+                    BlockEntityType.Builder.of(WarframeQuarterPanelBlockEntity::new,
+                    ModBlocks.AIRFRAME_QUARTER_PANEL.get(),
+                    ModBlocks.HEAVYFRAME_QUARTER_PANEL.get()
             ).build(null));
 
     public static final RegistryObject<BlockEntityType<WarframeBombBayDoorBlockEntity>> WARFRAME_BOMB_BAY_DOOR =

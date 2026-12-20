@@ -1,0 +1,278 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "down",
+        "negative_negative": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "x": 90,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "negative_positive": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "x": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "positive_negative": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "x": 90,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "positive_positive": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "x": 90,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "negative_negative": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "x": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "negative_positive": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "x": 270,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "positive_negative": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "x": 270,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "positive_positive": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "x": 270,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "negative_negative": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "negative_positive": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel_mirrored",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "positive_negative": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel_mirrored",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "positive_positive": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "negative_negative": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel_mirrored",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "negative_positive": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "positive_negative": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "positive_positive": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel_mirrored",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "negative_negative": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel_mirrored",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "negative_positive": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "positive_negative": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "positive_positive": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel_mirrored",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "negative_negative": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "negative_positive": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel_mirrored",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "positive_negative": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel_mirrored",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "positive_positive": "true"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_quarter_panel",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    }
+  ]
+}
