@@ -2,7 +2,7 @@ package net.evo_mc.warframes.block.functional_warium;
 
 import net.evo_mc.warframes.Warframes;
 import net.evo_mc.warframes.block.shared.WarframeEraBlock;
-import net.evo_mc.warframes.block.shared.WarframeLayered;
+import net.evo_mc.warframes.block.shared.WarframeWrenchRemovable;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -39,7 +39,7 @@ import net.evo_mc.warframes.registry.ModBlocks;
 import net.minecraft.sounds.SoundSource;
 import java.util.ArrayList;
 
-public class WarframeEraPanelBlock extends Block implements WarframeMimicable, WarframeLayered, WarframeEraBlock {
+public class WarframeEraPanelBlock extends Block implements WarframeMimicable, WarframeWrenchRemovable, WarframeEraBlock {
     public static final int MAX_LAYERS = 7;
     public static final int MAX_TILES = 4;
     public static final double PLATING_MASS = 700.0D;
@@ -86,7 +86,7 @@ public class WarframeEraPanelBlock extends Block implements WarframeMimicable, W
 
     @Nullable
     @Override
-    public BlockState removeLayer(BlockState state, BlockHitResult hitResult) {
+    public BlockState removePiece(BlockState state, BlockHitResult hitResult) {
         int layers = state.getValue(LAYERS);
         BlockState result;
         if (layers > 1) {
@@ -143,7 +143,7 @@ public class WarframeEraPanelBlock extends Block implements WarframeMimicable, W
     }
 
     @Override
-    public List<ItemStack> getRemovedLayerItems(BlockState state, BlockState reduced) {
+    public List<ItemStack> getRemovedPieceItems(BlockState state, BlockState reduced) {
         List<ItemStack> items = new ArrayList<>();
         if (!reduced.isAir()) {
             items.add(new ItemStack(ModBlocks.HEAVYFRAME_LAYER.get()));

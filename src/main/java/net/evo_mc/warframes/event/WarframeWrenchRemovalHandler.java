@@ -1,7 +1,7 @@
 package net.evo_mc.warframes.event;
 
 import net.evo_mc.warframes.Warframes;
-import net.evo_mc.warframes.block.shared.WarframeLayered;
+import net.evo_mc.warframes.block.shared.WarframeWrenchRemovable;
 import net.evo_mc.warframes.block.entity.WarframeMimicStorage;
 import net.evo_mc.warframes.block.entity.WarframeMultiMimicBlockEntity;
 import net.evo_mc.warframes.item.WrenchItem;
@@ -22,14 +22,14 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
-
+import net.evo_mc.warframes.config.WarframesServerConfig;
 import javax.annotation.Nullable;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
 @Mod.EventBusSubscriber(modid = Warframes.MOD_ID)
-public class WarframeLayerRemovalHandler {
+public class WarframeWrenchRemovalHandler {
 
     private static final int COOLDOWN_TICKS = 4;
 
@@ -44,7 +44,7 @@ public class WarframeLayerRemovalHandler {
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof WarframeLayered layered)) {
+        if (!(state.getBlock() instanceof WarframeWrenchRemovable layered)) {
             return;
         }
 
@@ -56,7 +56,7 @@ public class WarframeLayerRemovalHandler {
             return;
         }
 
-        BlockState reduced = layered.removeLayer(state, hitResult(player, level, pos, event.getFace()));
+        BlockState reduced = layered.removePiece(state, hitResult(player, level, pos, event.getFace()));
         if (reduced == null) {
             return;
         }
@@ -78,11 +78,18 @@ public class WarframeLayerRemovalHandler {
         }
 
         if (!creative) {
-            for (ItemStack stack : layered.getRemovedLayerItems(state, reduced)) {
+            for (ItemStack stack : layered.getRemovedPieceItems(state, reduced)) {
                 give(player, stack);
             }
-            for (BlockState mimic : returnedMimics) {
-                give(player, new ItemStack(mimic.getBlock()));
+            if (!creative) {
+                for (ItemStack stack : layered.getRemovedPieceItems(state, reduced)) {
+                    give(player, stack);
+                }
+                if (WarframesServerConfig.shouldConsume()) {
+                    for (BlockState mimic : returnedMimics) {
+                        give(player, new ItemStack(mimic.getBlock()));
+                    }
+                }
             }
         }
 
@@ -138,7 +145,7 @@ public class WarframeLayerRemovalHandler {
         if (ModList.get().isLoaded("valkyrienskies")) {
             try {
                 Class<?> raycast = Class.forName("org.valkyrienskies.mod.common.world.RaycastUtilsKt", true,
-                        WarframeLayerRemovalHandler.class.getClassLoader());
+                        WarframeWrenchRemovalHandler.class.getClassLoader());
                 Method clip = raycast.getMethod("clipIncludeShips", Level.class, ClipContext.class, boolean.class);
                 Object hit = clip.invoke(null, level, context, false);
                 if (hit instanceof BlockHitResult blockHit) {

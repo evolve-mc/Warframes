@@ -29,6 +29,11 @@
     "warframes:heavyframe_chest",
     "warframes:heavyframe_covered_autocannon_barrel",
     "warframes:heavyframe_covered_rotary_autocannon_barrel",
-    "warframes:heavyframe_optic"
+    "warframes:heavyframe_optic",
+    "warframes:heavyframe_quarter_panel",
+    "warframes:heavyframe_short_panel",
+    "warframes:heavyframe_inner_edge_layer",
+    "warframes:heavyframe_inner_edge_half_layer",
+    "warframes:heavyframe_half_strip_layer"
   ]
 }

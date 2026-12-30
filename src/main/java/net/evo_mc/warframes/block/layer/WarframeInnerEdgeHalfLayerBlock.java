@@ -2,7 +2,7 @@ package net.evo_mc.warframes.block.layer;
 
 import net.evo_mc.warframes.block.entity.WarframeHalfLayerBlockEntity;
 import net.evo_mc.warframes.block.property.WarframeEdgePosition;
-import net.evo_mc.warframes.block.shared.WarframeLayered;
+import net.evo_mc.warframes.block.shared.WarframeWrenchRemovable;
 import net.evo_mc.warframes.block.shared.WarframeMultiMimicable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -38,7 +38,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Map;
 
-public class WarframeInnerEdgeHalfLayerBlock extends Block implements WarframeMultiMimicable, WarframeLayered {
+public class WarframeInnerEdgeHalfLayerBlock extends Block implements WarframeMultiMimicable, WarframeWrenchRemovable {
     public static final int MAX_LAYERS = 8;
     public static final int NEGATIVE_HALF = 0;
     public static final int POSITIVE_HALF = 1;
@@ -332,7 +332,7 @@ public class WarframeInnerEdgeHalfLayerBlock extends Block implements WarframeMu
 
     @Nullable
     @Override
-    public BlockState removeLayer(BlockState state, BlockHitResult hitResult) {
+    public BlockState removePiece(BlockState state, BlockHitResult hitResult) {
         int half = getHitHalf(state, hitResult.getBlockPos(), hitResult.getLocation(), hitResult.getDirection());
         int layers = getLayers(state, half);
         if (layers <= 0) {

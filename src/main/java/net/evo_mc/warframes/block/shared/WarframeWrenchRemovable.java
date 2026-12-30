@@ -9,10 +9,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public interface WarframeLayered {
+public interface WarframeWrenchRemovable {
 
     @Nullable
-    default BlockState removeLayer(BlockState state, BlockHitResult hitResult) {
+    default BlockState removePiece(BlockState state, BlockHitResult hitResult) {
         if (!state.hasProperty(BlockStateProperties.LAYERS)) {
             return null;
         }
@@ -20,7 +20,7 @@ public interface WarframeLayered {
         return layers > 1 ? state.setValue(BlockStateProperties.LAYERS, layers - 1) : Blocks.AIR.defaultBlockState();
     }
 
-    default List<ItemStack> getRemovedLayerItems(BlockState state, BlockState reduced) {
+    default List<ItemStack> getRemovedPieceItems(BlockState state, BlockState reduced) {
         return List.of(new ItemStack(state.getBlock()));
     }
 

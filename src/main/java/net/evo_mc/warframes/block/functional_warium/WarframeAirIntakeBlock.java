@@ -1,12 +1,14 @@
 package net.evo_mc.warframes.block.functional_warium;
 
+import net.evo_mc.warframes.block.custom.WarframeIntakeCoolingProcedure;
 import net.evo_mc.warframes.block.shared.WarframeExtendableBlock;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
-import net.evo_mc.warframes.block.custom.WarframeScoopCooling;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,11 +27,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
 import net.minecraftforge.fml.ModList;
 
 import javax.annotation.Nullable;
@@ -40,6 +41,8 @@ public class WarframeAirIntakeBlock extends Block implements WarframeMimicable, 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final int MAX_SIZE = 5;
     public static final IntegerProperty SIZE = IntegerProperty.create("size", 1, MAX_SIZE);
+    public static final int MAX_ROLL = 3;
+    public static final IntegerProperty ROLL = IntegerProperty.create("roll", 0, MAX_ROLL);
 
     private static final int[][][] NORTH_BOXES = {
             {
@@ -98,18 +101,28 @@ public class WarframeAirIntakeBlock extends Block implements WarframeMimicable, 
             }
     };
 
-    private static final VoxelShape[][] SHAPES = new VoxelShape[MAX_SIZE][4];
+    private static final VoxelShape[][][] SHAPES = new VoxelShape[MAX_SIZE][MAX_ROLL + 1][4];
 
     static {
         for (int i = 0; i < MAX_SIZE; i++) {
-            for (Direction facing : Direction.Plane.HORIZONTAL) {
-                VoxelShape shape = Shapes.empty();
-                for (int[] box : NORTH_BOXES[i]) {
-                    shape = Shapes.or(shape, rotate(box, facing));
+            for (int roll = 0; roll <= MAX_ROLL; roll++) {
+                for (Direction facing : Direction.Plane.HORIZONTAL) {
+                    VoxelShape shape = Shapes.empty();
+                    for (int[] box : NORTH_BOXES[i]) {
+                        shape = Shapes.or(shape, rotate(roll(box, roll), facing));
+                    }
+                    SHAPES[i][roll][facing.get2DDataValue()] = shape.optimize();
                 }
-                SHAPES[i][facing.get2DDataValue()] = shape.optimize();
             }
         }
+    }
+
+    private static int[] roll(int[] box, int roll) {
+        int[] rolled = box;
+        for (int i = 0; i < roll; i++) {
+            rolled = new int[]{16 - rolled[4], rolled[0], rolled[2], 16 - rolled[1], rolled[3], rolled[5]};
+        }
+        return rolled;
     }
 
     private static VoxelShape rotate(int[] box, Direction facing) {
@@ -126,18 +139,48 @@ public class WarframeAirIntakeBlock extends Block implements WarframeMimicable, 
         super(pProperties);
         registerDefaultState(stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
-                .setValue(SIZE, 1));
+                .setValue(SIZE, 1)
+                .setValue(ROLL, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING, SIZE);
+        pBuilder.add(FACING, SIZE, ROLL);
     }
 
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext pContext) {
-        return defaultBlockState().setValue(FACING, pContext.getHorizontalDirection().getOpposite());
+        return defaultBlockState()
+                .setValue(FACING, pContext.getHorizontalDirection().getOpposite())
+                .setValue(SIZE, 2)
+                .setValue(ROLL, getHitRoll(pContext));
+    }
+
+    private static int getHitRoll(BlockPlaceContext pContext) {
+        Direction face = pContext.getClickedFace();
+        int roll;
+        if (face.getAxis() == Direction.Axis.Y) {
+            roll = 0;
+        } else {
+            BlockPos pos = pContext.getClickedPos();
+            Vec3 hit = pContext.getClickLocation();
+            Direction right = face.getCounterClockWise();
+            double up = hit.y - pos.getY() - 0.5D;
+            double across = (hit.x - pos.getX() - 0.5D) * right.getStepX() + (hit.z - pos.getZ() - 0.5D) * right.getStepZ();
+            if (Math.abs(up) >= Math.abs(across)) {
+                if (up >= 0.0D) {
+                    roll = 0;
+                } else {
+                    roll = 2;
+                }
+            } else if (across > 0.0D) {
+                roll = 1;
+            } else {
+                roll = 3;
+            }
+        }
+        return roll;
     }
 
     @Override
@@ -147,7 +190,11 @@ public class WarframeAirIntakeBlock extends Block implements WarframeMimicable, 
 
     @Override
     public BlockState mirror(BlockState pState, Mirror pMirror) {
-        return pState.rotate(pMirror.getRotation(pState.getValue(FACING)));
+        BlockState mirrored = pState.rotate(pMirror.getRotation(pState.getValue(FACING)));
+        if (pMirror != Mirror.NONE) {
+            mirrored = mirrored.setValue(ROLL, (4 - pState.getValue(ROLL)) % 4);
+        }
+        return mirrored;
     }
 
     @Override
@@ -191,7 +238,7 @@ public class WarframeAirIntakeBlock extends Block implements WarframeMimicable, 
 
     @Override
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
-        return SHAPES[pState.getValue(SIZE) - 1][pState.getValue(FACING).get2DDataValue()];
+        return SHAPES[pState.getValue(SIZE) - 1][pState.getValue(ROLL)][pState.getValue(FACING).get2DDataValue()];
     }
 
     @Override
@@ -211,7 +258,7 @@ public class WarframeAirIntakeBlock extends Block implements WarframeMimicable, 
     public void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
         super.tick(pState, pLevel, pPos, pRandom);
         if (ModList.get().isLoaded("valkyrien_warium")) {
-            WarframeScoopCooling.cool(pLevel, pPos, pState.getValue(FACING), 2.4, 0.1);
+            WarframeIntakeCoolingProcedure.execute(pLevel, pPos, pState);
         }
         pLevel.scheduleTick(pPos, this, 1);
     }

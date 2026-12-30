@@ -2,6 +2,7 @@ package net.evo_mc.warframes.block.basic;
 
 import net.evo_mc.warframes.block.shared.WarframeMultiMimicable;
 import net.evo_mc.warframes.block.entity.WarframeQuarterPanelBlockEntity;
+import net.evo_mc.warframes.block.shared.WarframeWrenchRemovable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -32,7 +34,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import javax.annotation.Nullable;
 import java.util.Map;
 
-public class WarframeQuarterPanelBlock extends Block implements WarframeMultiMimicable {
+public class WarframeQuarterPanelBlock extends Block implements WarframeMultiMimicable, WarframeWrenchRemovable {
     public static final int NEGATIVE_NEGATIVE_QUARTER = 0;
     public static final int NEGATIVE_POSITIVE_QUARTER = 1;
     public static final int POSITIVE_NEGATIVE_QUARTER = 2;
@@ -257,5 +259,21 @@ public class WarframeQuarterPanelBlock extends Block implements WarframeMultiMim
     @Override
     public RenderShape getRenderShape(BlockState pState) {
         return RenderShape.MODEL;
+    }
+
+    @Nullable
+    @Override
+    public BlockState removePiece(BlockState state, BlockHitResult hitResult) {
+        int hitQuarter = getHitQuarter(state, hitResult.getBlockPos(), hitResult.getLocation(), hitResult.getDirection());
+        if (!hasQuarter(state, hitQuarter)) {
+            return null;
+        }
+        BlockState reduced = state.setValue(getQuarterProperty(hitQuarter), false);
+        for (int quarter = 0; quarter < 4; quarter++) {
+            if (hasQuarter(reduced, quarter)) {
+                return reduced;
+            }
+        }
+        return Blocks.AIR.defaultBlockState();
     }
 }

@@ -2,7 +2,7 @@ package net.evo_mc.warframes.block.layer;
 
 import net.evo_mc.warframes.block.property.WarframeCompassPosition;
 import net.evo_mc.warframes.block.property.WarframeHorizontalSlabPosition;
-import net.evo_mc.warframes.block.shared.WarframeLayeredBlock;
+import net.evo_mc.warframes.block.shared.WarframeWrenchRemovableBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class WarframeHalfStripLayerBlock extends WarframeLayeredBlock {
+public class WarframeHalfStripLayerBlock extends WarframeWrenchRemovableBlock {
     public static final EnumProperty<WarframeHorizontalSlabPosition> HALF =
             EnumProperty.create("half", WarframeHorizontalSlabPosition.class);
     public static final EnumProperty<WarframeCompassPosition> POSITION =

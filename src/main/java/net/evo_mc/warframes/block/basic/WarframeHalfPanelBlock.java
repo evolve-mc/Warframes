@@ -2,6 +2,7 @@ package net.evo_mc.warframes.block.basic;
 
 import net.evo_mc.warframes.block.shared.WarframeMultiMimicable;
 import net.evo_mc.warframes.block.entity.WarframeHalfLayerBlockEntity;
+import net.evo_mc.warframes.block.shared.WarframeWrenchRemovable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -33,7 +35,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import javax.annotation.Nullable;
 import java.util.Map;
 
-public class WarframeHalfPanelBlock extends Block implements WarframeMultiMimicable {
+public class WarframeHalfPanelBlock extends Block implements WarframeMultiMimicable, WarframeWrenchRemovable {
     public static final int NEGATIVE_HALF = 0;
     public static final int POSITIVE_HALF = 1;
     public static final double THICKNESS = 3.0D;
@@ -256,5 +258,19 @@ public class WarframeHalfPanelBlock extends Block implements WarframeMultiMimica
     @Override
     public RenderShape getRenderShape(BlockState pState) {
         return RenderShape.MODEL;
+    }
+
+    @Nullable
+    @Override
+    public BlockState removePiece(BlockState state, BlockHitResult hitResult) {
+        int half = getHitHalf(state, hitResult.getBlockPos(), hitResult.getLocation(), hitResult.getDirection());
+        if (!hasHalf(state, half)) {
+            return null;
+        }
+        BlockState reduced = state.setValue(getHalfProperty(half), false);
+        if (!hasHalf(reduced, NEGATIVE_HALF) && !hasHalf(reduced, POSITIVE_HALF)) {
+            return Blocks.AIR.defaultBlockState();
+        }
+        return reduced;
     }
 }

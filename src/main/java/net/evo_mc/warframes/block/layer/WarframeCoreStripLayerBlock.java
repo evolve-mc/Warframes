@@ -1,6 +1,6 @@
 package net.evo_mc.warframes.block.layer;
 
-import net.evo_mc.warframes.block.shared.WarframeLayeredBlock;
+import net.evo_mc.warframes.block.shared.WarframeWrenchRemovableBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class WarframeCoreStripLayerBlock extends WarframeLayeredBlock {
+public class WarframeCoreStripLayerBlock extends WarframeWrenchRemovableBlock {
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
 
     public WarframeCoreStripLayerBlock(BlockBehaviour.Properties pProperties) {

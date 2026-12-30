@@ -1,98 +1,415 @@
 {
   "variants": {
-    "facing=north,size=1": {
+    "facing=north,roll=0,size=1": {
       "model": "warframes:block/airframe_air_intake_size1",
       "uvlock": true
     },
-    "facing=north,size=2": {
+    "facing=north,roll=1,size=1": {
+      "model": "warframes:block/airframe_air_intake_size1",
+      "uvlock": true
+    },
+    "facing=north,roll=2,size=1": {
+      "model": "warframes:block/airframe_air_intake_size1",
+      "uvlock": true
+    },
+    "facing=north,roll=3,size=1": {
+      "model": "warframes:block/airframe_air_intake_size1",
+      "uvlock": true
+    },
+    "facing=north,roll=0,size=2": {
       "model": "warframes:block/airframe_air_intake_size2",
       "uvlock": true
     },
-    "facing=north,size=3": {
+    "facing=north,roll=1,size=2": {
+      "model": "warframes:block/airframe_air_intake_size2_rolled",
+      "uvlock": true
+    },
+    "facing=north,roll=2,size=2": {
+      "model": "warframes:block/airframe_air_intake_size2",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,roll=3,size=2": {
+      "model": "warframes:block/airframe_air_intake_size2_rolled",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,roll=0,size=3": {
       "model": "warframes:block/airframe_air_intake_size3",
       "uvlock": true
     },
-    "facing=north,size=4": {
+    "facing=north,roll=1,size=3": {
+      "model": "warframes:block/airframe_air_intake_size3_rolled",
+      "uvlock": true
+    },
+    "facing=north,roll=2,size=3": {
+      "model": "warframes:block/airframe_air_intake_size3",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,roll=3,size=3": {
+      "model": "warframes:block/airframe_air_intake_size3_rolled",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,roll=0,size=4": {
       "model": "warframes:block/airframe_air_intake_size4",
       "uvlock": true
     },
-    "facing=north,size=5": {
+    "facing=north,roll=1,size=4": {
+      "model": "warframes:block/airframe_air_intake_size4_rolled",
+      "uvlock": true
+    },
+    "facing=north,roll=2,size=4": {
+      "model": "warframes:block/airframe_air_intake_size4",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,roll=3,size=4": {
+      "model": "warframes:block/airframe_air_intake_size4_rolled",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,roll=0,size=5": {
       "model": "warframes:block/airframe_air_intake_size5",
       "uvlock": true
     },
-    "facing=east,size=1": {
+    "facing=north,roll=1,size=5": {
+      "model": "warframes:block/airframe_air_intake_size5_rolled",
+      "uvlock": true
+    },
+    "facing=north,roll=2,size=5": {
+      "model": "warframes:block/airframe_air_intake_size5",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,roll=3,size=5": {
+      "model": "warframes:block/airframe_air_intake_size5_rolled",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=east,roll=0,size=1": {
       "model": "warframes:block/airframe_air_intake_size1",
       "y": 90,
       "uvlock": true
     },
-    "facing=east,size=2": {
+    "facing=east,roll=1,size=1": {
+      "model": "warframes:block/airframe_air_intake_size1",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,roll=2,size=1": {
+      "model": "warframes:block/airframe_air_intake_size1",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,roll=3,size=1": {
+      "model": "warframes:block/airframe_air_intake_size1",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,roll=0,size=2": {
       "model": "warframes:block/airframe_air_intake_size2",
       "y": 90,
       "uvlock": true
     },
-    "facing=east,size=3": {
+    "facing=east,roll=1,size=2": {
+      "model": "warframes:block/airframe_air_intake_size2_rolled",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,roll=2,size=2": {
+      "model": "warframes:block/airframe_air_intake_size2",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,roll=3,size=2": {
+      "model": "warframes:block/airframe_air_intake_size2_rolled",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,roll=0,size=3": {
       "model": "warframes:block/airframe_air_intake_size3",
       "y": 90,
       "uvlock": true
     },
-    "facing=east,size=4": {
+    "facing=east,roll=1,size=3": {
+      "model": "warframes:block/airframe_air_intake_size3_rolled",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,roll=2,size=3": {
+      "model": "warframes:block/airframe_air_intake_size3",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,roll=3,size=3": {
+      "model": "warframes:block/airframe_air_intake_size3_rolled",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,roll=0,size=4": {
       "model": "warframes:block/airframe_air_intake_size4",
       "y": 90,
       "uvlock": true
     },
-    "facing=east,size=5": {
+    "facing=east,roll=1,size=4": {
+      "model": "warframes:block/airframe_air_intake_size4_rolled",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,roll=2,size=4": {
+      "model": "warframes:block/airframe_air_intake_size4",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,roll=3,size=4": {
+      "model": "warframes:block/airframe_air_intake_size4_rolled",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,roll=0,size=5": {
       "model": "warframes:block/airframe_air_intake_size5",
       "y": 90,
       "uvlock": true
     },
-    "facing=south,size=1": {
+    "facing=east,roll=1,size=5": {
+      "model": "warframes:block/airframe_air_intake_size5_rolled",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,roll=2,size=5": {
+      "model": "warframes:block/airframe_air_intake_size5",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,roll=3,size=5": {
+      "model": "warframes:block/airframe_air_intake_size5_rolled",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=south,roll=0,size=1": {
       "model": "warframes:block/airframe_air_intake_size1",
       "y": 180,
       "uvlock": true
     },
-    "facing=south,size=2": {
+    "facing=south,roll=1,size=1": {
+      "model": "warframes:block/airframe_air_intake_size1",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=2,size=1": {
+      "model": "warframes:block/airframe_air_intake_size1",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=3,size=1": {
+      "model": "warframes:block/airframe_air_intake_size1",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=0,size=2": {
       "model": "warframes:block/airframe_air_intake_size2",
       "y": 180,
       "uvlock": true
     },
-    "facing=south,size=3": {
+    "facing=south,roll=1,size=2": {
+      "model": "warframes:block/airframe_air_intake_size2_rolled",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=2,size=2": {
+      "model": "warframes:block/airframe_air_intake_size2",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=3,size=2": {
+      "model": "warframes:block/airframe_air_intake_size2_rolled",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=0,size=3": {
       "model": "warframes:block/airframe_air_intake_size3",
       "y": 180,
       "uvlock": true
     },
-    "facing=south,size=4": {
+    "facing=south,roll=1,size=3": {
+      "model": "warframes:block/airframe_air_intake_size3_rolled",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=2,size=3": {
+      "model": "warframes:block/airframe_air_intake_size3",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=3,size=3": {
+      "model": "warframes:block/airframe_air_intake_size3_rolled",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=0,size=4": {
       "model": "warframes:block/airframe_air_intake_size4",
       "y": 180,
       "uvlock": true
     },
-    "facing=south,size=5": {
+    "facing=south,roll=1,size=4": {
+      "model": "warframes:block/airframe_air_intake_size4_rolled",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=2,size=4": {
+      "model": "warframes:block/airframe_air_intake_size4",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=3,size=4": {
+      "model": "warframes:block/airframe_air_intake_size4_rolled",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=0,size=5": {
       "model": "warframes:block/airframe_air_intake_size5",
       "y": 180,
       "uvlock": true
     },
-    "facing=west,size=1": {
+    "facing=south,roll=1,size=5": {
+      "model": "warframes:block/airframe_air_intake_size5_rolled",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=2,size=5": {
+      "model": "warframes:block/airframe_air_intake_size5",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,roll=3,size=5": {
+      "model": "warframes:block/airframe_air_intake_size5_rolled",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=west,roll=0,size=1": {
       "model": "warframes:block/airframe_air_intake_size1",
       "y": 270,
       "uvlock": true
     },
-    "facing=west,size=2": {
+    "facing=west,roll=1,size=1": {
+      "model": "warframes:block/airframe_air_intake_size1",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,roll=2,size=1": {
+      "model": "warframes:block/airframe_air_intake_size1",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,roll=3,size=1": {
+      "model": "warframes:block/airframe_air_intake_size1",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,roll=0,size=2": {
       "model": "warframes:block/airframe_air_intake_size2",
       "y": 270,
       "uvlock": true
     },
-    "facing=west,size=3": {
+    "facing=west,roll=1,size=2": {
+      "model": "warframes:block/airframe_air_intake_size2_rolled",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,roll=2,size=2": {
+      "model": "warframes:block/airframe_air_intake_size2",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,roll=3,size=2": {
+      "model": "warframes:block/airframe_air_intake_size2_rolled",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,roll=0,size=3": {
       "model": "warframes:block/airframe_air_intake_size3",
       "y": 270,
       "uvlock": true
     },
-    "facing=west,size=4": {
+    "facing=west,roll=1,size=3": {
+      "model": "warframes:block/airframe_air_intake_size3_rolled",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,roll=2,size=3": {
+      "model": "warframes:block/airframe_air_intake_size3",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,roll=3,size=3": {
+      "model": "warframes:block/airframe_air_intake_size3_rolled",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,roll=0,size=4": {
       "model": "warframes:block/airframe_air_intake_size4",
       "y": 270,
       "uvlock": true
     },
-    "facing=west,size=5": {
+    "facing=west,roll=1,size=4": {
+      "model": "warframes:block/airframe_air_intake_size4_rolled",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,roll=2,size=4": {
+      "model": "warframes:block/airframe_air_intake_size4",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,roll=3,size=4": {
+      "model": "warframes:block/airframe_air_intake_size4_rolled",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,roll=0,size=5": {
       "model": "warframes:block/airframe_air_intake_size5",
       "y": 270,
+      "uvlock": true
+    },
+    "facing=west,roll=1,size=5": {
+      "model": "warframes:block/airframe_air_intake_size5_rolled",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,roll=2,size=5": {
+      "model": "warframes:block/airframe_air_intake_size5",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,roll=3,size=5": {
+      "model": "warframes:block/airframe_air_intake_size5_rolled",
+      "x": 180,
+      "y": 90,
       "uvlock": true
     }
   }

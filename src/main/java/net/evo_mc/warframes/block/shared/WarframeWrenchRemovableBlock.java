@@ -26,13 +26,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import javax.annotation.Nullable;
 import java.util.Map;
 
-public abstract class WarframeLayeredBlock extends Block implements WarframeMimicable, WarframeLayered {
+public abstract class WarframeWrenchRemovableBlock extends Block implements WarframeMimicable, WarframeWrenchRemovable {
     public static final int MAX_LAYERS = 8;
     public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
 
     private final Map<BlockState, VoxelShape> shapesCache;
 
-    protected WarframeLayeredBlock(BlockBehaviour.Properties pProperties) {
+    protected WarframeWrenchRemovableBlock(BlockBehaviour.Properties pProperties) {
         super(pProperties);
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(LAYERS, 1));

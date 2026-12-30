@@ -1,7 +1,7 @@
 package net.evo_mc.warframes.block.aero;
 
 import net.evo_mc.warframes.block.property.WarframeVerticalSlabPosition;
-import net.evo_mc.warframes.block.shared.WarframeLayered;
+import net.evo_mc.warframes.block.shared.WarframeWrenchRemovable;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
 import net.evo_mc.warframes.util.WarframeAerodynamics;
 import net.minecraft.core.BlockPos;
@@ -40,7 +40,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements WarframeMimicable, WarframeLayered {
+public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements WarframeMimicable, WarframeWrenchRemovable {
     public static final int MAX_LAYERS = 8;
     public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;

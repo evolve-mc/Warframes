@@ -1,6 +1,6 @@
 package net.evo_mc.warframes.block.layer;
 
-import net.evo_mc.warframes.block.shared.WarframeLayeredBlock;
+import net.evo_mc.warframes.block.shared.WarframeWrenchRemovableBlock;
 import net.evo_mc.warframes.block.property.WarframeSideStripPosition;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -21,7 +21,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class WarframeSideStripLayerBlock extends WarframeLayeredBlock {
+public class WarframeSideStripLayerBlock extends WarframeWrenchRemovableBlock {
     public static final EnumProperty<WarframeSideStripPosition> POSITION =
             EnumProperty.create("position", WarframeSideStripPosition.class);
 

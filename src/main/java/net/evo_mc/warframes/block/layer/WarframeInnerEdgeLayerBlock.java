@@ -1,7 +1,7 @@
 package net.evo_mc.warframes.block.layer;
 
 import net.evo_mc.warframes.block.property.WarframeEdgePosition;
-import net.evo_mc.warframes.block.shared.WarframeLayeredBlock;
+import net.evo_mc.warframes.block.shared.WarframeWrenchRemovableBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,7 +24,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class WarframeInnerEdgeLayerBlock extends WarframeLayeredBlock {
+public class WarframeInnerEdgeLayerBlock extends WarframeWrenchRemovableBlock {
     public static final EnumProperty<WarframeEdgePosition> POSITION = EnumProperty.create("position", WarframeEdgePosition.class);
     public static final EnumProperty<Half> HALF = BlockStateProperties.HALF;
 

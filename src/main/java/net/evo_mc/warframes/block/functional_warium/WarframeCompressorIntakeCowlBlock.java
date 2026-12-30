@@ -24,6 +24,11 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
+import net.evo_mc.warframes.block.custom.WarframeIntakeCoolingProcedure;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraftforge.fml.ModList;
+
 
 public class WarframeCompressorIntakeCowlBlock extends Block implements WarframeMimicable {
 
@@ -111,6 +116,21 @@ public class WarframeCompressorIntakeCowlBlock extends Block implements Warframe
     public void playerWillDestroy(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer) {
         mimicPlayerWillDestroy(pLevel, pPos, pState, pPlayer);
         super.playerWillDestroy(pLevel, pPos, pState, pPlayer);
+    }
+
+    @Override
+    public void onPlace(BlockState pState, Level pLevel, BlockPos pPos, BlockState pOldState, boolean pMovedByPiston) {
+        super.onPlace(pState, pLevel, pPos, pOldState, pMovedByPiston);
+        pLevel.scheduleTick(pPos, this, 1);
+    }
+
+    @Override
+    public void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
+        super.tick(pState, pLevel, pPos, pRandom);
+        if (ModList.get().isLoaded("valkyrien_warium")) {
+            WarframeIntakeCoolingProcedure.execute(pLevel, pPos, pState);
+        }
+        pLevel.scheduleTick(pPos, this, 1);
     }
 
     @Override

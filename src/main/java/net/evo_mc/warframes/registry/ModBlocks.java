@@ -178,15 +178,15 @@ public class ModBlocks {
 
 
     public static final RegistryObject<Block> HEAVYFRAME_BLOCK = registerBlock("heavyframe_block",
-            () -> new WarframeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
+            () -> new HeavyframeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
     public static final RegistryObject<Block> HEAVYFRAME_SLAB = registerBlock("heavyframe_slab",
-            () -> new WarframeSlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
+            () -> new HeavyframeSlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
     public static final RegistryObject<Block> HEAVYFRAME_HALF_SLAB = registerBlock("heavyframe_half_slab",
             () -> new WarframeHalfSlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f).forceSolidOn()));
     public static final RegistryObject<Block> HEAVYFRAME_QUARTER_SLAB = registerBlock("heavyframe_quarter_slab",
             () -> new WarframeQuarterSlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f).forceSolidOn()));
     public static final RegistryObject<Block> HEAVYFRAME_STAIRS = registerBlock("heavyframe_stairs",
-            () -> new WarframeStairsBlock(() -> HEAVYFRAME_BLOCK.get().defaultBlockState(),BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
+            () -> new HeavyframeStairsBlock(() -> HEAVYFRAME_BLOCK.get().defaultBlockState(),BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
     public static final RegistryObject<Block> HEAVYFRAME_HALF_STAIRS = registerBlock("heavyframe_half_stairs",
             () -> new WarframeHalfStairBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
     public static final RegistryObject<Block> HEAVYFRAME_PANEL = registerBlock("heavyframe_panel",
@@ -196,7 +196,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> HEAVYFRAME_BOARD = registerBlock("heavyframe_board",
             () -> new WarframeBoardBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f).forceSolidOn()));
     public static final RegistryObject<Block> HEAVYFRAME_CENTERED_STAIRS = registerBlock("heavyframe_centered_stairs",
-            () -> new WarframeCenteredStairsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
+            () -> new HeavyframeCenteredStairsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
     public static final RegistryObject<Block> HEAVYFRAME_STEPPED_PYRAMID = registerBlock("heavyframe_stepped_pyramid",
             () -> new WarframeSteppedPyramidBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
     public static final RegistryObject<Block> HEAVYFRAME_NOSE_CONE = registerBlock("heavyframe_nose_cone",
@@ -230,17 +230,17 @@ public class ModBlocks {
     public static final RegistryObject<Block> HEAVYFRAME_CHEST = registerBlock("heavyframe_chest",
             () -> new WarframeChestBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
     public static final RegistryObject<Block> HEAVYFRAME_COVERED_AUTOCANNON_BARREL = registerBlock("heavyframe_covered_autocannon_barrel",
-            () -> new WarframeCoveredAutocannonBarrelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
+            () -> new HeavyframeCoveredAutocannonBarrelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
     public static final RegistryObject<Block> HEAVYFRAME_COVERED_ROTARY_AUTOCANNON_BARREL = registerBlock("heavyframe_covered_rotary_autocannon_barrel",
-            () -> new WarframeCoveredAutocannonBarrelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
+            () -> new HeavyframeCoveredAutocannonBarrelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
     public static final RegistryObject<Block> HEAVYFRAME_QUARTER_PANEL = registerBlock("heavyframe_quarter_panel",
             () -> new WarframeQuarterPanelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f).forceSolidOn()));
     public static final RegistryObject<Block> HEAVYFRAME_SHORT_PANEL = registerBlock("heavyframe_short_panel",
             () -> new WarframeShortPanelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
     public static final RegistryObject<Block> HEAVYFRAME_OPTIC = registerBlock("heavyframe_optic",
-            () -> new WarframeOpticBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
+            () -> new HeavyframeOpticBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f)));
     public static final RegistryObject<Block> HEAVYFRAME_INNER_EDGE_LAYER = registerBlock("heavyframe_inner_edge_layer",
-            () -> new WarframeInnerEdgeLayerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(4.0f).forceSolidOn()));
+            () -> new WarframeInnerEdgeLayerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f).forceSolidOn()));
     public static final RegistryObject<Block> HEAVYFRAME_INNER_EDGE_HALF_LAYER = registerBlock("heavyframe_inner_edge_half_layer",
             () -> new WarframeInnerEdgeHalfLayerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.NETHERITE_BLOCK).noOcclusion().strength(15.0f).forceSolidOn()));
     public static final RegistryObject<Block> HEAVYFRAME_HALF_STRIP_LAYER = registerBlock("heavyframe_half_strip_layer",
