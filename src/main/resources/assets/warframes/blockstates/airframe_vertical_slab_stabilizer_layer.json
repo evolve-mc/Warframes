@@ -1,42 +1,42 @@
 {
   "variants": {
-    "facing=north,aerofoil=left,layers=1": {
+    "facing=north,aerofoil=left,layers=1,lying=false": {
       "model": "warframes:block/airframe_half_layer_height2",
       "x": 90,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=left,layers=2": {
+    "facing=north,aerofoil=left,layers=2,lying=false": {
       "model": "warframes:block/airframe_half_layer_height4",
       "x": 90,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=left,layers=3": {
+    "facing=north,aerofoil=left,layers=3,lying=false": {
       "model": "warframes:block/airframe_half_layer_height6",
       "x": 90,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=left,layers=4": {
+    "facing=north,aerofoil=left,layers=4,lying=false": {
       "model": "warframes:block/airframe_half_layer_height8",
       "x": 90,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=left,layers=5": {
+    "facing=north,aerofoil=left,layers=5,lying=false": {
       "model": "warframes:block/airframe_half_layer_height10",
       "x": 90,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=left,layers=6": {
+    "facing=north,aerofoil=left,layers=6,lying=false": {
       "model": "warframes:block/airframe_half_layer_height12",
       "x": 90,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=left,layers=7": {
+    "facing=north,aerofoil=left,layers=7,lying=false": {
       "model": "warframes:block/airframe_half_layer_height14",
       "x": 90,
       "y": 90,
@@ -48,43 +48,43 @@
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=right,layers=1": {
+    "facing=north,aerofoil=right,layers=1,lying=false": {
       "model": "warframes:block/airframe_half_layer_height2",
       "x": 270,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=right,layers=2": {
+    "facing=north,aerofoil=right,layers=2,lying=false": {
       "model": "warframes:block/airframe_half_layer_height4",
       "x": 270,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=right,layers=3": {
+    "facing=north,aerofoil=right,layers=3,lying=false": {
       "model": "warframes:block/airframe_half_layer_height6",
       "x": 270,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=right,layers=4": {
+    "facing=north,aerofoil=right,layers=4,lying=false": {
       "model": "warframes:block/airframe_half_layer_height8",
       "x": 270,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=right,layers=5": {
+    "facing=north,aerofoil=right,layers=5,lying=false": {
       "model": "warframes:block/airframe_half_layer_height10",
       "x": 270,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=right,layers=6": {
+    "facing=north,aerofoil=right,layers=6,lying=false": {
       "model": "warframes:block/airframe_half_layer_height12",
       "x": 270,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=right,layers=7": {
+    "facing=north,aerofoil=right,layers=7,lying=false": {
       "model": "warframes:block/airframe_half_layer_height14",
       "x": 270,
       "y": 90,
@@ -96,43 +96,43 @@
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=center,layers=1": {
+    "facing=north,aerofoil=center,layers=1,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height2",
       "x": 270,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=center,layers=2": {
+    "facing=north,aerofoil=center,layers=2,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height4",
       "x": 270,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=center,layers=3": {
+    "facing=north,aerofoil=center,layers=3,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height6",
       "x": 270,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=center,layers=4": {
+    "facing=north,aerofoil=center,layers=4,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height8",
       "x": 270,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=center,layers=5": {
+    "facing=north,aerofoil=center,layers=5,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height10",
       "x": 270,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=center,layers=6": {
+    "facing=north,aerofoil=center,layers=6,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height12",
       "x": 270,
       "y": 90,
       "uvlock": true
     },
-    "facing=north,aerofoil=center,layers=7": {
+    "facing=north,aerofoil=center,layers=7,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height14",
       "x": 270,
       "y": 90,
@@ -144,43 +144,43 @@
       "y": 90,
       "uvlock": true
     },
-    "facing=south,aerofoil=left,layers=1": {
+    "facing=south,aerofoil=left,layers=1,lying=false": {
       "model": "warframes:block/airframe_half_layer_height2",
       "x": 90,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=left,layers=2": {
+    "facing=south,aerofoil=left,layers=2,lying=false": {
       "model": "warframes:block/airframe_half_layer_height4",
       "x": 90,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=left,layers=3": {
+    "facing=south,aerofoil=left,layers=3,lying=false": {
       "model": "warframes:block/airframe_half_layer_height6",
       "x": 90,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=left,layers=4": {
+    "facing=south,aerofoil=left,layers=4,lying=false": {
       "model": "warframes:block/airframe_half_layer_height8",
       "x": 90,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=left,layers=5": {
+    "facing=south,aerofoil=left,layers=5,lying=false": {
       "model": "warframes:block/airframe_half_layer_height10",
       "x": 90,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=left,layers=6": {
+    "facing=south,aerofoil=left,layers=6,lying=false": {
       "model": "warframes:block/airframe_half_layer_height12",
       "x": 90,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=left,layers=7": {
+    "facing=south,aerofoil=left,layers=7,lying=false": {
       "model": "warframes:block/airframe_half_layer_height14",
       "x": 90,
       "y": 270,
@@ -192,43 +192,43 @@
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=right,layers=1": {
+    "facing=south,aerofoil=right,layers=1,lying=false": {
       "model": "warframes:block/airframe_half_layer_height2",
       "x": 270,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=right,layers=2": {
+    "facing=south,aerofoil=right,layers=2,lying=false": {
       "model": "warframes:block/airframe_half_layer_height4",
       "x": 270,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=right,layers=3": {
+    "facing=south,aerofoil=right,layers=3,lying=false": {
       "model": "warframes:block/airframe_half_layer_height6",
       "x": 270,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=right,layers=4": {
+    "facing=south,aerofoil=right,layers=4,lying=false": {
       "model": "warframes:block/airframe_half_layer_height8",
       "x": 270,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=right,layers=5": {
+    "facing=south,aerofoil=right,layers=5,lying=false": {
       "model": "warframes:block/airframe_half_layer_height10",
       "x": 270,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=right,layers=6": {
+    "facing=south,aerofoil=right,layers=6,lying=false": {
       "model": "warframes:block/airframe_half_layer_height12",
       "x": 270,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=right,layers=7": {
+    "facing=south,aerofoil=right,layers=7,lying=false": {
       "model": "warframes:block/airframe_half_layer_height14",
       "x": 270,
       "y": 270,
@@ -240,43 +240,43 @@
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=center,layers=1": {
+    "facing=south,aerofoil=center,layers=1,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height2",
       "x": 270,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=center,layers=2": {
+    "facing=south,aerofoil=center,layers=2,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height4",
       "x": 270,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=center,layers=3": {
+    "facing=south,aerofoil=center,layers=3,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height6",
       "x": 270,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=center,layers=4": {
+    "facing=south,aerofoil=center,layers=4,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height8",
       "x": 270,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=center,layers=5": {
+    "facing=south,aerofoil=center,layers=5,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height10",
       "x": 270,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=center,layers=6": {
+    "facing=south,aerofoil=center,layers=6,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height12",
       "x": 270,
       "y": 270,
       "uvlock": true
     },
-    "facing=south,aerofoil=center,layers=7": {
+    "facing=south,aerofoil=center,layers=7,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height14",
       "x": 270,
       "y": 270,
@@ -288,43 +288,43 @@
       "y": 270,
       "uvlock": true
     },
-    "facing=east,aerofoil=left,layers=1": {
+    "facing=east,aerofoil=left,layers=1,lying=false": {
       "model": "warframes:block/airframe_half_layer_height2",
       "x": 90,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=left,layers=2": {
+    "facing=east,aerofoil=left,layers=2,lying=false": {
       "model": "warframes:block/airframe_half_layer_height4",
       "x": 90,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=left,layers=3": {
+    "facing=east,aerofoil=left,layers=3,lying=false": {
       "model": "warframes:block/airframe_half_layer_height6",
       "x": 90,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=left,layers=4": {
+    "facing=east,aerofoil=left,layers=4,lying=false": {
       "model": "warframes:block/airframe_half_layer_height8",
       "x": 90,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=left,layers=5": {
+    "facing=east,aerofoil=left,layers=5,lying=false": {
       "model": "warframes:block/airframe_half_layer_height10",
       "x": 90,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=left,layers=6": {
+    "facing=east,aerofoil=left,layers=6,lying=false": {
       "model": "warframes:block/airframe_half_layer_height12",
       "x": 90,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=left,layers=7": {
+    "facing=east,aerofoil=left,layers=7,lying=false": {
       "model": "warframes:block/airframe_half_layer_height14",
       "x": 90,
       "y": 180,
@@ -336,43 +336,43 @@
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=right,layers=1": {
+    "facing=east,aerofoil=right,layers=1,lying=false": {
       "model": "warframes:block/airframe_half_layer_height2",
       "x": 270,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=right,layers=2": {
+    "facing=east,aerofoil=right,layers=2,lying=false": {
       "model": "warframes:block/airframe_half_layer_height4",
       "x": 270,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=right,layers=3": {
+    "facing=east,aerofoil=right,layers=3,lying=false": {
       "model": "warframes:block/airframe_half_layer_height6",
       "x": 270,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=right,layers=4": {
+    "facing=east,aerofoil=right,layers=4,lying=false": {
       "model": "warframes:block/airframe_half_layer_height8",
       "x": 270,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=right,layers=5": {
+    "facing=east,aerofoil=right,layers=5,lying=false": {
       "model": "warframes:block/airframe_half_layer_height10",
       "x": 270,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=right,layers=6": {
+    "facing=east,aerofoil=right,layers=6,lying=false": {
       "model": "warframes:block/airframe_half_layer_height12",
       "x": 270,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=right,layers=7": {
+    "facing=east,aerofoil=right,layers=7,lying=false": {
       "model": "warframes:block/airframe_half_layer_height14",
       "x": 270,
       "y": 180,
@@ -384,43 +384,43 @@
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=center,layers=1": {
+    "facing=east,aerofoil=center,layers=1,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height2",
       "x": 270,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=center,layers=2": {
+    "facing=east,aerofoil=center,layers=2,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height4",
       "x": 270,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=center,layers=3": {
+    "facing=east,aerofoil=center,layers=3,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height6",
       "x": 270,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=center,layers=4": {
+    "facing=east,aerofoil=center,layers=4,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height8",
       "x": 270,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=center,layers=5": {
+    "facing=east,aerofoil=center,layers=5,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height10",
       "x": 270,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=center,layers=6": {
+    "facing=east,aerofoil=center,layers=6,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height12",
       "x": 270,
       "y": 180,
       "uvlock": true
     },
-    "facing=east,aerofoil=center,layers=7": {
+    "facing=east,aerofoil=center,layers=7,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height14",
       "x": 270,
       "y": 180,
@@ -432,37 +432,37 @@
       "y": 180,
       "uvlock": true
     },
-    "facing=west,aerofoil=left,layers=1": {
+    "facing=west,aerofoil=left,layers=1,lying=false": {
       "model": "warframes:block/airframe_half_layer_height2",
       "x": 90,
       "uvlock": true
     },
-    "facing=west,aerofoil=left,layers=2": {
+    "facing=west,aerofoil=left,layers=2,lying=false": {
       "model": "warframes:block/airframe_half_layer_height4",
       "x": 90,
       "uvlock": true
     },
-    "facing=west,aerofoil=left,layers=3": {
+    "facing=west,aerofoil=left,layers=3,lying=false": {
       "model": "warframes:block/airframe_half_layer_height6",
       "x": 90,
       "uvlock": true
     },
-    "facing=west,aerofoil=left,layers=4": {
+    "facing=west,aerofoil=left,layers=4,lying=false": {
       "model": "warframes:block/airframe_half_layer_height8",
       "x": 90,
       "uvlock": true
     },
-    "facing=west,aerofoil=left,layers=5": {
+    "facing=west,aerofoil=left,layers=5,lying=false": {
       "model": "warframes:block/airframe_half_layer_height10",
       "x": 90,
       "uvlock": true
     },
-    "facing=west,aerofoil=left,layers=6": {
+    "facing=west,aerofoil=left,layers=6,lying=false": {
       "model": "warframes:block/airframe_half_layer_height12",
       "x": 90,
       "uvlock": true
     },
-    "facing=west,aerofoil=left,layers=7": {
+    "facing=west,aerofoil=left,layers=7,lying=false": {
       "model": "warframes:block/airframe_half_layer_height14",
       "x": 90,
       "uvlock": true
@@ -472,37 +472,37 @@
       "x": 90,
       "uvlock": true
     },
-    "facing=west,aerofoil=right,layers=1": {
+    "facing=west,aerofoil=right,layers=1,lying=false": {
       "model": "warframes:block/airframe_half_layer_height2",
       "x": 270,
       "uvlock": true
     },
-    "facing=west,aerofoil=right,layers=2": {
+    "facing=west,aerofoil=right,layers=2,lying=false": {
       "model": "warframes:block/airframe_half_layer_height4",
       "x": 270,
       "uvlock": true
     },
-    "facing=west,aerofoil=right,layers=3": {
+    "facing=west,aerofoil=right,layers=3,lying=false": {
       "model": "warframes:block/airframe_half_layer_height6",
       "x": 270,
       "uvlock": true
     },
-    "facing=west,aerofoil=right,layers=4": {
+    "facing=west,aerofoil=right,layers=4,lying=false": {
       "model": "warframes:block/airframe_half_layer_height8",
       "x": 270,
       "uvlock": true
     },
-    "facing=west,aerofoil=right,layers=5": {
+    "facing=west,aerofoil=right,layers=5,lying=false": {
       "model": "warframes:block/airframe_half_layer_height10",
       "x": 270,
       "uvlock": true
     },
-    "facing=west,aerofoil=right,layers=6": {
+    "facing=west,aerofoil=right,layers=6,lying=false": {
       "model": "warframes:block/airframe_half_layer_height12",
       "x": 270,
       "uvlock": true
     },
-    "facing=west,aerofoil=right,layers=7": {
+    "facing=west,aerofoil=right,layers=7,lying=false": {
       "model": "warframes:block/airframe_half_layer_height14",
       "x": 270,
       "uvlock": true
@@ -512,37 +512,37 @@
       "x": 270,
       "uvlock": true
     },
-    "facing=west,aerofoil=center,layers=1": {
+    "facing=west,aerofoil=center,layers=1,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height2",
       "x": 270,
       "uvlock": true
     },
-    "facing=west,aerofoil=center,layers=2": {
+    "facing=west,aerofoil=center,layers=2,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height4",
       "x": 270,
       "uvlock": true
     },
-    "facing=west,aerofoil=center,layers=3": {
+    "facing=west,aerofoil=center,layers=3,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height6",
       "x": 270,
       "uvlock": true
     },
-    "facing=west,aerofoil=center,layers=4": {
+    "facing=west,aerofoil=center,layers=4,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height8",
       "x": 270,
       "uvlock": true
     },
-    "facing=west,aerofoil=center,layers=5": {
+    "facing=west,aerofoil=center,layers=5,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height10",
       "x": 270,
       "uvlock": true
     },
-    "facing=west,aerofoil=center,layers=6": {
+    "facing=west,aerofoil=center,layers=6,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height12",
       "x": 270,
       "uvlock": true
     },
-    "facing=west,aerofoil=center,layers=7": {
+    "facing=west,aerofoil=center,layers=7,lying=false": {
       "model": "warframes:block/airframe_centered_half_layer_height14",
       "x": 270,
       "uvlock": true
@@ -550,6 +550,874 @@
     "facing=west,aerofoil=center,layers=8": {
       "model": "warframes:block/airframe_slab_center",
       "x": 270,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=1,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=2,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=3,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=4,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=5,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=6,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=7,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=1,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=2,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=3,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=4,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=5,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=6,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=left,layers=7,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=1,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=2,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=3,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=4,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=5,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=6,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=7,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=1,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=2,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=3,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=4,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=5,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=6,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=right,layers=7,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=1,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height2",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=2,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height4",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=3,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height6",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=4,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height8",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=5,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height10",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=6,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height12",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=7,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height14",
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=1,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height2",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=2,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height4",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=3,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height6",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=4,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height8",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=5,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height10",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=6,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height12",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=north,aerofoil=center,layers=7,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height14",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=1,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=2,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=3,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=4,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=5,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=6,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=7,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=1,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=2,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=3,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=4,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=5,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=6,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=left,layers=7,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=1,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=2,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=3,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=4,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=5,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=6,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=7,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=1,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=2,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=3,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=4,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=5,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=6,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=right,layers=7,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=1,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height2",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=2,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height4",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=3,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height6",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=4,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height8",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=5,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height10",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=6,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height12",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=7,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height14",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=1,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height2",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=2,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height4",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=3,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height6",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=4,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height8",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=5,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height10",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=6,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height12",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,aerofoil=center,layers=7,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height14",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=1,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=2,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=3,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=4,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=5,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=6,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=7,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=1,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=2,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=3,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=4,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=5,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=6,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=left,layers=7,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=1,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=2,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=3,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=4,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=5,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=6,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=7,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=1,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=2,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=3,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=4,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=5,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=6,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=right,layers=7,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=1,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height2",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=2,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height4",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=3,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height6",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=4,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height8",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=5,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height10",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=6,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height12",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=7,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height14",
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=1,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height2",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=2,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height4",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=3,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height6",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=4,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height8",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=5,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height10",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=6,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height12",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=south,aerofoil=center,layers=7,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height14",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=1,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=2,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=3,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=4,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=5,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=6,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=7,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=1,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=2,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=3,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=4,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=5,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=6,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=left,layers=7,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=1,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=2,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=3,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=4,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=5,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=6,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=7,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=1,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height2",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=2,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height4",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=3,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height6",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=4,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height8",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=5,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height10",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=6,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height12",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=right,layers=7,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_height14",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=1,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height2",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=2,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height4",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=3,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height6",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=4,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height8",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=5,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height10",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=6,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height12",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=7,lying=true,half=bottom": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height14",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=1,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height2",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=2,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height4",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=3,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height6",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=4,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height8",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=5,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height10",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=6,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height12",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,aerofoil=center,layers=7,lying=true,half=top": {
+      "model": "warframes:block/airframe_half_layer_floor_centered_height14",
+      "x": 180,
+      "y": 90,
       "uvlock": true
     }
   }

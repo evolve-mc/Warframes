@@ -1,51 +1,175 @@
 {
   "variants": {
-    "facing=northeast": {
+    "lying=false,position=northeast": {
       "model": "warframes:block/airframe_half_slab",
       "x": 90,
       "y": 270,
       "uvlock": true
     },
-    "facing=northwest": {
+    "lying=false,position=northwest": {
       "model": "warframes:block/airframe_half_slab",
       "x": 90,
       "y": 180,
       "uvlock": true
     },
-    "facing=southeast": {
+    "lying=false,position=southeast": {
       "model": "warframes:block/airframe_half_slab",
       "x": 90,
       "y": 0,
       "uvlock": true
     },
-    "facing=southwest": {
+    "lying=false,position=southwest": {
       "model": "warframes:block/airframe_half_slab",
       "x": 90,
       "y": 90,
       "uvlock": true
     },
-    "facing=north": {
+    "lying=false,position=north": {
       "model": "warframes:block/airframe_centered_half_slab",
       "x": 90,
       "y": 270,
       "uvlock": true
     },
-    "facing=south": {
+    "lying=false,position=south": {
       "model": "warframes:block/airframe_centered_half_slab",
       "x": 90,
       "y": 90,
       "uvlock": true
     },
-    "facing=east": {
+    "lying=false,position=east": {
       "model": "warframes:block/airframe_centered_half_slab",
       "x": 90,
       "y": 0,
       "uvlock": true
     },
-    "facing=west": {
+    "lying=false,position=west": {
       "model": "warframes:block/airframe_centered_half_slab",
       "x": 90,
       "y": 180,
+      "uvlock": true
+    },
+    "lying=true,facing=north,aerofoil=left,half=bottom": {
+      "model": "warframes:block/airframe_half_slab",
+      "y": 180,
+      "uvlock": true
+    },
+    "lying=true,facing=north,aerofoil=left,half=top": {
+      "model": "warframes:block/airframe_half_slab",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "lying=true,facing=north,aerofoil=center,half=bottom": {
+      "model": "warframes:block/airframe_side_strip_layer_floor_height8",
+      "uvlock": true
+    },
+    "lying=true,facing=north,aerofoil=center,half=top": {
+      "model": "warframes:block/airframe_side_strip_layer_floor_height8",
+      "x": 180,
+      "uvlock": true
+    },
+    "lying=true,facing=north,aerofoil=right,half=bottom": {
+      "model": "warframes:block/airframe_half_slab",
+      "uvlock": true
+    },
+    "lying=true,facing=north,aerofoil=right,half=top": {
+      "model": "warframes:block/airframe_half_slab",
+      "x": 180,
+      "uvlock": true
+    },
+    "lying=true,facing=east,aerofoil=left,half=bottom": {
+      "model": "warframes:block/airframe_half_slab",
+      "y": 270,
+      "uvlock": true
+    },
+    "lying=true,facing=east,aerofoil=left,half=top": {
+      "model": "warframes:block/airframe_half_slab",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "lying=true,facing=east,aerofoil=center,half=bottom": {
+      "model": "warframes:block/airframe_side_strip_layer_floor_height8",
+      "y": 90,
+      "uvlock": true
+    },
+    "lying=true,facing=east,aerofoil=center,half=top": {
+      "model": "warframes:block/airframe_side_strip_layer_floor_height8",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "lying=true,facing=east,aerofoil=right,half=bottom": {
+      "model": "warframes:block/airframe_half_slab",
+      "y": 90,
+      "uvlock": true
+    },
+    "lying=true,facing=east,aerofoil=right,half=top": {
+      "model": "warframes:block/airframe_half_slab",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "lying=true,facing=south,aerofoil=left,half=bottom": {
+      "model": "warframes:block/airframe_half_slab",
+      "uvlock": true
+    },
+    "lying=true,facing=south,aerofoil=left,half=top": {
+      "model": "warframes:block/airframe_half_slab",
+      "x": 180,
+      "uvlock": true
+    },
+    "lying=true,facing=south,aerofoil=center,half=bottom": {
+      "model": "warframes:block/airframe_side_strip_layer_floor_height8",
+      "uvlock": true
+    },
+    "lying=true,facing=south,aerofoil=center,half=top": {
+      "model": "warframes:block/airframe_side_strip_layer_floor_height8",
+      "x": 180,
+      "uvlock": true
+    },
+    "lying=true,facing=south,aerofoil=right,half=bottom": {
+      "model": "warframes:block/airframe_half_slab",
+      "y": 180,
+      "uvlock": true
+    },
+    "lying=true,facing=south,aerofoil=right,half=top": {
+      "model": "warframes:block/airframe_half_slab",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "lying=true,facing=west,aerofoil=left,half=bottom": {
+      "model": "warframes:block/airframe_half_slab",
+      "y": 90,
+      "uvlock": true
+    },
+    "lying=true,facing=west,aerofoil=left,half=top": {
+      "model": "warframes:block/airframe_half_slab",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "lying=true,facing=west,aerofoil=center,half=bottom": {
+      "model": "warframes:block/airframe_side_strip_layer_floor_height8",
+      "y": 90,
+      "uvlock": true
+    },
+    "lying=true,facing=west,aerofoil=center,half=top": {
+      "model": "warframes:block/airframe_side_strip_layer_floor_height8",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "lying=true,facing=west,aerofoil=right,half=bottom": {
+      "model": "warframes:block/airframe_half_slab",
+      "y": 270,
+      "uvlock": true
+    },
+    "lying=true,facing=west,aerofoil=right,half=top": {
+      "model": "warframes:block/airframe_half_slab",
+      "x": 180,
+      "y": 270,
       "uvlock": true
     }
   }

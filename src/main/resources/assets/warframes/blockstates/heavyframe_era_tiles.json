@@ -1,0 +1,240 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "top_left": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_top_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "top_right": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_top_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "bottom_left": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_bottom_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "bottom_right": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_bottom_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "top_left": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_top_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "top_right": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_top_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "bottom_left": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_bottom_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "bottom_right": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_bottom_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "top_left": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_top_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "top_right": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_top_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "bottom_left": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_bottom_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "bottom_right": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_bottom_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "top_left": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_top_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "top_right": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_top_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "bottom_left": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_bottom_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "bottom_right": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_bottom_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "top_left": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_top_left",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "top_right": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_top_right",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "bottom_left": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_bottom_left",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "bottom_right": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_bottom_right",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "top_left": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_top_left",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "top_right": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_top_right",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "bottom_left": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_bottom_left",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "bottom_right": "true"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_era_tile_bottom_right",
+        "x": 90
+      }
+    }
+  ]
+}

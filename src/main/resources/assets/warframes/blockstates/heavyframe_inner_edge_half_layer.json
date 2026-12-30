@@ -1,0 +1,2266 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "negative_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height2",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "negative_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height4",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "negative_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height6",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "negative_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height8",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "negative_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height10",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "negative_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height12",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "negative_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height14",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "negative_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "positive_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height2",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "positive_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height4",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "positive_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height6",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "positive_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height8",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "positive_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height10",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "positive_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height12",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "positive_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height14",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "bottom",
+        "positive_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "negative_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height2",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "negative_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height4",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "negative_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height6",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "negative_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height8",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "negative_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height10",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "negative_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height12",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "negative_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height14",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "negative_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "positive_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height2",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "positive_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height4",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "positive_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height6",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "positive_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height8",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "positive_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height10",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "positive_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height12",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "positive_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height14",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "north",
+        "half": "top",
+        "positive_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "negative_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height2",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "negative_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height4",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "negative_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height6",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "negative_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height8",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "negative_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height10",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "negative_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height12",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "negative_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height14",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "negative_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "positive_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height2",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "positive_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height4",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "positive_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height6",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "positive_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height8",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "positive_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height10",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "positive_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height12",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "positive_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height14",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "bottom",
+        "positive_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "negative_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height2",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "negative_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height4",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "negative_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height6",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "negative_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height8",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "negative_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height10",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "negative_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height12",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "negative_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height14",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "negative_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "positive_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height2",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "positive_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height4",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "positive_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height6",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "positive_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height8",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "positive_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height10",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "positive_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height12",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "positive_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height14",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "south",
+        "half": "top",
+        "positive_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "negative_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height2",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "negative_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height4",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "negative_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height6",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "negative_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height8",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "negative_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height10",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "negative_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height12",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "negative_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height14",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "negative_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "positive_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height2",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "positive_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height4",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "positive_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height6",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "positive_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height8",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "positive_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height10",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "positive_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height12",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "positive_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height14",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "bottom",
+        "positive_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "negative_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height2",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "negative_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height4",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "negative_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height6",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "negative_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height8",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "negative_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height10",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "negative_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height12",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "negative_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height14",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "negative_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "positive_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height2",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "positive_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height4",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "positive_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height6",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "positive_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height8",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "positive_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height10",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "positive_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height12",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "positive_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height14",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "east",
+        "half": "top",
+        "positive_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "negative_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height2",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "negative_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height4",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "negative_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height6",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "negative_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height8",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "negative_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height10",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "negative_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height12",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "negative_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height14",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "negative_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "positive_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height2",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "positive_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height4",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "positive_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height6",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "positive_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height8",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "positive_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height10",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "positive_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height12",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "positive_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height14",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "bottom",
+        "positive_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "negative_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height2",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "negative_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height4",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "negative_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height6",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "negative_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height8",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "negative_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height10",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "negative_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height12",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "negative_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_left_height14",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "negative_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "positive_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height2",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "positive_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height4",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "positive_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height6",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "positive_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height8",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "positive_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height10",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "positive_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height12",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "positive_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_right_height14",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "west",
+        "half": "top",
+        "positive_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "negative_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height2",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "negative_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height4",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "negative_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height6",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "negative_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height8",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "negative_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height10",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "negative_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height12",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "negative_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height14",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "negative_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "positive_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height2",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "positive_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height4",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "positive_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height6",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "positive_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height8",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "positive_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height10",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "positive_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height12",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "positive_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height14",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northeast",
+        "positive_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "negative_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height2",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "negative_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height4",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "negative_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height6",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "negative_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height8",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "negative_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height10",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "negative_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height12",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "negative_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height14",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "negative_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "positive_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height2",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "positive_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height4",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "positive_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height6",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "positive_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height8",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "positive_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height10",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "positive_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height12",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "positive_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height14",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "northwest",
+        "positive_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "negative_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height2",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "negative_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height4",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "negative_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height6",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "negative_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height8",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "negative_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height10",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "negative_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height12",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "negative_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height14",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "negative_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "positive_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height2",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "positive_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height4",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "positive_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height6",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "positive_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height8",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "positive_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height10",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "positive_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height12",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "positive_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height14",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southeast",
+        "positive_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "negative_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height2",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "negative_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height4",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "negative_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height6",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "negative_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height8",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "negative_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height10",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "negative_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height12",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "negative_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_bottom_height14",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "negative_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "positive_layers": "1"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height2",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "positive_layers": "2"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height4",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "positive_layers": "3"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height6",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "positive_layers": "4"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height8",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "positive_layers": "5"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height10",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "positive_layers": "6"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height12",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "positive_layers": "7"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_inner_edge_half_layer_top_height14",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "position": "southwest",
+        "positive_layers": "8"
+      },
+      "apply": {
+        "model": "warframes:block/heavyframe_slab",
+        "x": 180,
+        "uvlock": true
+      }
+    }
+  ]
+}

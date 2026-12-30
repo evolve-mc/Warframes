@@ -60,6 +60,8 @@ public class ModBlockEntities {
                             ModBlocks.AIRFRAME_AIR_INTAKE.get(),
                             ModBlocks.AIRFRAME_COMPRESSOR_INTAKE_COWL.get(),
                             ModBlocks.AIRFRAME_SHORT_PANEL.get(),
+                            ModBlocks.AIRFRAME_INNER_EDGE_LAYER.get(),
+                            ModBlocks.AIRFRAME_HALF_STRIP_LAYER.get(),
 
                             ModBlocks.HEAVYFRAME_BLOCK.get(),
                             ModBlocks.HEAVYFRAME_SLAB.get(),
@@ -86,7 +88,11 @@ public class ModBlockEntities {
                             ModBlocks.HEAVYFRAME_COVERED_AUTOCANNON_BARREL.get(),
                             ModBlocks.HEAVYFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get(),
                             ModBlocks.HEAVYFRAME_SHORT_PANEL.get(),
-                            ModBlocks.HEAVYFRAME_OPTIC.get()
+                            ModBlocks.HEAVYFRAME_OPTIC.get(),
+                            ModBlocks.HEAVYFRAME_INNER_EDGE_LAYER.get(),
+                            ModBlocks.HEAVYFRAME_HALF_STRIP_LAYER.get(),
+                            ModBlocks.HEAVYFRAME_ERA_TILES.get(),
+                            ModBlocks.HEAVYFRAME_ERA_PANEL.get()
                     ).build(null));
 
 

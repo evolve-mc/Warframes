@@ -7,7 +7,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.model.IQuadTransformer;
-
+import net.evo_mc.warframes.block.layer.WarframeInnerEdgeHalfLayerBlock;
 import javax.annotation.Nullable;
 
 public class WarframeHalfLayerMimicBakedModel extends WarframeMultiMimicBakedModel {
@@ -28,15 +28,22 @@ public class WarframeHalfLayerMimicBakedModel extends WarframeMultiMimicBakedMod
         if (state.getBlock() instanceof WarframeHalfPanelBlock) {
             return state.setValue(WarframeHalfPanelBlock.getHalfProperty(other), false);
         }
+        if (state.getBlock() instanceof WarframeInnerEdgeHalfLayerBlock) {
+            return state.setValue(WarframeInnerEdgeHalfLayerBlock.getLayersProperty(other), 0);
+        }
         return null;
     }
 
     @Override
     protected int getOwningSlot(BlockState state, BakedQuad quad) {
-        if (!state.hasProperty(WarframeHalfLayerBlock.AXIS)) {
+        Direction.Axis axis;
+        if (state.getBlock() instanceof WarframeInnerEdgeHalfLayerBlock) {
+            axis = WarframeInnerEdgeHalfLayerBlock.getSplitAxis(state);
+        } else if (state.hasProperty(WarframeHalfLayerBlock.AXIS)) {
+            axis = state.getValue(WarframeHalfLayerBlock.AXIS);
+        } else {
             return -1;
         }
-        Direction.Axis axis = state.getValue(WarframeHalfLayerBlock.AXIS);
         int[] vertices = quad.getVertices();
         double min = Double.MAX_VALUE;
         double max = -Double.MAX_VALUE;

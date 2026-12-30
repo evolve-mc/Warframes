@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "warframes:heavyframe_era_tiles"
+    },
+    {
+      "item": "warframes:heavyframe_era_tiles"
+    },
+    {
+      "item": "warframes:heavyframe_era_tiles"
+    },
+    {
+      "item": "warframes:heavyframe_era_tiles"
+    },
+    {
+      "item": "warframes:heavyframe_layer"
+    }
+  ],
+  "result": {
+    "item": "warframes:heavyframe_era_panel",
+    "count": 1
+  }
+}

@@ -55,9 +55,9 @@ public final class WarframeFuelTankProperties {
     private static final Set<ResourceLocation> FUELS = Set.of(
             id("oil"), id("flowing_oil"), id("diesel"), id("flowing_diesel"), id("kerosene"), id("flowing_kerosene"),
             id("petrolium"), id("flowing_petrolium"), id("liquid_hydrogen"), id("hydrazine"), id("liquid_oxygen"));
-    private static final Neighbor RECEIVER = new Neighbor(true, 0);
-    private static final Neighbor WARIUM_MODULE_SOURCE = new Neighbor(true, MODULE_RATE);
-    private static final Neighbor WARIUM_INPUT_SOURCE = new Neighbor(false, INPUT_RATE);
+    private static final Neighbor RECEIVER = new Neighbor(true, 0, true);
+    private static final Neighbor WARIUM_MODULE_SOURCE = new Neighbor(true, MODULE_RATE, true);
+    private static final Neighbor WARIUM_INPUT_SOURCE = new Neighbor(false, INPUT_RATE, false);
 
     private WarframeFuelTankProperties() {
     }
@@ -103,7 +103,6 @@ public final class WarframeFuelTankProperties {
     public static int capacity(BlockState state) {
         return (int) Math.round(volume(state) * 1000.0);
     }
-
 
     public static boolean isHeavy(BlockState state) {
         ResourceLocation id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
@@ -151,15 +150,15 @@ public final class WarframeFuelTankProperties {
                 WarframeFuelWarium.damageTick(level, pos);
             }
             if (!tank.isRemoved() && tank.isFuelTank()) {
-                share(level, pos, self, MODULE_RATE, true);
+                share(level, pos, self, MODULE_RATE, true, true);
             }
             return;
         }
         switch (tank.getFuelTankType()) {
-            case MODULE -> share(level, pos, self, MODULE_RATE, true);
-            case INPUT -> share(level, pos, self, INPUT_RATE, false);
+            case MODULE -> share(level, pos, self, MODULE_RATE, true, true);
+            case INPUT -> share(level, pos, self, INPUT_RATE, false, false);
             case OUTPUT -> {
-                share(level, pos, self, 0, true);
+                share(level, pos, self, 0, true, true);
                 output(level, pos, tank, self);
             }
             default -> {
@@ -167,7 +166,7 @@ public final class WarframeFuelTankProperties {
         }
     }
 
-    private static void share(Level level, BlockPos pos, IFluidHandler self, int pushRate, boolean receive) {
+    private static void share(Level level, BlockPos pos, IFluidHandler self, int pushRate, boolean receive, boolean evenOut) {
         for (BlockPos other : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) {
             if (other.equals(pos)) {
                 continue;
@@ -185,10 +184,10 @@ public final class WarframeFuelTankProperties {
                 continue;
             }
             if (pushRate > 0 && neighbor.receiver()) {
-                move(self, handler, pushRate, true);
+                move(self, handler, pushRate, evenOut);
             }
             if (receive && neighbor.sourceRate() > 0) {
-                move(handler, self, neighbor.sourceRate(), true);
+                move(handler, self, neighbor.sourceRate(), neighbor.evenOut());
             }
         }
     }
@@ -232,7 +231,7 @@ public final class WarframeFuelTankProperties {
         return entity.getCapability(ForgeCapabilities.FLUID_HANDLER, null).resolve().orElse(null);
     }
 
-    private static void move(IFluidHandler from, IFluidHandler to, int max, boolean equalize) {
+    private static void move(IFluidHandler from, IFluidHandler to, int max, boolean evenOut) {
         FluidStack have = from.getFluidInTank(0);
         if (have.isEmpty()) {
             return;
@@ -241,11 +240,16 @@ public final class WarframeFuelTankProperties {
         if (!theirs.isEmpty() && !theirs.isFluidEqual(have)) {
             return;
         }
-        int difference = have.getAmount() - theirs.getAmount();
-        if (difference <= 0) {
-            return;
+        int amount;
+        if (evenOut) {
+            int difference = have.getAmount() - theirs.getAmount();
+            if (difference <= 0) {
+                return;
+            }
+            amount = Math.min(max, (difference + 1) / 2);
+        } else {
+            amount = Math.min(max, have.getAmount());
         }
-        int amount = Math.min(max, equalize ? (difference + 1) / 2 : have.getAmount());
         amount = to.fill(new FluidStack(have, amount), IFluidHandler.FluidAction.SIMULATE);
         if (amount <= 0) {
             return;
@@ -256,8 +260,6 @@ public final class WarframeFuelTankProperties {
         }
     }
 
-    private record Neighbor(boolean receiver, int sourceRate) {
+    private record Neighbor(boolean receiver, int sourceRate, boolean evenOut) {
     }
-
-
 }

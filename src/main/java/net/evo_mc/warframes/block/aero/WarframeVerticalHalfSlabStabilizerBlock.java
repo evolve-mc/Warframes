@@ -1,14 +1,21 @@
 package net.evo_mc.warframes.block.aero;
 
 import net.evo_mc.warframes.block.property.WarframeEdgePosition;
+import net.evo_mc.warframes.block.property.WarframeVerticalSlabPosition;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
+import net.evo_mc.warframes.util.WarframeAerodynamics;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -17,41 +24,89 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.TooltipFlag;
-import java.util.List;
+import net.minecraftforge.fml.ModList;
 
 import javax.annotation.Nullable;
+import java.util.List;
 
 public class WarframeVerticalHalfSlabStabilizerBlock extends Block implements WarframeMimicable {
-    public static final EnumProperty<WarframeEdgePosition> FACING =
-            EnumProperty.create("facing", WarframeEdgePosition.class);
+    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final BooleanProperty LYING = BooleanProperty.create("lying");
+    public static final EnumProperty<WarframeEdgePosition> POSITION = EnumProperty.create("position", WarframeEdgePosition.class);
+    public static final EnumProperty<WarframeVerticalSlabPosition> AEROFOIL = EnumProperty.create("aerofoil", WarframeVerticalSlabPosition.class);
+    public static final EnumProperty<Half> HALF = BlockStateProperties.HALF;
+
+    private static final double ONE_THIRD = 1.0D / 3.0D;
+    private static final double TWO_THIRDS = 2.0D / 3.0D;
 
     protected static final VoxelShape NORTH_AABB = Block.box(4.0D, 0.0D, 0.0D, 12.0D, 16.0D, 8.0D);
     protected static final VoxelShape SOUTH_AABB = Block.box(4.0D, 0.0D, 8.0D, 12.0D, 16.0D, 16.0D);
     protected static final VoxelShape EAST_AABB = Block.box(8.0D, 0.0D, 4.0D, 16.0D, 16.0D, 12.0D);
     protected static final VoxelShape WEST_AABB = Block.box(0.0D, 0.0D, 4.0D, 8.0D, 16.0D, 12.0D);
-
     protected static final VoxelShape NORTHEAST_AABB = Block.box(8.0D, 0.0D, 0.0D, 16.0D, 16.0D, 8.0D);
     protected static final VoxelShape NORTHWEST_AABB = Block.box(0.0D, 0.0D, 0.0D, 8.0D, 16.0D, 8.0D);
     protected static final VoxelShape SOUTHEAST_AABB = Block.box(8.0D, 0.0D, 8.0D, 16.0D, 16.0D, 16.0D);
     protected static final VoxelShape SOUTHWEST_AABB = Block.box(0.0D, 0.0D, 8.0D, 8.0D, 16.0D, 16.0D);
 
+    protected static final VoxelShape LYING_NORTH_BOTTOM_AABB = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 8.0D, 8.0D);
+    protected static final VoxelShape LYING_SOUTH_BOTTOM_AABB = Block.box(0.0D, 0.0D, 8.0D, 16.0D, 8.0D, 16.0D);
+    protected static final VoxelShape LYING_EAST_BOTTOM_AABB = Block.box(8.0D, 0.0D, 0.0D, 16.0D, 8.0D, 16.0D);
+    protected static final VoxelShape LYING_WEST_BOTTOM_AABB = Block.box(0.0D, 0.0D, 0.0D, 8.0D, 8.0D, 16.0D);
+    protected static final VoxelShape LYING_CENTER_X_BOTTOM_AABB = Block.box(4.0D, 0.0D, 0.0D, 12.0D, 8.0D, 16.0D);
+    protected static final VoxelShape LYING_CENTER_Z_BOTTOM_AABB = Block.box(0.0D, 0.0D, 4.0D, 16.0D, 8.0D, 12.0D);
+
+    protected static final VoxelShape LYING_NORTH_TOP_AABB = Block.box(0.0D, 8.0D, 0.0D, 16.0D, 16.0D, 8.0D);
+    protected static final VoxelShape LYING_SOUTH_TOP_AABB = Block.box(0.0D, 8.0D, 8.0D, 16.0D, 16.0D, 16.0D);
+    protected static final VoxelShape LYING_EAST_TOP_AABB = Block.box(8.0D, 8.0D, 0.0D, 16.0D, 16.0D, 16.0D);
+    protected static final VoxelShape LYING_WEST_TOP_AABB = Block.box(0.0D, 8.0D, 0.0D, 8.0D, 16.0D, 16.0D);
+    protected static final VoxelShape LYING_CENTER_X_TOP_AABB = Block.box(4.0D, 8.0D, 0.0D, 12.0D, 16.0D, 16.0D);
+    protected static final VoxelShape LYING_CENTER_Z_TOP_AABB = Block.box(0.0D, 8.0D, 4.0D, 16.0D, 16.0D, 12.0D);
+
     public WarframeVerticalHalfSlabStabilizerBlock(BlockBehaviour.Properties pProperties) {
         super(pProperties);
         this.registerDefaultState(this.stateDefinition.any()
-                .setValue(FACING, WarframeEdgePosition.NORTH));
+                .setValue(FACING, Direction.NORTH)
+                .setValue(LYING, false)
+                .setValue(POSITION, WarframeEdgePosition.NORTH)
+                .setValue(AEROFOIL, WarframeVerticalSlabPosition.CENTER)
+                .setValue(HALF, Half.BOTTOM));
+    }
+
+    private static Direction rightOf(Direction facing) {
+        return facing.getClockWise();
+    }
+
+    private static WarframeVerticalSlabPosition aerofoilFor(Direction facing, Direction worldSide) {
+        return rightOf(facing) == worldSide ? WarframeVerticalSlabPosition.RIGHT : WarframeVerticalSlabPosition.LEFT;
+    }
+
+    private static Direction worldSideFor(Direction facing, WarframeVerticalSlabPosition aerofoil) {
+        Direction right = rightOf(facing);
+        return aerofoil == WarframeVerticalSlabPosition.RIGHT ? right : right.getOpposite();
     }
 
     @Override
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
-        return switch (pState.getValue(FACING)) {
+        VoxelShape shape;
+        if (pState.getValue(LYING)) {
+            shape = lyingShape(pState);
+        } else {
+            shape = standingShape(pState);
+        }
+        return shape;
+    }
+
+    private static VoxelShape standingShape(BlockState pState) {
+        return switch (pState.getValue(POSITION)) {
             case NORTH -> NORTH_AABB;
             case SOUTH -> SOUTH_AABB;
             case EAST -> EAST_AABB;
@@ -63,6 +118,33 @@ public class WarframeVerticalHalfSlabStabilizerBlock extends Block implements Wa
         };
     }
 
+    private static VoxelShape lyingShape(BlockState pState) {
+        Direction facing = pState.getValue(FACING);
+        WarframeVerticalSlabPosition aerofoil = pState.getValue(AEROFOIL);
+        boolean top = pState.getValue(HALF) == Half.TOP;
+
+        VoxelShape shape;
+        if (aerofoil == WarframeVerticalSlabPosition.CENTER) {
+            if (facing.getAxis() == Direction.Axis.Z) {
+                shape = top ? LYING_CENTER_X_TOP_AABB : LYING_CENTER_X_BOTTOM_AABB;
+            } else {
+                shape = top ? LYING_CENTER_Z_TOP_AABB : LYING_CENTER_Z_BOTTOM_AABB;
+            }
+        } else {
+            Direction side = worldSideFor(facing, aerofoil);
+            if (side == Direction.WEST) {
+                shape = top ? LYING_WEST_TOP_AABB : LYING_WEST_BOTTOM_AABB;
+            } else if (side == Direction.EAST) {
+                shape = top ? LYING_EAST_TOP_AABB : LYING_EAST_BOTTOM_AABB;
+            } else if (side == Direction.SOUTH) {
+                shape = top ? LYING_SOUTH_TOP_AABB : LYING_SOUTH_BOTTOM_AABB;
+            } else {
+                shape = top ? LYING_NORTH_TOP_AABB : LYING_NORTH_BOTTOM_AABB;
+            }
+        }
+        return shape;
+    }
+
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext pContext) {
@@ -70,47 +152,119 @@ public class WarframeVerticalHalfSlabStabilizerBlock extends Block implements Wa
         BlockPos blockpos = pContext.getClickedPos();
         Vec3 hit = pContext.getClickLocation();
         double relX = hit.x - (double) blockpos.getX();
+        double relY = hit.y - (double) blockpos.getY();
         double relZ = hit.z - (double) blockpos.getZ();
 
+        Direction facing = pContext.getHorizontalDirection().getOpposite();
+        boolean lying = (clickedFace.getAxis() == Direction.Axis.Y) != pContext.isSecondaryUseActive();
+        BlockState state = this.defaultBlockState()
+                .setValue(FACING, facing)
+                .setValue(LYING, lying);
 
-        WarframeEdgePosition facing;
-        if (clickedFace == Direction.SOUTH) {
-            facing = relX < 0.3D ? WarframeEdgePosition.NORTHWEST
-                    : relX > 0.7D ? WarframeEdgePosition.NORTHEAST
-                    : WarframeEdgePosition.NORTH;
-        } else if (clickedFace == Direction.NORTH) {
-            facing = relX < 0.3D ? WarframeEdgePosition.SOUTHWEST
-                    : relX > 0.7D ? WarframeEdgePosition.SOUTHEAST
-                    : WarframeEdgePosition.SOUTH;
-        } else if (clickedFace == Direction.EAST) {
-            facing = relZ < 0.3D ? WarframeEdgePosition.NORTHWEST
-                    : relZ > 0.7D ? WarframeEdgePosition.SOUTHWEST
-                    : WarframeEdgePosition.WEST;
-        } else if (clickedFace == Direction.WEST) {
-            facing = relZ < 0.3D ? WarframeEdgePosition.NORTHEAST
-                    : relZ > 0.7D ? WarframeEdgePosition.SOUTHEAST
-                    : WarframeEdgePosition.EAST;
-        } else if (relZ < 0.3D) {
-            facing = relX < 0.3D ? WarframeEdgePosition.NORTHWEST
-                    : relX > 0.7D ? WarframeEdgePosition.NORTHEAST
-                    : WarframeEdgePosition.NORTH;
-        } else if (relZ > 0.7D) {
-            facing = relX < 0.3D ? WarframeEdgePosition.SOUTHWEST
-                    : relX > 0.7D ? WarframeEdgePosition.SOUTHEAST
-                    : WarframeEdgePosition.SOUTH;
+        if (lying) {
+            state = state
+                    .setValue(AEROFOIL, lyingAerofoil(facing, relX, relZ))
+                    .setValue(HALF, lyingHalf(clickedFace, relY));
         } else {
-            facing = relX < 0.5D ? WarframeEdgePosition.WEST : WarframeEdgePosition.EAST;
+            state = state.setValue(POSITION, standingPosition(clickedFace, relX, relZ));
         }
+        return state;
+    }
 
-        return this.defaultBlockState()
-                .setValue(FACING, facing);
+    private static Half lyingHalf(Direction clickedFace, double relY) {
+        Half half;
+        if (clickedFace == Direction.UP) {
+            half = Half.BOTTOM;
+        } else if (clickedFace == Direction.DOWN) {
+            half = Half.TOP;
+        } else {
+            half = relY > 0.5D ? Half.TOP : Half.BOTTOM;
+        }
+        return half;
+    }
+
+    private static WarframeVerticalSlabPosition lyingAerofoil(Direction facing, double relX, double relZ) {
+        WarframeVerticalSlabPosition aerofoil;
+        if (facing.getAxis() == Direction.Axis.Z) {
+            if (relX < ONE_THIRD) {
+                aerofoil = aerofoilFor(facing, Direction.WEST);
+            } else if (relX > TWO_THIRDS) {
+                aerofoil = aerofoilFor(facing, Direction.EAST);
+            } else {
+                aerofoil = WarframeVerticalSlabPosition.CENTER;
+            }
+        } else {
+            if (relZ < ONE_THIRD) {
+                aerofoil = aerofoilFor(facing, Direction.NORTH);
+            } else if (relZ > TWO_THIRDS) {
+                aerofoil = aerofoilFor(facing, Direction.SOUTH);
+            } else {
+                aerofoil = WarframeVerticalSlabPosition.CENTER;
+            }
+        }
+        return aerofoil;
+    }
+
+    private static WarframeEdgePosition standingPosition(Direction clickedFace, double relX, double relZ) {
+        WarframeEdgePosition position;
+        if (clickedFace == Direction.SOUTH) {
+            if (relX < ONE_THIRD) {
+                position = WarframeEdgePosition.NORTHWEST;
+            } else if (relX > TWO_THIRDS) {
+                position = WarframeEdgePosition.NORTHEAST;
+            } else {
+                position = WarframeEdgePosition.NORTH;
+            }
+        } else if (clickedFace == Direction.NORTH) {
+            if (relX < ONE_THIRD) {
+                position = WarframeEdgePosition.SOUTHWEST;
+            } else if (relX > TWO_THIRDS) {
+                position = WarframeEdgePosition.SOUTHEAST;
+            } else {
+                position = WarframeEdgePosition.SOUTH;
+            }
+        } else if (clickedFace == Direction.EAST) {
+            if (relZ < ONE_THIRD) {
+                position = WarframeEdgePosition.NORTHWEST;
+            } else if (relZ > TWO_THIRDS) {
+                position = WarframeEdgePosition.SOUTHWEST;
+            } else {
+                position = WarframeEdgePosition.WEST;
+            }
+        } else if (clickedFace == Direction.WEST) {
+            if (relZ < ONE_THIRD) {
+                position = WarframeEdgePosition.NORTHEAST;
+            } else if (relZ > TWO_THIRDS) {
+                position = WarframeEdgePosition.SOUTHEAST;
+            } else {
+                position = WarframeEdgePosition.EAST;
+            }
+        } else if (relZ < ONE_THIRD) {
+            if (relX < ONE_THIRD) {
+                position = WarframeEdgePosition.NORTHWEST;
+            } else if (relX > TWO_THIRDS) {
+                position = WarframeEdgePosition.NORTHEAST;
+            } else {
+                position = WarframeEdgePosition.NORTH;
+            }
+        } else if (relZ > TWO_THIRDS) {
+            if (relX < ONE_THIRD) {
+                position = WarframeEdgePosition.SOUTHWEST;
+            } else if (relX > TWO_THIRDS) {
+                position = WarframeEdgePosition.SOUTHEAST;
+            } else {
+                position = WarframeEdgePosition.SOUTH;
+            }
+        } else {
+            position = relX < 0.5D ? WarframeEdgePosition.WEST : WarframeEdgePosition.EAST;
+        }
+        return position;
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING);
+        pBuilder.add(FACING, LYING, POSITION, AEROFOIL, HALF);
     }
-
 
     @Override
     public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer,
@@ -143,14 +297,21 @@ public class WarframeVerticalHalfSlabStabilizerBlock extends Block implements Wa
     }
 
     @Override
-    public void onPlace(BlockState pState, Level pLevel, BlockPos pPos, BlockState pOldState, boolean pIsMoving) {
-        super.onPlace(pState, pLevel, pPos, pOldState, pIsMoving);
+    public void onPlace(BlockState pState, Level pLevel, BlockPos pPos, BlockState pOldState, boolean pMovedByPiston) {
+        super.onPlace(pState, pLevel, pPos, pOldState, pMovedByPiston);
         if (!pLevel.isClientSide()) {
             pLevel.scheduleTick(pPos, this, 1);
         }
     }
 
-
+    @Override
+    public void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
+        super.tick(pState, pLevel, pPos, pRandom);
+        if (ModList.get().isLoaded("valkyrien_warium")) {
+            WarframeAerodynamics.finTick(pLevel, pPos, pState);
+        }
+        pLevel.scheduleTick(pPos, this, 1);
+    }
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> tooltip, TooltipFlag flag) {

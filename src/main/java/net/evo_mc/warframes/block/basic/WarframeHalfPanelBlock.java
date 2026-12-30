@@ -158,8 +158,8 @@ public class WarframeHalfPanelBlock extends Block implements WarframeMultiMimica
             return false;
         }
         BlockPos targetPos = hitPos.relative(face);
-        Direction half = getClickedHalf(face, click.subtract(targetPos.getX(), targetPos.getY(), targetPos.getZ()));
-        return half.getAxis() == pState.getValue(AXIS) && !hasHalf(pState, getHalfIndex(half));
+        int halfIndex = getHitHalf(pState, targetPos, click, face);
+        return !hasHalf(pState, halfIndex);
     }
 
     @Nullable
@@ -186,11 +186,7 @@ public class WarframeHalfPanelBlock extends Block implements WarframeMultiMimica
         if (face != existing.getValue(FACING)) {
             return null;
         }
-        Direction half = getClickedHalf(face, click.subtract(pos.getX(), pos.getY(), pos.getZ()));
-        if (half.getAxis() != existing.getValue(AXIS)) {
-            return null;
-        }
-        int halfIndex = getHalfIndex(half);
+        int halfIndex = getHitHalf(existing, pos, click, face);
         if (hasHalf(existing, halfIndex)) {
             return null;
         }

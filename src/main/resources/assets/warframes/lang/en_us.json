@@ -65,7 +65,9 @@
   "block.warframes.airframe_adjustable_encased_rotorshaft": "Airframe Adjustable Encased Rotorshaft",
   "block.warframes.airframe_quarter_panel": "Airframe Quarter Panel",
   "block.warframes.airframe_short_panel": "Airframe Short Panel",
-
+  "block.warframes.airframe_inner_edge_layer": "Airframe Inner Edge Layer",
+  "block.warframes.airframe_inner_edge_half_layer": "Airframe Inner Edge Half Layer",
+  "block.warframes.airframe_half_strip_layer": "Airframe Half Strip Layer",
 
   "block.warframes.heavyframe_block": "Heavyframe Block",
   "block.warframes.heavyframe_slab": "Heavyframe Slab",
@@ -98,7 +100,11 @@
   "block.warframes.heavyframe_quarter_panel": "Heavyframe Quarter Panel",
   "block.warframes.heavyframe_short_panel": "Heavyframe Short Panel",
   "block.warframes.heavyframe_optic": "Heavyframe Optic",
-
+  "block.warframes.heavyframe_inner_edge_layer": "Heavyframe Inner Edge Layer",
+  "block.warframes.heavyframe_inner_edge_half_layer": "Heavyframe Inner Edge Half Layer",
+  "block.warframes.heavyframe_half_strip_layer": "Heavyframe Half Strip Layer",
+  "block.warframes.heavyframe_era_tiles": "Heavyframe ERA Tiles",
+  "block.warframes.heavyframe_era_panel": "Heavyframe ERA Panel",
 
 
   "tooltip.warframes.asymmetric_aerofoil": "Asymmetric Aerofoil",
@@ -112,7 +118,7 @@
   "tooltip.warframes.size_physics": "Changing the size does not affect physics",
   "tooltip.warframes.layer": "Click with the same block to add a layer. Shift+Left Click with the Warframes Wrench to remove a layer",
   "tooltip.warframes.ram_scoop": "Cools ship based on directional speed (doesn't work when blocked)",
-  "tooltip.warframes.bomb_bay_door_hint": "Opens on redstone, a linked trigger, or when bombs above it drop",
+  "tooltip.warframes.bomb_bay_door_hint": "Can be activated with redstone or by linking to a control node",
   "tooltip.warframes.alternate_style_hint": "Right click with an empty hand to switch the control surface model",
 
   "message.warframes.fuel_tank.already": "Already a fuel tank. Use the wrench to remove it first.",

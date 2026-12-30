@@ -46,7 +46,10 @@ public class ModCreativeModeTabs {
                         pOutput.accept(ModBlocks.AIRFRAME_SIDE_STRIP_LAYER.get());
                         pOutput.accept(ModBlocks.AIRFRAME_EDGE_STRIP_LAYER.get());
                         pOutput.accept(ModBlocks.AIRFRAME_CORE_STRIP_LAYER.get());
+                        pOutput.accept(ModBlocks.AIRFRAME_HALF_STRIP_LAYER.get());
                         pOutput.accept(ModBlocks.AIRFRAME_POINT_LAYER.get());
+                        pOutput.accept(ModBlocks.AIRFRAME_INNER_EDGE_LAYER.get());
+                        pOutput.accept(ModBlocks.AIRFRAME_INNER_EDGE_HALF_LAYER.get());
 
 
                         //Functional Blocks
@@ -126,7 +129,10 @@ public class ModCreativeModeTabs {
                         pOutput.accept(ModBlocks.HEAVYFRAME_SIDE_STRIP_LAYER.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_EDGE_STRIP_LAYER.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_CORE_STRIP_LAYER.get());
+                        pOutput.accept(ModBlocks.HEAVYFRAME_HALF_STRIP_LAYER.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_POINT_LAYER.get());
+                        pOutput.accept(ModBlocks.HEAVYFRAME_INNER_EDGE_LAYER.get());
+                        pOutput.accept(ModBlocks.HEAVYFRAME_INNER_EDGE_HALF_LAYER.get());
 
                         //Heavyframe Functional Blocks
                         pOutput.accept(ModBlocks.HEAVYFRAME_DOOR.get());
@@ -136,11 +142,14 @@ public class ModCreativeModeTabs {
                         pOutput.accept(ModBlocks.HEAVYFRAME_BUTTON.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_LEVER.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_CHEST.get());
-                        pOutput.accept(ModBlocks.HEAVYFRAME_OPTIC.get());
+
 
                         //Heavyframe Functional Warium Blocks
                         pOutput.accept(ModBlocks.HEAVYFRAME_COVERED_AUTOCANNON_BARREL.get());
                         pOutput.accept(ModBlocks.HEAVYFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get());
+                        pOutput.accept(ModBlocks.HEAVYFRAME_OPTIC.get());
+                        pOutput.accept(ModBlocks.HEAVYFRAME_ERA_TILES.get());
+                        pOutput.accept(ModBlocks.HEAVYFRAME_ERA_PANEL.get());
 
 
 

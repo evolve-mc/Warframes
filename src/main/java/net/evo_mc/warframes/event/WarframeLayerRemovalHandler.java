@@ -20,9 +20,11 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 
 import javax.annotation.Nullable;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -76,7 +78,9 @@ public class WarframeLayerRemovalHandler {
         }
 
         if (!creative) {
-            give(player, new ItemStack(state.getBlock()));
+            for (ItemStack stack : layered.getRemovedLayerItems(state, reduced)) {
+                give(player, stack);
+            }
             for (BlockState mimic : returnedMimics) {
                 give(player, new ItemStack(mimic.getBlock()));
             }
@@ -88,7 +92,8 @@ public class WarframeLayerRemovalHandler {
     private static BlockHitResult hitResult(Player player, Level level, BlockPos pos, @Nullable Direction face) {
         Vec3 eye = player.getEyePosition();
         Vec3 end = eye.add(player.getViewVector(1.0F).scale(player.getBlockReach() + 1.0D));
-        BlockHitResult hit = level.clip(new ClipContext(eye, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+        ClipContext context = new ClipContext(eye, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player);
+        BlockHitResult hit = clipIncludingShips(level, context);
         if (hit.getType() == HitResult.Type.BLOCK && hit.getBlockPos().equals(pos)) {
             return hit;
         }
@@ -125,5 +130,26 @@ public class WarframeLayerRemovalHandler {
         if (!player.getInventory().add(stack)) {
             player.drop(stack, false);
         }
+    }
+
+
+    private static BlockHitResult clipIncludingShips(Level level, ClipContext context) {
+        BlockHitResult result = null;
+        if (ModList.get().isLoaded("valkyrienskies")) {
+            try {
+                Class<?> raycast = Class.forName("org.valkyrienskies.mod.common.world.RaycastUtilsKt", true,
+                        WarframeLayerRemovalHandler.class.getClassLoader());
+                Method clip = raycast.getMethod("clipIncludeShips", Level.class, ClipContext.class, boolean.class);
+                Object hit = clip.invoke(null, level, context, false);
+                if (hit instanceof BlockHitResult blockHit) {
+                    result = blockHit;
+                }
+            } catch (ReflectiveOperationException | LinkageError | RuntimeException ignored) {
+            }
+        }
+        if (result == null) {
+            result = level.clip(context);
+        }
+        return result;
     }
 }

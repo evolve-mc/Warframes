@@ -19,9 +19,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -30,10 +29,10 @@ import java.util.Map;
 
 public class WarframeShortPanelBlock extends Block implements WarframeMimicable {
     public static final double THICKNESS = 3.0D;
-    public static final double HEIGHT = 12.0D;
+    public static final double LENGTH = 12.0D;
 
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    public static final EnumProperty<Half> HALF = BlockStateProperties.HALF;
+    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    public static final DirectionProperty POSITION = DirectionProperty.create("position");
 
     private final Map<BlockState, VoxelShape> shapesCache;
 
@@ -41,12 +40,13 @@ public class WarframeShortPanelBlock extends Block implements WarframeMimicable 
         super(pProperties);
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
-                .setValue(HALF, Half.BOTTOM));
+                .setValue(POSITION, Direction.DOWN));
         this.shapesCache = this.getShapeForEachState(WarframeShortPanelBlock::calculateShape);
     }
 
     private static VoxelShape calculateShape(BlockState state) {
         Direction attached = state.getValue(FACING).getOpposite();
+        Direction position = state.getValue(POSITION);
         double[] min = {0.0D, 0.0D, 0.0D};
         double[] max = {16.0D, 16.0D, 16.0D};
         int attachedIndex = attached.getAxis().ordinal();
@@ -55,10 +55,13 @@ public class WarframeShortPanelBlock extends Block implements WarframeMimicable 
         } else {
             max[attachedIndex] = THICKNESS;
         }
-        if (state.getValue(HALF) == Half.TOP) {
-            min[1] = 16.0D - HEIGHT;
-        } else {
-            max[1] = HEIGHT;
+        if (position.getAxis() != attached.getAxis()) {
+            int positionIndex = position.getAxis().ordinal();
+            if (position.getAxisDirection() == Direction.AxisDirection.POSITIVE) {
+                min[positionIndex] = 16.0D - LENGTH;
+            } else {
+                max[positionIndex] = LENGTH;
+            }
         }
         return Block.box(min[0], min[1], min[2], max[0], max[1], max[2]);
     }
@@ -68,26 +71,34 @@ public class WarframeShortPanelBlock extends Block implements WarframeMimicable 
         return this.shapesCache.get(pState);
     }
 
+    private static Direction getClickedHalf(Direction face, Vec3 relative) {
+        return switch (face.getAxis()) {
+            case Y -> pickHalf(relative.x, relative.z, Direction.Axis.X, Direction.Axis.Z);
+            case Z -> pickHalf(relative.x, relative.y, Direction.Axis.X, Direction.Axis.Y);
+            case X -> pickHalf(relative.z, relative.y, Direction.Axis.Z, Direction.Axis.Y);
+        };
+    }
+
+    private static Direction pickHalf(double first, double second, Direction.Axis firstAxis, Direction.Axis secondAxis) {
+        double firstOffset = first - 0.5D;
+        double secondOffset = second - 0.5D;
+        if (Math.abs(firstOffset) >= Math.abs(secondOffset)) {
+            return Direction.fromAxisAndDirection(firstAxis,
+                    firstOffset >= 0.0D ? Direction.AxisDirection.POSITIVE : Direction.AxisDirection.NEGATIVE);
+        }
+        return Direction.fromAxisAndDirection(secondAxis,
+                secondOffset >= 0.0D ? Direction.AxisDirection.POSITIVE : Direction.AxisDirection.NEGATIVE);
+    }
+
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext pContext) {
         Direction face = pContext.getClickedFace();
-        Direction facing;
-        if (face.getAxis() == Direction.Axis.Y) {
-            facing = pContext.getHorizontalDirection().getOpposite();
-        } else {
-            facing = face;
-        }
-        double y = pContext.getClickLocation().y - pContext.getClickedPos().getY();
-        Half half;
-        if (y < 0.5D) {
-            half = Half.BOTTOM;
-        } else {
-            half = Half.TOP;
-        }
+        BlockPos pos = pContext.getClickedPos();
+        Vec3 relative = pContext.getClickLocation().subtract(pos.getX(), pos.getY(), pos.getZ());
         return this.defaultBlockState()
-                .setValue(FACING, facing)
-                .setValue(HALF, half);
+                .setValue(FACING, face)
+                .setValue(POSITION, getClickedHalf(face, relative));
     }
 
     @Override
@@ -97,7 +108,7 @@ public class WarframeShortPanelBlock extends Block implements WarframeMimicable 
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING, HALF);
+        pBuilder.add(FACING, POSITION);
     }
 
     @Override

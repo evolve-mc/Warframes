@@ -7,6 +7,7 @@ import net.evo_mc.warframes.block.basic.WarframeQuarterPanelBlock;
 import net.evo_mc.warframes.block.entity.WarframeMimicBlockEntity;
 import net.evo_mc.warframes.block.entity.WarframeMultiMimicBlockEntity;
 import net.evo_mc.warframes.block.layer.WarframeHalfLayerBlock;
+import net.evo_mc.warframes.block.layer.WarframeInnerEdgeHalfLayerBlock;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
 import net.evo_mc.warframes.client.renderer.*;
 import net.evo_mc.warframes.registry.ModBlockEntities;
@@ -55,7 +56,9 @@ public class ClientModEvents {
             if (block instanceof WarframeBoardBlock) {
                 return new WarframeBoardMimicBakedModel(originalModel);
             }
-            if (block instanceof WarframeHalfLayerBlock || block instanceof WarframeHalfPanelBlock) {
+            if (block instanceof WarframeHalfLayerBlock
+                    || block instanceof WarframeHalfPanelBlock
+                    || block instanceof WarframeInnerEdgeHalfLayerBlock) {
                 return new WarframeHalfLayerMimicBakedModel(originalModel);
             }
             if (block instanceof WarframeQuarterPanelBlock) {
@@ -128,6 +131,8 @@ public class ClientModEvents {
                 ModBlocks.AIRFRAME_QUARTER_PANEL.get(),
                 ModBlocks.AIRFRAME_SHORT_PANEL.get(),
                 ModBlocks.AIRFRAME_ADJUSTABLE_ENCASED_ROTORSHAFT.get(),
+                ModBlocks.AIRFRAME_INNER_EDGE_LAYER.get(),
+                ModBlocks.AIRFRAME_INNER_EDGE_HALF_LAYER.get(),
 
 
                 ModBlocks.HEAVYFRAME_BLOCK.get(),
@@ -156,7 +161,11 @@ public class ClientModEvents {
                 ModBlocks.HEAVYFRAME_COVERED_ROTARY_AUTOCANNON_BARREL.get(),
                 ModBlocks.HEAVYFRAME_QUARTER_PANEL.get(),
                 ModBlocks.HEAVYFRAME_SHORT_PANEL.get(),
-                ModBlocks.HEAVYFRAME_OPTIC.get()
+                ModBlocks.HEAVYFRAME_OPTIC.get(),
+                ModBlocks.HEAVYFRAME_INNER_EDGE_LAYER.get(),
+                ModBlocks.HEAVYFRAME_INNER_EDGE_HALF_LAYER.get(),
+                ModBlocks.HEAVYFRAME_ERA_TILES.get(),
+                ModBlocks.HEAVYFRAME_ERA_PANEL.get()
         );
 
 

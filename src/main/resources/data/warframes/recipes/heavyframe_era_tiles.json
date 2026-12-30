@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "crusty_chunks"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "warframes:heavyframe_block"
+    },
+    {
+      "item": "crusty_chunks:era_tile"
+    },
+    {
+      "item": "crusty_chunks:era_tile"
+    },
+    {
+      "item": "crusty_chunks:era_tile"
+    },
+    {
+      "item": "crusty_chunks:era_tile"
+    }
+  ],
+  "result": {
+    "item": "warframes:heavyframe_era_tiles",
+    "count": 4
+  }
+}

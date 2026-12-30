@@ -1,46 +1,274 @@
 {
-  "variants": {
-    "facing=north,half=bottom": {
-      "model": "warframes:block/airframe_short_panel",
-      "y": 90,
-      "uvlock": true
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "position": "west"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_side",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
     },
-    "facing=north,half=top": {
-      "model": "warframes:block/airframe_short_panel",
-      "x": 180,
-      "y": 90,
-      "uvlock": true
+    {
+      "when": {
+        "facing": "north",
+        "position": "east"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_side",
+        "y": 90,
+        "uvlock": true
+      }
     },
-    "facing=south,half=bottom": {
-      "model": "warframes:block/airframe_short_panel",
-      "y": 270,
-      "uvlock": true
+    {
+      "when": {
+        "facing": "north",
+        "position": "up"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
     },
-    "facing=south,half=top": {
-      "model": "warframes:block/airframe_short_panel",
-      "x": 180,
-      "y": 270,
-      "uvlock": true
+    {
+      "when": {
+        "facing": "north",
+        "position": "down"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel",
+        "y": 90,
+        "uvlock": true
+      }
     },
-    "facing=east,half=bottom": {
-      "model": "warframes:block/airframe_short_panel",
-      "y": 180,
-      "uvlock": true
+    {
+      "when": {
+        "facing": "south",
+        "position": "west"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_side",
+        "y": 270,
+        "uvlock": true
+      }
     },
-    "facing=east,half=top": {
-      "model": "warframes:block/airframe_short_panel",
-      "x": 180,
-      "y": 180,
-      "uvlock": true
+    {
+      "when": {
+        "facing": "south",
+        "position": "east"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_side",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
     },
-    "facing=west,half=bottom": {
-      "model": "warframes:block/airframe_short_panel",
-      "uvlock": true
+    {
+      "when": {
+        "facing": "south",
+        "position": "up"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
     },
-    "facing=west,half=top": {
-      "model": "warframes:block/airframe_short_panel",
-      "x": 180,
-      "uvlock": true
+    {
+      "when": {
+        "facing": "south",
+        "position": "down"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "position": "north"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_side",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "position": "south"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_side",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "position": "up"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "position": "down"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "position": "north"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_side",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "position": "south"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_side",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "position": "up"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "position": "down"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "position": "north"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_flat",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "position": "south"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_flat",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "position": "west"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_flat",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "position": "east"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_flat",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "position": "north"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_flat",
+        "x": 180,
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "position": "south"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_flat",
+        "x": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "position": "west"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_flat",
+        "x": 180,
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "position": "east"
+      },
+      "apply": {
+        "model": "warframes:block/airframe_short_panel_flat",
+        "x": 180,
+        "y": 270,
+        "uvlock": true
+      }
     }
-  }
+  ]
 }

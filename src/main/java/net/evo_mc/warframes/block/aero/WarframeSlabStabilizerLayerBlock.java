@@ -2,6 +2,7 @@ package net.evo_mc.warframes.block.aero;
 
 import net.evo_mc.warframes.block.property.WarframeHorizontalSlabPosition;
 import net.evo_mc.warframes.block.property.WarframeVerticalOffset;
+import net.evo_mc.warframes.block.shared.WarframeLayered;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
 import net.evo_mc.warframes.block.shared.WarframeShift;
 import net.evo_mc.warframes.block.shared.WarframeShiftableBlock;
@@ -40,7 +41,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class WarframeSlabStabilizerLayerBlock extends Block implements WarframeMimicable, WarframeShiftableBlock {
+public class WarframeSlabStabilizerLayerBlock extends Block implements WarframeMimicable, WarframeShiftableBlock, WarframeLayered {
     public static final int MAX_LAYERS = 8;
     public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;

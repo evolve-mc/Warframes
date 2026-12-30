@@ -469,5 +469,45 @@
     "block": "warframes:heavyframe_optic",
     "mass": 700.0,
     "priority": 398
+  },
+  {
+    "block": "warframes:airframe_inner_edge_layer",
+    "mass": 25.0,
+    "priority": 399
+  },
+  {
+    "block": "warframes:heavyframe_inner_edge_layer",
+    "mass": 700.0,
+    "priority": 400
+  },
+  {
+    "block": "warframes:airframe_inner_edge_half_layer",
+    "mass": 25.0,
+    "priority": 401
+  },
+  {
+    "block": "warframes:heavyframe_inner_edge_half_layer",
+    "mass": 700.0,
+    "priority": 402
+  },
+  {
+    "block": "warframes:airframe_half_strip_layer",
+    "mass": 25.0,
+    "priority": 403
+  },
+  {
+    "block": "warframes:heavyframe_half_strip_layer",
+    "mass": 700.0,
+    "priority": 404
+  },
+  {
+    "block": "warframes:heavyframe_era_tiles",
+    "mass": 100.0,
+    "priority": 405
+  },
+  {
+    "block": "warframes:heavyframe_era_panel",
+    "mass": 800.0,
+    "priority": 406
   }
 ]

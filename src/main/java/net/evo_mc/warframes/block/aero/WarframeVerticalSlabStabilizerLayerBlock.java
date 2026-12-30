@@ -1,7 +1,8 @@
 package net.evo_mc.warframes.block.aero;
 
-import net.evo_mc.warframes.block.shared.WarframeMimicable;
 import net.evo_mc.warframes.block.property.WarframeVerticalSlabPosition;
+import net.evo_mc.warframes.block.shared.WarframeLayered;
+import net.evo_mc.warframes.block.shared.WarframeMimicable;
 import net.evo_mc.warframes.util.WarframeAerodynamics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,8 +23,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
@@ -37,19 +40,26 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements WarframeMimicable {
+public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements WarframeMimicable, WarframeLayered {
     public static final int MAX_LAYERS = 8;
     public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<WarframeVerticalSlabPosition> AEROFOIL =
             EnumProperty.create("aerofoil", WarframeVerticalSlabPosition.class);
+    public static final BooleanProperty LYING = BooleanProperty.create("lying");
+    public static final EnumProperty<Half> HALF = BlockStateProperties.HALF;
+
+    private static final double ONE_THIRD = 1.0D / 3.0D;
+    private static final double TWO_THIRDS = 2.0D / 3.0D;
 
     public WarframeVerticalSlabStabilizerLayerBlock(BlockBehaviour.Properties pProperties) {
         super(pProperties);
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(LAYERS, Integer.valueOf(1))
                 .setValue(FACING, Direction.NORTH)
-                .setValue(AEROFOIL, WarframeVerticalSlabPosition.CENTER));
+                .setValue(AEROFOIL, WarframeVerticalSlabPosition.CENTER)
+                .setValue(LYING, false)
+                .setValue(HALF, Half.BOTTOM));
     }
 
     private static Direction rightOf(Direction facing) {
@@ -71,25 +81,21 @@ public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements W
         int layers = pState.getValue(LAYERS);
         double depth = layers * 2.0D;
 
-        double xMin = 0.0D, xMax = 16.0D, zMin = 0.0D, zMax = 16.0D;
-        switch (facing) {
-            case SOUTH:
-                zMin = 0.0D;
-                zMax = depth;
-                break;
-            case NORTH:
-                zMin = 16.0D - depth;
-                zMax = 16.0D;
-                break;
-            case EAST:
-                xMin = 0.0D;
-                xMax = depth;
-                break;
-            case WEST:
-            default:
-                xMin = 16.0D - depth;
-                xMax = 16.0D;
-                break;
+        double xMin = 0.0D, xMax = 16.0D, yMin = 0.0D, yMax = 16.0D, zMin = 0.0D, zMax = 16.0D;
+        if (pState.getValue(LYING)) {
+            if (pState.getValue(HALF) == Half.TOP) {
+                yMin = 16.0D - depth;
+            } else {
+                yMax = depth;
+            }
+        } else if (facing == Direction.SOUTH) {
+            zMax = depth;
+        } else if (facing == Direction.NORTH) {
+            zMin = 16.0D - depth;
+        } else if (facing == Direction.EAST) {
+            xMax = depth;
+        } else {
+            xMin = 16.0D - depth;
         }
 
         double bandLow, bandHigh;
@@ -116,7 +122,7 @@ public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements W
             zMax = bandHigh;
         }
 
-        return Block.box(xMin, 0.0D, zMin, xMax, 16.0D, zMax);
+        return Block.box(xMin, yMin, zMin, xMax, yMax, zMax);
     }
 
     public boolean useShapeForLightOcclusion(BlockState pState) {
@@ -124,7 +130,7 @@ public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements W
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING, AEROFOIL, LAYERS);
+        pBuilder.add(FACING, AEROFOIL, LAYERS, LYING, HALF);
     }
 
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
@@ -156,34 +162,48 @@ public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements W
             return existing.setValue(LAYERS, Integer.valueOf(Math.min(MAX_LAYERS, layers + 1)));
         }
 
+        Direction clickedFace = pContext.getClickedFace();
         Vec3 hit = pContext.getClickLocation();
         double relX = hit.x - (double) blockpos.getX();
+        double relY = hit.y - (double) blockpos.getY();
         double relZ = hit.z - (double) blockpos.getZ();
 
         Direction facing = pContext.getHorizontalDirection().getOpposite();
+        boolean lying = (clickedFace.getAxis() == Direction.Axis.Y) != pContext.isSecondaryUseActive();
 
         WarframeVerticalSlabPosition aerofoil;
         if (facing.getAxis() == Direction.Axis.Z) {
-            if (relX < 0.3D) {
+            if (relX < ONE_THIRD) {
                 aerofoil = aerofoilFor(facing, Direction.WEST);
-            } else if (relX > 0.7D) {
+            } else if (relX > TWO_THIRDS) {
                 aerofoil = aerofoilFor(facing, Direction.EAST);
             } else {
                 aerofoil = WarframeVerticalSlabPosition.CENTER;
             }
         } else {
-            if (relZ < 0.3D) {
+            if (relZ < ONE_THIRD) {
                 aerofoil = aerofoilFor(facing, Direction.NORTH);
-            } else if (relZ > 0.7D) {
+            } else if (relZ > TWO_THIRDS) {
                 aerofoil = aerofoilFor(facing, Direction.SOUTH);
             } else {
                 aerofoil = WarframeVerticalSlabPosition.CENTER;
             }
         }
 
+        Half half;
+        if (!lying || clickedFace == Direction.UP) {
+            half = Half.BOTTOM;
+        } else if (clickedFace == Direction.DOWN) {
+            half = Half.TOP;
+        } else {
+            half = relY > 0.5D ? Half.TOP : Half.BOTTOM;
+        }
+
         return this.defaultBlockState()
                 .setValue(FACING, facing)
                 .setValue(AEROFOIL, aerofoil)
+                .setValue(LYING, lying)
+                .setValue(HALF, half)
                 .setValue(LAYERS, Integer.valueOf(1));
     }
 
@@ -194,7 +214,6 @@ public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements W
                 ? true
                 : super.canBeReplaced(pState, pUseContext);
     }
-
 
     public boolean isPathfindable(BlockState pState, BlockGetter pLevel, BlockPos pPos, PathComputationType pType) {
         switch (pType) {
@@ -240,8 +259,8 @@ public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements W
     }
 
     @Override
-    public void onPlace(BlockState pState, Level pLevel, BlockPos pPos, BlockState pOldState, boolean pIsMoving) {
-        super.onPlace(pState, pLevel, pPos, pOldState, pIsMoving);
+    public void onPlace(BlockState pState, Level pLevel, BlockPos pPos, BlockState pOldState, boolean pMovedByPiston) {
+        super.onPlace(pState, pLevel, pPos, pOldState, pMovedByPiston);
         if (!pLevel.isClientSide()) {
             pLevel.scheduleTick(pPos, this, 1);
         }
