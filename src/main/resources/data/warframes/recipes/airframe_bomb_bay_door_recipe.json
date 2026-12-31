@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "crusty_chunks"
+    }
+  ],
+  "pattern": [
+    "a a",
+    "b b",
+    "c c"
+  ],
+  "key": {
+    "a": {
+      "item": "crusty_chunks:steel_plating_slab"
+    },
+    "b": {
+      "item": "crusty_chunks:steel_component"
+    },
+    "c": {
+      "item": "warframes:airframe_block"
+    }
+  },
+  "result": {
+    "item": "warframes:airframe_bomb_bay_door",
+    "count": 2
+  }
+}

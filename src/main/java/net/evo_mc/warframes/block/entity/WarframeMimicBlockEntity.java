@@ -261,8 +261,9 @@ public class WarframeMimicBlockEntity extends BlockEntity implements WarframeMim
     public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) {
         BlockState previous = mimickedBlock;
         WarframeFuelTankType previousType = fuelTankType;
+        boolean previousDamaged = fuelDamaged;
         super.onDataPacket(net, pkt);
-        if(previous != mimickedBlock || previousType != fuelTankType) {
+        if(previous != mimickedBlock || previousType != fuelTankType || previousDamaged != fuelDamaged) {
             requestModelDataUpdate();
             if(level != null) {
                 level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), Block.UPDATE_IMMEDIATE);
@@ -275,6 +276,7 @@ public class WarframeMimicBlockEntity extends BlockEntity implements WarframeMim
         return ModelData.builder()
                 .with(WarframeMimicProperties.MIMICKED_BLOCK, mimickedBlock)
                 .with(WarframeMimicProperties.FUEL_TANK_TYPE, fuelTankType)
+                .with(WarframeMimicProperties.FUEL_DAMAGED, isFuelTank() && fuelDamaged)
                 .build();
     }
 

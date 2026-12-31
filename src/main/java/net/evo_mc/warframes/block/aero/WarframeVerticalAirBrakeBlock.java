@@ -1,5 +1,8 @@
 package net.evo_mc.warframes.block.aero;
 
+import net.evo_mc.warframes.block.property.WarframeVerticalOffset;
+import net.evo_mc.warframes.block.shared.WarframeShift;
+import net.evo_mc.warframes.block.shared.WarframeSideShiftableBlock;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
 import net.evo_mc.warframes.block.property.WarframeVerticalSlabPosition;
 import net.evo_mc.warframes.block.entity.WarframeVerticalAirBrakeBlockEntity;
@@ -36,7 +39,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.mcreator.valkyrienwarium.procedures.VerticalAirBrakeTickProcedure;
 
-public class WarframeVerticalAirBrakeBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable {
+public class WarframeVerticalAirBrakeBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable, WarframeSideShiftableBlock {
     public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 2);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<WarframeVerticalSlabPosition> AEROFOIL =
@@ -47,7 +50,13 @@ public class WarframeVerticalAirBrakeBlock extends BaseEntityBlock implements En
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(ANIMATION, 0)
-                .setValue(AEROFOIL, WarframeVerticalSlabPosition.CENTER));
+                .setValue(AEROFOIL, WarframeVerticalSlabPosition.CENTER)
+                .setValue(OFFSET, WarframeVerticalOffset.NONE));
+    }
+
+    @Override
+    public int getPositionStep() {
+        return 5;
     }
 
     public String getModelName(BlockState state) {
@@ -73,6 +82,10 @@ public class WarframeVerticalAirBrakeBlock extends BaseEntityBlock implements En
     }
 
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+        return WarframeShift.shape(state, getBaseShape(state));
+    }
+
+    private VoxelShape getBaseShape(BlockState state) {
         Direction facing = state.getValue(FACING);
         WarframeVerticalSlabPosition aerofoil = state.getValue(AEROFOIL);
         double[] band = widthBand(facing, aerofoil);
@@ -93,7 +106,7 @@ public class WarframeVerticalAirBrakeBlock extends BaseEntityBlock implements En
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ANIMATION, AEROFOIL);
+        builder.add(FACING, ANIMATION, AEROFOIL, OFFSET);
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext context) {

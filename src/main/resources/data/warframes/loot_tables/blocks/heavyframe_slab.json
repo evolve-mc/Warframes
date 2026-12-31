@@ -11,7 +11,23 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "warframes:heavyframe_slab"
+          "name": "warframes:heavyframe_slab",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "add": false,
+              "conditions": [
+                {
+                  "block": "warframes:heavyframe_slab",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "type": "double"
+                  }
+                }
+              ],
+              "count": 2.0
+            }
+          ]
         }
       ],
       "rolls": 1.0

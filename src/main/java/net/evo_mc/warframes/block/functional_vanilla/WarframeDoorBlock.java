@@ -1,7 +1,10 @@
 package net.evo_mc.warframes.block.functional_vanilla;
 
+import net.evo_mc.warframes.block.shared.WarframeInsetShiftableBlock;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
+import net.evo_mc.warframes.block.shared.WarframeShift;
 import net.evo_mc.warframes.block.entity.WarframeMimicBlockEntity;
+import net.evo_mc.warframes.block.property.WarframeDoorShiftProperty;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -13,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
@@ -24,61 +28,43 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
 
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class WarframeDoorBlock extends DoorBlock implements WarframeMimicable {
+public class WarframeDoorBlock extends DoorBlock implements WarframeMimicable, WarframeInsetShiftableBlock {
     public static final BooleanProperty SEAMED = BooleanProperty.create("seamed");
-    public static final BooleanProperty CENTERED = BooleanProperty.create("centered");
-
-    private static final double DOOR_THICKNESS = 4.0D;
-    private static final double CENTER_MIN = 8.0D - DOOR_THICKNESS / 2.0D;
-    private static final VoxelShape[] CENTERED_SHAPES = new VoxelShape[16];
-    static {
-        for (int rotation = 0; rotation < 4; rotation++) {
-            VoxelShape closed = rotated(rotation, CENTER_MIN, 0.0D, CENTER_MIN + DOOR_THICKNESS, 16.0D);
-            CENTERED_SHAPES[shapeIndex(rotation, false, false)] = closed;
-            CENTERED_SHAPES[shapeIndex(rotation, false, true)] = closed;
-            CENTERED_SHAPES[shapeIndex(rotation, true, false)] = rotated(rotation, CENTER_MIN, 0.0D, 16.0D, DOOR_THICKNESS);
-            CENTERED_SHAPES[shapeIndex(rotation, true, true)] = rotated(rotation, CENTER_MIN, 16.0D - DOOR_THICKNESS, 16.0D, 16.0D);
-        }
-    }
-
-    private static int shapeIndex(int rotation, boolean open, boolean rightHinge) {
-        return rotation * 4 + (open ? 2 : 0) + (rightHinge ? 1 : 0);
-    }
-
-    private static VoxelShape rotated(int rotation, double x0, double z0, double x1, double z1) {
-        for (int i = 0; i < rotation; i++) {
-            double nx0 = 16.0D - z1;
-            double nx1 = 16.0D - z0;
-            z0 = x0;
-            z1 = x1;
-            x0 = nx0;
-            x1 = nx1;
-        }
-        return Block.box(x0, 0.0D, z0, x1, 16.0D, z1);
-    }
-
-    private static int rotationOf(Direction facing) {
-        return switch (facing) {
-            case SOUTH -> 1;
-            case WEST -> 2;
-            case NORTH -> 3;
-            default -> 0;
-        };
-    }
+    public static final IntegerProperty DOOR_SHIFT = new WarframeDoorShiftProperty(MAX_SHIFT);
 
     public WarframeDoorBlock(BlockSetType pType, Properties pProperties) {
         super(pProperties, pType);
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(SEAMED, Boolean.valueOf(true))
-                .setValue(CENTERED, Boolean.valueOf(false)));
+                .setValue(DOOR_SHIFT, 0));
+    }
+
+    @Override
+    public IntegerProperty getShiftProperty() {
+        return DOOR_SHIFT;
+    }
+
+    @Override
+    public Direction getShiftDirection(BlockState pState) {
+        return pState.getValue(FACING);
+    }
+
+    @Override
+    public BlockState updateShape(BlockState pState, Direction pFacing, BlockState pFacingState,
+                                  LevelAccessor pLevel, BlockPos pCurrentPos, BlockPos pFacingPos) {
+        BlockState updated = super.updateShape(pState, pFacing, pFacingState, pLevel, pCurrentPos, pFacingPos);
+        Direction otherHalf = pState.getValue(HALF) == DoubleBlockHalf.LOWER ? Direction.UP : Direction.DOWN;
+        if (pFacing == otherHalf && updated.is(this) && pFacingState.is(this)) {
+            updated = updated.setValue(DOOR_SHIFT, pFacingState.getValue(DOOR_SHIFT));
+        }
+        return updated;
     }
 
     @Override
@@ -128,7 +114,7 @@ public class WarframeDoorBlock extends DoorBlock implements WarframeMimicable {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
         super.createBlockStateDefinition(pBuilder);
-        pBuilder.add(SEAMED, CENTERED);
+        pBuilder.add(SEAMED, DOOR_SHIFT);
     }
 
     @Override
@@ -147,11 +133,7 @@ public class WarframeDoorBlock extends DoorBlock implements WarframeMimicable {
 
     @Override
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
-        if (!pState.getValue(CENTERED)) {
-            return super.getShape(pState, pLevel, pPos, pContext);
-        }
-        return CENTERED_SHAPES[shapeIndex(rotationOf(pState.getValue(FACING)), pState.getValue(OPEN),
-                pState.getValue(HINGE) == DoorHingeSide.RIGHT)];
+        return WarframeShift.shape(pState, super.getShape(pState, pLevel, pPos, pContext));
     }
 
     @Override

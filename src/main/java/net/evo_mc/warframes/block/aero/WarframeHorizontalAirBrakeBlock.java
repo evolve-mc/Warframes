@@ -1,8 +1,11 @@
 package net.evo_mc.warframes.block.aero;
 
-import net.evo_mc.warframes.block.shared.WarframeExtendableBlock;
 import net.evo_mc.warframes.block.property.WarframeHorizontalSlabPosition;
+import net.evo_mc.warframes.block.property.WarframeVerticalOffset;
+import net.evo_mc.warframes.block.shared.WarframeExtendableBlock;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
+import net.evo_mc.warframes.block.shared.WarframeShift;
+import net.evo_mc.warframes.block.shared.WarframeShiftableBlock;
 import net.evo_mc.warframes.block.entity.WarframeHorizontalAirBrakeBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -41,7 +44,7 @@ import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
-public class WarframeHorizontalAirBrakeBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable, WarframeExtendableBlock {
+public class WarframeHorizontalAirBrakeBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable, WarframeExtendableBlock, WarframeShiftableBlock {
     public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 2);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<WarframeHorizontalSlabPosition> HALF =
@@ -64,7 +67,8 @@ public class WarframeHorizontalAirBrakeBlock extends BaseEntityBlock implements 
                 .setValue(FACING, Direction.NORTH)
                 .setValue(ANIMATION, 0)
                 .setValue(HALF, WarframeHorizontalSlabPosition.CENTER)
-                .setValue(LAYERS, 2));
+                .setValue(LAYERS, 2)
+                .setValue(OFFSET, WarframeVerticalOffset.NONE));
     }
 
     public String getModelName(BlockState state) {
@@ -86,7 +90,21 @@ public class WarframeHorizontalAirBrakeBlock extends BaseEntityBlock implements 
         return MAX_LAYERS;
     }
 
+    @Override
+    public int getPositionIndex(BlockState state) {
+        return WarframeShift.index(state.getValue(HALF));
+    }
+
+    @Override
+    public BlockState setPositionIndex(BlockState state, int index) {
+        return state.setValue(HALF, WarframeShift.position(index));
+    }
+
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+        return WarframeShift.shape(state, getBaseShape(state));
+    }
+
+    private VoxelShape getBaseShape(BlockState state) {
         int layers = state.getValue(LAYERS);
         double length = 8.0D * layers;
 
@@ -102,7 +120,7 @@ public class WarframeHorizontalAirBrakeBlock extends BaseEntityBlock implements 
             case SOUTH -> box(0.0D, yMin, 0.0D, 16.0D, yMax, length);
             case NORTH -> box(0.0D, yMin, 16.0D - length, 16.0D, yMax, 16.0D);
             case WEST -> box(16.0D - length, yMin, 0.0D, 16.0D, yMax, 16.0D);
-            default -> box(0.0D, yMin, 0.0D, length, yMax, 16.0D); // EAST
+            default -> box(0.0D, yMin, 0.0D, length, yMax, 16.0D);
         };
     }
 
@@ -115,7 +133,7 @@ public class WarframeHorizontalAirBrakeBlock extends BaseEntityBlock implements 
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ANIMATION, HALF, LAYERS);
+        builder.add(FACING, ANIMATION, HALF, LAYERS, OFFSET);
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext context) {

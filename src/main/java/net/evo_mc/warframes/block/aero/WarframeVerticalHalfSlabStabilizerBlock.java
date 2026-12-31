@@ -2,6 +2,9 @@ package net.evo_mc.warframes.block.aero;
 
 import net.evo_mc.warframes.block.property.WarframeEdgePosition;
 import net.evo_mc.warframes.block.property.WarframeVerticalSlabPosition;
+import net.evo_mc.warframes.block.property.WarframeVerticalOffset;
+import net.evo_mc.warframes.block.shared.WarframeShift;
+import net.evo_mc.warframes.block.shared.WarframeSideShiftableBlock;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
 import net.evo_mc.warframes.util.WarframeAerodynamics;
 import net.minecraft.ChatFormatting;
@@ -38,7 +41,7 @@ import net.minecraftforge.fml.ModList;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class WarframeVerticalHalfSlabStabilizerBlock extends Block implements WarframeMimicable {
+public class WarframeVerticalHalfSlabStabilizerBlock extends Block implements WarframeMimicable, WarframeSideShiftableBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LYING = BooleanProperty.create("lying");
     public static final EnumProperty<WarframeEdgePosition> POSITION = EnumProperty.create("position", WarframeEdgePosition.class);
@@ -78,7 +81,8 @@ public class WarframeVerticalHalfSlabStabilizerBlock extends Block implements Wa
                 .setValue(LYING, false)
                 .setValue(POSITION, WarframeEdgePosition.NORTH)
                 .setValue(AEROFOIL, WarframeVerticalSlabPosition.CENTER)
-                .setValue(HALF, Half.BOTTOM));
+                .setValue(HALF, Half.BOTTOM)
+                .setValue(OFFSET, WarframeVerticalOffset.NONE));
     }
 
     private static Direction rightOf(Direction facing) {
@@ -102,7 +106,73 @@ public class WarframeVerticalHalfSlabStabilizerBlock extends Block implements Wa
         } else {
             shape = standingShape(pState);
         }
-        return shape;
+        return WarframeShift.shape(pState, shape);
+    }
+
+    @Override
+    public int getPositionIndex(BlockState pState) {
+        int index;
+        if (pState.getValue(LYING)) {
+            index = WarframeSideShiftableBlock.super.getPositionIndex(pState);
+        } else {
+            String position = pState.getValue(POSITION).name();
+            Direction right = rightOf(pState.getValue(FACING));
+            if (position.contains(right.name())) {
+                index = 2;
+            } else if (position.contains(right.getOpposite().name())) {
+                index = 0;
+            } else {
+                index = 1;
+            }
+        }
+        return index;
+    }
+
+    @Override
+    public BlockState setPositionIndex(BlockState pState, int pIndex) {
+        BlockState state;
+        if (pState.getValue(LYING)) {
+            state = WarframeSideShiftableBlock.super.setPositionIndex(pState, pIndex);
+        } else {
+            Direction right = rightOf(pState.getValue(FACING));
+            Direction left = right.getOpposite();
+            String along = pState.getValue(POSITION).name().replace(right.name(), "").replace(left.name(), "");
+            String side;
+            if (pIndex == 0) {
+                side = left.name();
+            } else if (pIndex == 1) {
+                side = "";
+            } else {
+                side = right.name();
+            }
+            String position;
+            if (right.getAxis() == Direction.Axis.Z) {
+                position = side + along;
+            } else {
+                position = along + side;
+            }
+            state = pState.setValue(POSITION, WarframeEdgePosition.valueOf(position));
+        }
+        return state;
+    }
+
+    @Override
+    public BlockState withHeight(BlockState pState, int pHeight) {
+        BlockState state;
+        if (!pState.getValue(LYING) && isSideMiddle(pState)) {
+            int index = pHeight <= 4 ? 0 : 2;
+            state = setPositionIndex(pState, index)
+                    .setValue(OFFSET, WarframeVerticalOffset.fromPixels(pHeight - index * getPositionStep()));
+        } else {
+            state = WarframeSideShiftableBlock.super.withHeight(pState, pHeight);
+        }
+        return state;
+    }
+
+    private static boolean isSideMiddle(BlockState pState) {
+        String position = pState.getValue(POSITION).name();
+        Direction right = rightOf(pState.getValue(FACING));
+        return position.equals(right.name()) || position.equals(right.getOpposite().name());
     }
 
     private static VoxelShape standingShape(BlockState pState) {
@@ -263,7 +333,7 @@ public class WarframeVerticalHalfSlabStabilizerBlock extends Block implements Wa
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING, LYING, POSITION, AEROFOIL, HALF);
+        pBuilder.add(FACING, LYING, POSITION, AEROFOIL, HALF, OFFSET);
     }
 
     @Override

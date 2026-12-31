@@ -1,8 +1,9 @@
 package net.evo_mc.warframes.block.aero;
 
+import net.evo_mc.warframes.block.custom.WarframeFuelTankProperties;
+import net.evo_mc.warframes.block.custom.WarframeFuelTankable;
 import net.evo_mc.warframes.block.property.WarframeHorizontalSlabPositionDouble;
 import net.evo_mc.warframes.block.property.WarframeVerticalOffset;
-import net.evo_mc.warframes.block.shared.WarframeMimicable;
 import net.evo_mc.warframes.block.shared.WarframeShift;
 import net.evo_mc.warframes.block.shared.WarframeShiftableBlock;
 import net.evo_mc.warframes.util.WarframeAerodynamics;
@@ -37,7 +38,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-public class WarframeSlabStabilizerBlock extends Block implements WarframeMimicable, WarframeShiftableBlock {
+public class WarframeSlabStabilizerBlock extends Block implements WarframeFuelTankable, WarframeShiftableBlock {
     public static final EnumProperty<WarframeHorizontalSlabPositionDouble> TYPE = EnumProperty.create("type", WarframeHorizontalSlabPositionDouble.class);
 
     protected static final VoxelShape BOTTOM_AABB = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 8.0D, 16.0D);
@@ -48,7 +49,8 @@ public class WarframeSlabStabilizerBlock extends Block implements WarframeMimica
         super(pProperties);
         this.registerDefaultState(this.defaultBlockState()
                 .setValue(TYPE, WarframeHorizontalSlabPositionDouble.BOTTOM)
-                .setValue(OFFSET, WarframeVerticalOffset.NONE));
+                .setValue(OFFSET, WarframeVerticalOffset.NONE)
+                .setValue(WarframeFuelTankProperties.FUEL_TANK, false));
     }
 
     public boolean useShapeForLightOcclusion(BlockState pState) {
@@ -61,7 +63,7 @@ public class WarframeSlabStabilizerBlock extends Block implements WarframeMimica
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(TYPE, OFFSET);
+        pBuilder.add(TYPE, OFFSET, WarframeFuelTankProperties.FUEL_TANK);
     }
 
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
@@ -151,7 +153,7 @@ public class WarframeSlabStabilizerBlock extends Block implements WarframeMimica
     @Override
     public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer,
                                  InteractionHand pHand, BlockHitResult pHitResult) {
-        return mimicUse(pState, pLevel, pPos, pPlayer, pHand, pHitResult);
+        return fuelUse(pState, pLevel, pPos, pPlayer, pHand, pHitResult);
     }
 
     @Override

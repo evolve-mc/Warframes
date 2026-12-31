@@ -1,7 +1,9 @@
 package net.evo_mc.warframes.block.custom;
 
 import net.evo_mc.warframes.Warframes;
+import net.evo_mc.warframes.block.aero.WarframeSlabStabilizerBlock;
 import net.evo_mc.warframes.block.aero.WarframeSlabWingBlock;
+import net.evo_mc.warframes.block.aero.WarframeVerticalSlabStabilizerBlock;
 import net.evo_mc.warframes.block.entity.WarframeMimicBlockEntity;
 import net.evo_mc.warframes.block.basic.WarframeCenteredStairsBlock;
 import net.evo_mc.warframes.block.basic.WarframeSlabBlock;
@@ -93,6 +95,12 @@ public final class WarframeFuelTankProperties {
         }
         if (block instanceof WarframeSlabWingBlock) {
             return state.getValue(WarframeSlabWingBlock.TYPE) == WarframeHorizontalSlabPositionDouble.DOUBLE ? 1.0 : 0.5;
+        }
+        if (block instanceof WarframeSlabStabilizerBlock) {
+            return state.getValue(WarframeSlabStabilizerBlock.TYPE) == WarframeHorizontalSlabPositionDouble.DOUBLE ? 1.0 : 0.5;
+        }
+        if (block instanceof WarframeVerticalSlabStabilizerBlock) {
+            return 0.5;
         }
         if (block instanceof WarframeStairsBlock || block instanceof WarframeCenteredStairsBlock) {
             return 0.75;

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "valkyrien_warium"
+    }
+  ],
+  "pattern": [
+    "a"
+  ],
+  "key": {
+    "a": {
+      "item": "valkyrien_warium:control_shifter"
+    }
+  },
+  "result": {
+    "item": "warframes:screwdriver",
+    "count": 1
+  }
+}

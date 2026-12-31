@@ -63,6 +63,7 @@
     "warframes:airframe_quarter_panel",
     "warframes:airframe_short_panel",
     "warframes:airframe_inner_edge_layer",
-    "warframes:airframe_inner_edge_half_layer"
+    "warframes:airframe_inner_edge_half_layer",
+    "warframes:airframe_half_strip_layer"
   ]
 }

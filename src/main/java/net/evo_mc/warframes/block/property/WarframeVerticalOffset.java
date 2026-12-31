@@ -3,6 +3,7 @@ package net.evo_mc.warframes.block.property;
 import net.minecraft.util.StringRepresentable;
 
 public enum WarframeVerticalOffset implements StringRepresentable {
+    DOWN_4("down_4", -4),
     DOWN_3("down_3", -3),
     DOWN_2("down_2", -2),
     DOWN_1("down_1", -1),

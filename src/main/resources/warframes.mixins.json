@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "warframes.refmap.json",
   "mixins": [
-    "DamagesProcedureMixin"
+    "BulletHitProcedureMixin",
+    "DamagesProcedureMixin",
+    "ERAProcedureMixin"
   ],
   "client": [
   ],
@@ -14,9 +16,5 @@
   },
   "overwrites": {
     "requireAnnotations": true
-  },
-  "mixins": [
-    "DamagesProcedureMixin",
-    "ERAProcedureMixin"
-  ]
+  }
 }

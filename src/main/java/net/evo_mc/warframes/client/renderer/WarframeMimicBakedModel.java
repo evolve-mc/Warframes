@@ -27,10 +27,12 @@ import java.util.Set;
 import net.evo_mc.warframes.block.property.WarframeFuelTankType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.inventory.InventoryMenu;
-import java.util.function.Function;
 import net.evo_mc.warframes.block.custom.WarframeFuelTankProperties;
 
 public class WarframeMimicBakedModel extends BakedModelWrapper<BakedModel> {
+
+    private static final ResourceLocation CRACK_TEXTURE = new ResourceLocation("warframes", "block/fuel_tank_cracks");
+    private static final RenderType CRACK_LAYER = RenderType.cutout();
 
     public WarframeMimicBakedModel(BakedModel originalModel) {
         super(originalModel);
@@ -57,14 +59,15 @@ public class WarframeMimicBakedModel extends BakedModelWrapper<BakedModel> {
             return List.of();
         }
         float amount = shift / 16.0f;
+        Direction shiftDirection = WarframeShift.direction(state);
         List<BakedQuad> result = new ArrayList<>();
         for (Direction side : Direction.values()) {
             for (BakedQuad quad : buildQuads(state, side, rand, extraData, renderType, false)) {
-                result.add(WarframeResprite.shiftY(quad, amount));
+                result.add(WarframeResprite.shift(quad, shiftDirection, amount));
             }
         }
         for (BakedQuad quad : buildQuads(state, null, rand, extraData, renderType, false)) {
-            result.add(WarframeResprite.shiftY(quad, amount));
+            result.add(WarframeResprite.shift(quad, shiftDirection, amount));
         }
         return result;
     }
@@ -72,7 +75,41 @@ public class WarframeMimicBakedModel extends BakedModelWrapper<BakedModel> {
     private List<BakedQuad> buildQuads(@Nullable BlockState state, @Nullable Direction direction,
                                        RandomSource rand, ModelData extraData, @Nullable RenderType renderType,
                                        boolean allowCulling) {
+        if (!isCracked(extraData)) {
+            return texturedQuads(state, direction, rand, extraData, renderType, allowCulling);
+        }
+        List<BakedQuad> result = new ArrayList<>();
+        if (renderType == null || texturedRenderTypes(state, rand, extraData).contains(renderType)) {
+            result.addAll(texturedQuads(state, direction, rand, extraData, renderType, allowCulling));
+        }
+        if (renderType == null || renderType == CRACK_LAYER) {
+            result.addAll(crackQuads(state, direction, rand, extraData, allowCulling));
+        }
+        return result;
+    }
 
+    private static boolean isCracked(ModelData data) {
+        return Boolean.TRUE.equals(data.get(WarframeMimicProperties.FUEL_DAMAGED));
+    }
+
+    private List<BakedQuad> crackQuads(@Nullable BlockState state, @Nullable Direction direction,
+                                       RandomSource rand, ModelData extraData, boolean allowCulling) {
+        BlockState mimicked = extraData.get(WarframeMimicProperties.MIMICKED_BLOCK);
+        WarframeMimicCulling.Neighbor[] neighbors = extraData.get(WarframeMimicCulling.NEIGHBORS);
+        TextureAtlasSprite cracks = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(CRACK_TEXTURE);
+        List<BakedQuad> result = new ArrayList<>();
+        for (BakedQuad quad : super.getQuads(state, direction, rand, extraData, null)) {
+            if (allowCulling && mimicked != null && WarframeMimicCulling.isCulled(quad, mimicked, neighbors)) {
+                continue;
+            }
+            result.add(WarframeResprite.resprite(quad, cracks, -1));
+        }
+        return result;
+    }
+
+    private List<BakedQuad> texturedQuads(@Nullable BlockState state, @Nullable Direction direction,
+                                          RandomSource rand, ModelData extraData, @Nullable RenderType renderType,
+                                          boolean allowCulling) {
         BlockState mimicked = extraData.get(WarframeMimicProperties.MIMICKED_BLOCK);
         if (mimicked == null) {
             List<BakedQuad> quads = super.getQuads(state, direction, rand, extraData, renderType);
@@ -142,6 +179,14 @@ public class WarframeMimicBakedModel extends BakedModelWrapper<BakedModel> {
 
     @Override
     public ChunkRenderTypeSet getRenderTypes(@Nonnull BlockState state, @Nonnull RandomSource rand, @Nonnull ModelData data) {
+        ChunkRenderTypeSet types = texturedRenderTypes(state, rand, data);
+        if (isCracked(data)) {
+            types = ChunkRenderTypeSet.union(types, ChunkRenderTypeSet.of(CRACK_LAYER));
+        }
+        return types;
+    }
+
+    private ChunkRenderTypeSet texturedRenderTypes(BlockState state, RandomSource rand, ModelData data) {
         BlockState mimicked = data.get(WarframeMimicProperties.MIMICKED_BLOCK);
         if (mimicked == null) {
             return super.getRenderTypes(state, rand, data);
@@ -164,13 +209,10 @@ public class WarframeMimicBakedModel extends BakedModelWrapper<BakedModel> {
         if (quads.isEmpty() || endTexture == null) {
             return quads;
         }
-        Function<ResourceLocation, TextureAtlasSprite> atlas = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
-        TextureAtlasSprite side = atlas.apply(WarframeFuelTankType.sideTexture(heavy));
-        TextureAtlasSprite end = atlas.apply(endTexture);
+        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(endTexture);
         List<BakedQuad> result = new ArrayList<>(quads.size());
         for (BakedQuad quad : quads) {
-            boolean vertical = quad.getDirection().getAxis() == Direction.Axis.Y;
-            result.add(WarframeResprite.resprite(quad, vertical ? end : side, -1));
+            result.add(WarframeResprite.resprite(quad, sprite, -1));
         }
         return result;
     }

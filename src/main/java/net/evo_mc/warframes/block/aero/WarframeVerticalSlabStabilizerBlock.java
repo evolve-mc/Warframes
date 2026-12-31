@@ -1,6 +1,10 @@
 package net.evo_mc.warframes.block.aero;
 
-import net.evo_mc.warframes.block.shared.WarframeMimicable;
+import net.evo_mc.warframes.block.custom.WarframeFuelTankProperties;
+import net.evo_mc.warframes.block.custom.WarframeFuelTankable;
+import net.evo_mc.warframes.block.property.WarframeVerticalOffset;
+import net.evo_mc.warframes.block.shared.WarframeShift;
+import net.evo_mc.warframes.block.shared.WarframeSideShiftableBlock;
 import net.evo_mc.warframes.block.property.WarframeVerticalSlabPosition;
 import net.evo_mc.warframes.util.WarframeAerodynamics;
 import net.minecraft.core.BlockPos;
@@ -36,7 +40,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-public class WarframeVerticalSlabStabilizerBlock extends Block implements WarframeMimicable {
+public class WarframeVerticalSlabStabilizerBlock extends Block implements WarframeFuelTankable, WarframeSideShiftableBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<WarframeVerticalSlabPosition> AEROFOIL = EnumProperty.create("aerofoil", WarframeVerticalSlabPosition.class);
 
@@ -51,7 +55,9 @@ public class WarframeVerticalSlabStabilizerBlock extends Block implements Warfra
         super(pProperties);
         this.registerDefaultState(this.defaultBlockState()
                 .setValue(FACING, Direction.NORTH)
-                .setValue(AEROFOIL, WarframeVerticalSlabPosition.CENTER));
+                .setValue(AEROFOIL, WarframeVerticalSlabPosition.CENTER)
+                .setValue(OFFSET, WarframeVerticalOffset.NONE)
+                .setValue(WarframeFuelTankProperties.FUEL_TANK, false));
     }
 
     private static Direction rightOf(Direction facing) {
@@ -68,6 +74,10 @@ public class WarframeVerticalSlabStabilizerBlock extends Block implements Warfra
     }
 
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
+        return WarframeShift.shape(pState, getBaseShape(pState));
+    }
+
+    private VoxelShape getBaseShape(BlockState pState) {
         Direction facing = pState.getValue(FACING);
         WarframeVerticalSlabPosition aerofoil = pState.getValue(AEROFOIL);
 
@@ -123,7 +133,7 @@ public class WarframeVerticalSlabStabilizerBlock extends Block implements Warfra
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING, AEROFOIL);
+        pBuilder.add(FACING, AEROFOIL, OFFSET, WarframeFuelTankProperties.FUEL_TANK);
     }
 
     public boolean isPathfindable(BlockState pState, BlockGetter pLevel, BlockPos pPos, PathComputationType pType) {
@@ -142,7 +152,7 @@ public class WarframeVerticalSlabStabilizerBlock extends Block implements Warfra
     @Override
     public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer,
                                  InteractionHand pHand, BlockHitResult pHitResult) {
-        return mimicUse(pState, pLevel, pPos, pPlayer, pHand, pHitResult);
+        return fuelUse(pState, pLevel, pPos, pPlayer, pHand, pHitResult);
     }
 
     @Override

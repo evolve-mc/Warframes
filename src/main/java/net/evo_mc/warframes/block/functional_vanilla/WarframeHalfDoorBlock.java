@@ -1,6 +1,8 @@
 package net.evo_mc.warframes.block.functional_vanilla;
 
+import net.evo_mc.warframes.block.shared.WarframeInsetShiftableBlock;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
+import net.evo_mc.warframes.block.shared.WarframeShift;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
@@ -18,19 +20,39 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 
-public class WarframeHalfDoorBlock extends DoorBlock implements WarframeMimicable {
+public class WarframeHalfDoorBlock extends DoorBlock implements WarframeMimicable, WarframeInsetShiftableBlock {
 
     public WarframeHalfDoorBlock(BlockSetType pType, Properties pProperties) {
         super(pProperties, pType);
+        this.registerDefaultState(this.defaultBlockState().setValue(SHIFT, 0));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
+        super.createBlockStateDefinition(pBuilder);
+        pBuilder.add(SHIFT);
+    }
+
+    @Override
+    public Direction getShiftDirection(BlockState pState) {
+        return pState.getValue(FACING);
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
+        return WarframeShift.shape(pState, super.getShape(pState, pLevel, pPos, pContext));
     }
 
     @Nullable

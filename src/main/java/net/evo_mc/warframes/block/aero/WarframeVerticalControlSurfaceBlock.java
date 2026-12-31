@@ -1,6 +1,9 @@
 package net.evo_mc.warframes.block.aero;
 
 import net.evo_mc.warframes.block.shared.WarframeExtendableBlock;
+import net.evo_mc.warframes.block.property.WarframeVerticalOffset;
+import net.evo_mc.warframes.block.shared.WarframeShift;
+import net.evo_mc.warframes.block.shared.WarframeSideShiftableBlock;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
 import net.evo_mc.warframes.block.property.WarframeVerticalSlabPosition;
 import net.evo_mc.warframes.block.entity.WarframeVerticalControlSurfaceBlockEntity;
@@ -44,7 +47,7 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
-public class WarframeVerticalControlSurfaceBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable, WarframeExtendableBlock {
+public class WarframeVerticalControlSurfaceBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable, WarframeExtendableBlock, WarframeSideShiftableBlock {
     public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 4);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<WarframeVerticalSlabPosition> AEROFOIL =
@@ -79,7 +82,8 @@ public class WarframeVerticalControlSurfaceBlock extends BaseEntityBlock impleme
                 .setValue(ANIMATION, 0)
                 .setValue(AEROFOIL, WarframeVerticalSlabPosition.CENTER)
                 .setValue(LAYERS, 5)
-                .setValue(ALTERNATE, false));
+                .setValue(ALTERNATE, false)
+                .setValue(OFFSET, WarframeVerticalOffset.NONE));
     }
 
     public double getLength(BlockState state) {
@@ -132,6 +136,10 @@ public class WarframeVerticalControlSurfaceBlock extends BaseEntityBlock impleme
     }
 
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+        return WarframeShift.shape(state, getBaseShape(state));
+    }
+
+    private VoxelShape getBaseShape(BlockState state) {
         double zMax = 16.0D;
         double zMin = 16.0D - getLength(state);
 
@@ -187,7 +195,7 @@ public class WarframeVerticalControlSurfaceBlock extends BaseEntityBlock impleme
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ANIMATION, AEROFOIL, LAYERS, ALTERNATE);
+        builder.add(FACING, ANIMATION, AEROFOIL, LAYERS, ALTERNATE, OFFSET);
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext context) {
@@ -279,6 +287,8 @@ public class WarframeVerticalControlSurfaceBlock extends BaseEntityBlock impleme
         tooltip.add(Component.translatable("tooltip.warframes.wrench_hint")
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.warframes.size_physics")
+                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.warframes.alternate_style_hint")
                 .withStyle(ChatFormatting.GRAY));
     }
 }

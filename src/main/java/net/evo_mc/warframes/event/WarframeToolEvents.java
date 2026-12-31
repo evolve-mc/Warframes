@@ -2,7 +2,6 @@ package net.evo_mc.warframes.event;
 
 import net.evo_mc.warframes.Warframes;
 import net.evo_mc.warframes.block.custom.*;
-import net.evo_mc.warframes.block.functional_vanilla.WarframeDoorBlock;
 import net.evo_mc.warframes.block.functional_warium.*;
 import net.evo_mc.warframes.block.shared.WarframeExtendableBlock;
 import net.evo_mc.warframes.block.shared.WarframeShiftableBlock;
@@ -148,20 +147,6 @@ public class WarframeToolEvents {
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
-        if (state.getBlock() instanceof WarframeDoorBlock) {
-            event.setCanceled(true);
-            if (level.isClientSide()) {
-                return;
-            }
-            Player player = event.getEntity();
-            if (player.getCooldowns().isOnCooldown(screwdriver)) {
-                return;
-            }
-            level.setBlock(pos, state.cycle(WarframeDoorBlock.CENTERED), Block.UPDATE_ALL);
-            level.playSound(null, pos, SoundEvents.NETHERITE_BLOCK_STEP, SoundSource.BLOCKS, 1f, 1f);
-            player.getCooldowns().addCooldown(screwdriver, COOLDOWN_TICKS);
-            return;
-        }
         if (!(state.getBlock() instanceof WarframeShiftableBlock shiftable)) {
             return;
         }
@@ -178,7 +163,7 @@ public class WarframeToolEvents {
 
         int current = shiftable.getHeight(state);
         int updated = Mth.clamp(current + (player.isShiftKeyDown() ? -1 : 1),
-                WarframeShiftableBlock.MIN_HEIGHT, WarframeShiftableBlock.MAX_HEIGHT);
+                shiftable.getMinHeight(), shiftable.getMaxHeight());
 
         if (updated != current) {
             level.setBlock(pos, shiftable.withHeight(state, updated), Block.UPDATE_ALL);

@@ -11,7 +11,23 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "warframes:airframe_slab"
+          "name": "warframes:airframe_slab",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "add": false,
+              "conditions": [
+                {
+                  "block": "warframes:airframe_slab",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "type": "double"
+                  }
+                }
+              ],
+              "count": 2.0
+            }
+          ]
         }
       ],
       "rolls": 1.0

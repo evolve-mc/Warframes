@@ -8,6 +8,7 @@ import net.evo_mc.warframes.block.property.WarframeVerticalSlabPosition;
 import net.evo_mc.warframes.block.aero.WarframeVerticalControlSurfaceBlock;
 import net.evo_mc.warframes.block.entity.WarframeVerticalControlSurfaceBlockEntity;
 import net.evo_mc.warframes.client.model.WarframeVerticalControlSurfaceModel;
+import net.evo_mc.warframes.block.shared.WarframeShift;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
@@ -57,6 +58,10 @@ public class WarframeVerticalControlSurfaceRenderer extends GeoBlockRenderer<War
         } else {
             poseStack.translate(0, 0, offset);
         }
+
+        Direction shiftDirection = WarframeShift.direction(state);
+        double shift = WarframeShift.pixels(state) / 16.0D;
+        poseStack.translate(shiftDirection.getStepX() * shift, 0.0D, shiftDirection.getStepZ() * shift);
 
         super.preRender(poseStack, animatable, model, bufferSource, buffer, isReRender, partialTick,
                 packedLight, packedOverlay, red, green, blue, alpha);

@@ -3,6 +3,7 @@
   "values": [
     "warframes:airframe_ladder",
     "warframes:heavyframe_ladder",
-    "warframes:airframe_trapdoor"
+    "warframes:airframe_trapdoor",
+    "warframes:heavyframe_trapdoor"
   ]
 }

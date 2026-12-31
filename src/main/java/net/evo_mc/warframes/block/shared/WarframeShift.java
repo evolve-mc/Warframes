@@ -2,6 +2,7 @@ package net.evo_mc.warframes.block.shared;
 
 import net.evo_mc.warframes.block.property.WarframeHorizontalSlabPosition;
 import net.evo_mc.warframes.block.property.WarframeHorizontalSlabPositionDouble;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -17,9 +18,11 @@ public final class WarframeShift {
     }
 
     public static int pixels(@Nullable BlockState pState) {
-        return pState != null && pState.hasProperty(WarframeShiftableBlock.OFFSET)
-                ? pState.getValue(WarframeShiftableBlock.OFFSET).getPixels()
-                : 0;
+        int pixels = 0;
+        if (pState != null && pState.getBlock() instanceof WarframeShiftableBlock shiftable) {
+            pixels = shiftable.getShiftPixels(pState);
+        }
+        return pixels;
     }
 
     public static boolean isShifted(BlockState pState) {
@@ -31,7 +34,20 @@ public final class WarframeShift {
         if (pixels == 0) {
             return pBase;
         }
-        return SHAPES.computeIfAbsent(pState, state -> pBase.move(0.0D, pixels / 16.0D, 0.0D));
+        Direction direction = direction(pState);
+        double amount = pixels / 16.0D;
+        return SHAPES.computeIfAbsent(pState, state -> pBase.move(
+                direction.getStepX() * amount, direction.getStepY() * amount, direction.getStepZ() * amount));
+    }
+
+    public static Direction direction(BlockState pState) {
+        Direction direction;
+        if (pState.getBlock() instanceof WarframeShiftableBlock shiftable) {
+            direction = shiftable.getShiftDirection(pState);
+        } else {
+            direction = Direction.UP;
+        }
+        return direction;
     }
 
     public static int index(WarframeHorizontalSlabPosition pPosition) {

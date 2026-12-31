@@ -2,6 +2,7 @@ package net.evo_mc.warframes.util;
 
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.Direction;
 import net.minecraftforge.client.model.IQuadTransformer;
 
 import java.util.Arrays;
@@ -38,6 +39,23 @@ public final class WarframeResprite {
             int offset = i * IQuadTransformer.STRIDE + IQuadTransformer.POSITION + 1;
             float y = Float.intBitsToFloat(vertices[offset]);
             vertices[offset] = Float.floatToRawIntBits(y + amount);
+        }
+        return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), quad.getSprite(), quad.isShade(), quad.hasAmbientOcclusion());
+    }
+
+    public static BakedQuad shift(BakedQuad quad, Direction direction, float amount) {
+        if (amount == 0.0F) {
+            return quad;
+        }
+        int[] original = quad.getVertices();
+        int[] vertices = Arrays.copyOf(original, original.length);
+        float[] steps = {direction.getStepX() * amount, direction.getStepY() * amount, direction.getStepZ() * amount};
+        for (int i = 0; i < 4; i++) {
+            for (int axis = 0; axis < 3; axis++) {
+                int offset = i * IQuadTransformer.STRIDE + IQuadTransformer.POSITION + axis;
+                float value = Float.intBitsToFloat(vertices[offset]);
+                vertices[offset] = Float.floatToRawIntBits(value + steps[axis]);
+            }
         }
         return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), quad.getSprite(), quad.isShade(), quad.hasAmbientOcclusion());
     }

@@ -59,8 +59,6 @@
     "warframes:airframe_short_panel",
     "warframes:airframe_inner_edge_layer",
     "warframes:airframe_inner_edge_half_layer",
-
-
     "warframes:heavyframe_block",
     "warframes:heavyframe_slab",
     "warframes:heavyframe_half_slab",
@@ -94,6 +92,8 @@
     "warframes:heavyframe_inner_edge_layer",
     "warframes:heavyframe_inner_edge_half_layer",
     "warframes:heavyframe_era_tiles",
-    "warframes:heavyframe_era_panel"
+    "warframes:heavyframe_era_panel",
+    "warframes:airframe_half_strip_layer",
+    "warframes:heavyframe_half_strip_layer"
   ]
 }

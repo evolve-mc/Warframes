@@ -2,6 +2,9 @@ package net.evo_mc.warframes.block.aero;
 
 import net.evo_mc.warframes.block.shared.WarframeExtendableBlock;
 import net.evo_mc.warframes.block.property.WarframeHorizontalSlabPosition;
+import net.evo_mc.warframes.block.property.WarframeVerticalOffset;
+import net.evo_mc.warframes.block.shared.WarframeShift;
+import net.evo_mc.warframes.block.shared.WarframeSideShiftableBlock;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
 import net.evo_mc.warframes.block.property.WarframeVerticalSlabPosition;
 import net.evo_mc.warframes.block.entity.WarframeVerticalControlSurfaceBlockEntity;
@@ -44,7 +47,7 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
-public class WarframeVerticalSteppedControlSurfaceBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable, WarframeExtendableBlock {
+public class WarframeVerticalSteppedControlSurfaceBlock extends BaseEntityBlock implements EntityBlock, WarframeMimicable, WarframeExtendableBlock, WarframeSideShiftableBlock {
     public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 4);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<WarframeVerticalSlabPosition> AEROFOIL =
@@ -76,7 +79,8 @@ public class WarframeVerticalSteppedControlSurfaceBlock extends BaseEntityBlock 
                 .setValue(ANIMATION, 0)
                 .setValue(AEROFOIL, WarframeVerticalSlabPosition.CENTER)
                 .setValue(STEP, WarframeHorizontalSlabPosition.BOTTOM)
-                .setValue(LAYERS, 2));
+                .setValue(LAYERS, 2)
+                .setValue(OFFSET, WarframeVerticalOffset.NONE));
     }
 
     public String getModelName(BlockState state) {
@@ -127,6 +131,10 @@ public class WarframeVerticalSteppedControlSurfaceBlock extends BaseEntityBlock 
     }
 
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+        return WarframeShift.shape(state, getBaseShape(state));
+    }
+
+    private VoxelShape getBaseShape(BlockState state) {
         int layers = state.getValue(LAYERS);
         double totalDepth = 8.0D * layers;
         double wideDepth = 8.0D * (layers - 1);
@@ -166,7 +174,7 @@ public class WarframeVerticalSteppedControlSurfaceBlock extends BaseEntityBlock 
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ANIMATION, AEROFOIL, STEP, LAYERS);
+        builder.add(FACING, ANIMATION, AEROFOIL, STEP, LAYERS, OFFSET);
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext context) {

@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "warframes:airframe_block"
+          "name": "warframes:airframe_vertical_stepped_slab_stabilizer"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "warframes:blocks/airframe_block"
+  "random_sequence": "warframes:blocks/airframe_vertical_stepped_slab_stabilizer"
 }

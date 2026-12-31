@@ -1,6 +1,9 @@
 package net.evo_mc.warframes.block.aero;
 
 import net.evo_mc.warframes.block.property.WarframeHorizontalSlabPosition;
+import net.evo_mc.warframes.block.property.WarframeVerticalOffset;
+import net.evo_mc.warframes.block.shared.WarframeShift;
+import net.evo_mc.warframes.block.shared.WarframeSideShiftableBlock;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
 import net.evo_mc.warframes.block.property.WarframeVerticalSlabPosition;
 import net.evo_mc.warframes.util.WarframeAerodynamics;
@@ -39,7 +42,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Map;
 
-public class WarframeVerticalSteppedSlabStabilizerBlock extends Block implements WarframeMimicable {
+public class WarframeVerticalSteppedSlabStabilizerBlock extends Block implements WarframeMimicable, WarframeSideShiftableBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<WarframeVerticalSlabPosition> AEROFOIL =
             EnumProperty.create("aerofoil", WarframeVerticalSlabPosition.class);
@@ -54,7 +57,8 @@ public class WarframeVerticalSteppedSlabStabilizerBlock extends Block implements
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(AEROFOIL, WarframeVerticalSlabPosition.CENTER)
-                .setValue(STEP, WarframeHorizontalSlabPosition.BOTTOM));
+                .setValue(STEP, WarframeHorizontalSlabPosition.BOTTOM)
+                .setValue(OFFSET, WarframeVerticalOffset.NONE));
         this.shapesCache = this.getShapeForEachState(WarframeVerticalSteppedSlabStabilizerBlock::calculateShape);
     }
 
@@ -93,7 +97,7 @@ public class WarframeVerticalSteppedSlabStabilizerBlock extends Block implements
 
         VoxelShape rear = finBox(facing, band, facing.getOpposite(), 0.0D, 16.0D);
         VoxelShape step = finBox(facing, band, facing, stepYMin, stepYMax);
-        return Shapes.or(rear, step);
+        return WarframeShift.shape(state, Shapes.or(rear, step));
     }
 
     @Override
@@ -108,7 +112,7 @@ public class WarframeVerticalSteppedSlabStabilizerBlock extends Block implements
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING, AEROFOIL, STEP);
+        pBuilder.add(FACING, AEROFOIL, STEP, OFFSET);
     }
 
     @Nullable

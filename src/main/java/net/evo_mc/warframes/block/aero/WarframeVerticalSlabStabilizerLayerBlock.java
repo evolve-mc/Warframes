@@ -2,6 +2,9 @@ package net.evo_mc.warframes.block.aero;
 
 import net.evo_mc.warframes.block.property.WarframeVerticalSlabPosition;
 import net.evo_mc.warframes.block.shared.WarframeWrenchRemovable;
+import net.evo_mc.warframes.block.property.WarframeVerticalOffset;
+import net.evo_mc.warframes.block.shared.WarframeShift;
+import net.evo_mc.warframes.block.shared.WarframeSideShiftableBlock;
 import net.evo_mc.warframes.block.shared.WarframeMimicable;
 import net.evo_mc.warframes.util.WarframeAerodynamics;
 import net.minecraft.core.BlockPos;
@@ -40,7 +43,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements WarframeMimicable, WarframeWrenchRemovable {
+public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements WarframeMimicable, WarframeWrenchRemovable, WarframeSideShiftableBlock {
     public static final int MAX_LAYERS = 8;
     public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -59,7 +62,8 @@ public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements W
                 .setValue(FACING, Direction.NORTH)
                 .setValue(AEROFOIL, WarframeVerticalSlabPosition.CENTER)
                 .setValue(LYING, false)
-                .setValue(HALF, Half.BOTTOM));
+                .setValue(HALF, Half.BOTTOM)
+                .setValue(OFFSET, WarframeVerticalOffset.NONE));
     }
 
     private static Direction rightOf(Direction facing) {
@@ -122,7 +126,7 @@ public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements W
             zMax = bandHigh;
         }
 
-        return Block.box(xMin, yMin, zMin, xMax, yMax, zMax);
+        return WarframeShift.shape(pState, Block.box(xMin, yMin, zMin, xMax, yMax, zMax));
     }
 
     public boolean useShapeForLightOcclusion(BlockState pState) {
@@ -130,7 +134,7 @@ public class WarframeVerticalSlabStabilizerLayerBlock extends Block implements W
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING, AEROFOIL, LAYERS, LYING, HALF);
+        pBuilder.add(FACING, AEROFOIL, LAYERS, LYING, HALF, OFFSET);
     }
 
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
